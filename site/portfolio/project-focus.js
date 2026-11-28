@@ -74,6 +74,8 @@
     const details = detail?.content.cloneNode(true);
     const palette = details?.querySelector(".project-focus__palette");
     const description = details?.querySelector(".project-focus__description");
+    const findings = details?.querySelector(".project-focus__findings");
+    findings?.remove();
     if (!palette) {
       for (const [element, box] of [[name, titleBox], [mark, logoBox]]) {
         Object.assign(element.style, {
@@ -90,7 +92,14 @@
     content.style.setProperty("--focus-artwork-width", panelBox.width + "px");
     content.append(heading);
     if (details) content.append(details);
-    content.append(panel);
+    if (findings) {
+      const columns = document.createElement("div");
+      columns.className = "project-focus__columns";
+      columns.append(panel, findings);
+      content.append(columns);
+    } else {
+      content.append(panel);
+    }
     title.classList.add("project-focus-source");
     logo.classList.add("project-focus-source");
     dialog.showModal();
@@ -103,8 +112,12 @@
           main.animate({ opacity: [1, 0] }, { duration, fill: "both", easing: "ease-out" }),
           back.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }),
         ];
-    if (description && !reducedMotion.matches) {
-      animations.push(description.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }));
+    if (!reducedMotion.matches) {
+      for (const detailElement of [description, findings]) {
+        if (detailElement) {
+          animations.push(detailElement.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }));
+        }
+      }
     }
     active = { panel, placeholder, title, logo, opener, animations, viewportWidth: innerWidth, viewportHeight: innerHeight };
   }
