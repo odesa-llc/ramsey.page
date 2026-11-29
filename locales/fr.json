@@ -75,6 +75,10 @@
   },
   "portfolio": {
     "tidleTimeline": {
+      "storeAcquisition": "Acquisition sur l’App Store",
+      "storeDates": "App Store Connect · du 25 nov. 2025 au 27 nov. 2026",
+      "storePageViews": "Vues de la fiche produit",
+      "storeDownloads": "Premiers téléchargements",
       "title": "Chronologie des événements Tidle",
       "activeUsers": "Utilisateurs actifs",
       "allPages": "Toutes les pages suivies",
