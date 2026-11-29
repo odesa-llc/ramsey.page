@@ -106,7 +106,7 @@
       "taskSaved": "Tâche ajoutée",
       "taskDone": "Tâche terminée",
       "repeatDays": "Ajout sur 2+ jours",
-      "gaps": "Suivi à compléter",
+      "gaps": "Limites du suivi",
       "firstSession": "Vérifier les premières ouvertures iOS et relier la première session au premier ajout",
       "capture": "Suivre le début de la saisie et le résultat de la transcription",
       "completion": "Suivre où et quand les tâches sont cochées",

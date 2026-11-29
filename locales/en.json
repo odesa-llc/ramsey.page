@@ -106,7 +106,7 @@
       "taskSaved": "Task added",
       "taskDone": "Task completed",
       "repeatDays": "Tasks added on 2+ days",
-      "gaps": "Tracking gaps",
+      "gaps": "Tracking limitations",
       "firstSession": "Verify iOS first opens and link the first session to the first save",
       "capture": "Track capture starts and voice outcomes",
       "completion": "Track when and where tasks are checked off",

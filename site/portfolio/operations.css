@@ -548,12 +548,14 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tricount-project__panel {
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
+  inline-size: 56.25%;
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
   background: #ede8de;
 }
 
 .tricount-project__panel picture {
-  width: 56.25%;
+  width: 100%;
 }
 
 .tricount-project__panel img {
