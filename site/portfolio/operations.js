@@ -180,18 +180,14 @@ reducedMotion.addEventListener("change", updateMotion);
 document.addEventListener("visibilitychange", updateMotion);
 
 const rentReel = document.querySelector("[data-rent]");
-const rentBadge = rentReel.closest(".odesa-project__price");
-const rentPanel = rentBadge.parentElement;
+const rentPanel = rentReel.closest(".maslo-project__panel");
+const rentPhoto = rentPanel.querySelector("img");
 const monthlyRent = Number(rentReel.dataset.rent);
 const formatRent = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0,
 });
-const rentThreshold = .35;
-let rentInView = false;
-let rentAnimation;
-
 const rentStops = [0, .375, .75, 1].map((fraction) => {
   const stop = document.createElement("span");
   stop.textContent = formatRent.format(Math.round(monthlyRent * fraction));
@@ -201,32 +197,37 @@ rentReel.replaceChildren(...rentStops);
 const rentRest = `translateY(${-100 * (rentStops.length - 1) / rentStops.length}%)`;
 rentReel.style.setProperty("--rent-rest", rentRest);
 
-function resetRent() {
-  rentAnimation?.cancel();
-  rentAnimation = undefined;
-  delete rentBadge.dataset.rolling;
-}
+if (!reducedMotion.matches) {
+  let rentInView = false;
+  const rentObserver = new IntersectionObserver(([entry]) => {
+    rentInView = entry.isIntersecting;
+    startRentMotion();
+  }, { rootMargin: "0px 0px -48px 0px" });
 
-function updateRentMotion() {
-  if (reducedMotion.matches) {
-    resetRent();
-    return;
+  function finishRentMotion() {
+    rentObserver.disconnect();
+    delete rentPanel.dataset.animation;
+    reducedMotion.removeEventListener("change", finishRentMotion);
+    rentPhoto.removeEventListener("load", startRentMotion);
+    rentPhoto.removeEventListener("error", finishRentMotion);
+    rentReel.removeEventListener("animationend", finishRentMotion);
   }
-  if (!rentInView || rentAnimation) return;
 
-  rentBadge.dataset.rolling = "";
-  const animation = rentReel.animate({
-    transform: ["translateY(0)", rentRest],
-  }, { duration: 1320, easing: "cubic-bezier(.36, .13, .24, 1)", fill: "forwards" });
-  rentAnimation = animation;
-  animation.onfinish = () => {
-    if (rentAnimation === animation) delete rentBadge.dataset.rolling;
-  };
+  function startRentMotion() {
+    if (rentPanel.dataset.animation !== "waiting" || !rentInView || !rentPhoto.complete) return;
+    if (!rentPhoto.naturalWidth) {
+      finishRentMotion();
+      return;
+    }
+
+    rentPanel.dataset.animation = "playing";
+    rentObserver.disconnect();
+    rentReel.addEventListener("animationend", finishRentMotion, { once: true });
+  }
+
+  rentPanel.dataset.animation = "waiting";
+  reducedMotion.addEventListener("change", finishRentMotion, { once: true });
+  rentPhoto.addEventListener("load", startRentMotion, { once: true });
+  rentPhoto.addEventListener("error", finishRentMotion, { once: true });
+  rentObserver.observe(rentPanel.querySelector(".maslo-project__threshold"));
 }
-
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) resetRent();
-  rentInView = entry.intersectionRatio >= rentThreshold;
-  updateRentMotion();
-}, { threshold: [0, rentThreshold] }).observe(rentPanel);
-reducedMotion.addEventListener("change", updateRentMotion);

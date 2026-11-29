@@ -6,8 +6,8 @@
   <title><!--i18n:portfolio.title-->Tidle, PwC, Maslo, odesa, and Tricount<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=tricount-review-notes">
-  <script src="operations.js" defer></script>
+  <link rel="stylesheet" href="operations.css?v=maslo-outline">
+  <script src="operations.js?v=maslo-outline" defer></script>
   <script src="skill-filter.js" defer></script>
   <script src="project-focus.js?v=tricount-review-notes" defer></script>
 </head>
@@ -150,15 +150,22 @@
       </div>
     </section>
 
-    <section class="operations odesa-project" aria-labelledby="maslo-title" data-skills="mapping open-data product-design web-development">
+    <section class="operations odesa-project" id="maslo" aria-labelledby="maslo-title" data-skills="mapping open-data product-design web-development">
       <header class="operations__identity">
         <h2 class="operations__title" id="maslo-title">Maslo</h2>
         <img class="operations__project-icon maslo-project__logo" src="assets/odesa-logo.jpg" alt="" width="20" height="20">
       </header>
 
-      <div class="operations__panel odesa-project__panel">
-        <img src="assets/odesa-2000-a-month.jpg" width="1134" height="1134"
+      <div class="operations__panel odesa-project__panel maslo-project__panel">
+        <img src="assets/maslo-rowhouse.webp"
+          srcset="assets/maslo-rowhouse-640.webp 640w, assets/maslo-rowhouse.webp 1254w"
+          sizes="(min-width: 992px) calc(min(41vw, 448px) - 12px), (min-width: 768px) 660px, calc(100vw - 64px)"
+          width="1254" height="1254" loading="lazy"
           alt="A Washington, DC rowhouse outlined in white with a $2,000 per month label.">
+        <span class="maslo-project__threshold" aria-hidden="true"></span>
+        <svg class="maslo-project__outline" viewBox="0 0 1254 1254" aria-hidden="true">
+          <path pathLength="1" d="M 780 233 L 387 233 Q 377 233 377 243 L 367 448 L 373 1110 L 374 1171 Q 374 1178 381 1178 L 560 1178 Q 569 1178 569 1169 L 569 1147 L 809 1147 Q 816 1147 816 1138 L 806 447 L 787 241 Q 786 233 780 233 Z"/>
+        </svg>
         <span class="odesa-project__price" aria-hidden="true">
           <span class="odesa-project__price-value">
             <span class="odesa-project__price-reel" data-rent="2000"><span>$2,000</span></span>
