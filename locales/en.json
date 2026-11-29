@@ -74,6 +74,9 @@
     "parisAlt": "Paris street"
   },
   "portfolio": {
+    "closetLink": "Visit ramsey.page",
+    "closetDemo": "Two leather bags, a jacket, and a ribbed cap sway on a clothes rail.",
+    "closetDescription": "I built an interactive closet for my sewing projects. The pieces sway on a rail and open into notes about how I made them.",
     "tidleTimeline": {
       "storeAcquisition": "App Store acquisition",
       "storeDates": "App Store Connect · Nov 25, 2025 to Nov 27, 2026",

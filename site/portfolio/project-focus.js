@@ -131,6 +131,7 @@
   for (const project of main.querySelectorAll("section.operations")) {
     const title = project.querySelector(".operations__title");
     const logo = project.querySelector(".pwc-project__partners") ?? project.querySelector(".operations__project-icon");
+    if (!logo) continue;
     const panel = project.querySelector(".operations__panel");
     const detail = project.querySelector("template.project-focus__detail");
     const titleButton = document.createElement("button");

@@ -1357,3 +1357,65 @@ html:has(.project-focus[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, var(--focus-artwork-width)) minmax(0, 520px);
   }
 }
+
+@font-face {
+  font-family: "Closet Hand";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/closet-handwriting.woff2") format("woff2");
+}
+
+.closet-project__wordmark {
+  --signature-split: 6.253em;
+  display: inline-grid;
+  margin: 0;
+  color: #222522;
+  font: 400 1.15rem/1 "Closet Hand", cursive;
+  font-synthesis: none;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1, "dlig" 1;
+  white-space: nowrap;
+}
+
+.closet-project__wordmark > span { grid-area: 1 / 1; }
+
+.closet-project__wordmark > span:first-child {
+  clip-path: inset(-.35em calc(100% - var(--signature-split)) -.35em -.3em);
+}
+
+.closet-project__wordmark > span + span {
+  clip-path: inset(-.35em -.3em -.35em var(--signature-split));
+  transform: translate(-.061em, .05em);
+}
+
+.closet-preview {
+  display: block;
+  aspect-ratio: 853 / 954;
+  background: #b3afaa;
+}
+
+.closet-preview__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.closet-preview .closet-clasp-chain { filter: saturate(.45); }
+.closet-preview .closet-cap-assembly { filter: brightness(1.04) contrast(1.05); }
+
+@media (max-width: 991px) {
+  .closet-project__wordmark { font-size: 1.45rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closet-preview__piece {
+    transform-box: view-box;
+    transform-origin: var(--pin-x) var(--pin-y);
+    animation: closet-preview-sway var(--sway-period) ease-in-out var(--sway-delay) infinite alternate;
+  }
+
+  @keyframes closet-preview-sway {
+    from { transform: rotate(calc(-1 * var(--sway))); }
+    to { transform: rotate(var(--sway)); }
+  }
+}
