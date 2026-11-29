@@ -1142,6 +1142,56 @@ html:has(.project-focus[open]) { overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 
+.tidle-analysis__reach-chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) minmax(0, 30%);
+  align-items: stretch;
+  gap: 8px;
+  min-block-size: 160px;
+  padding-block: 4px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.tidle-analysis__reach-total {
+  display: grid;
+  align-self: center;
+  gap: 2px;
+}
+
+.tidle-analysis__reach-total strong { font-size: 16px; }
+
+.tidle-analysis__reach-chart strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tidle-analysis__reach-bands {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tidle-analysis__reach-task { fill: #2e96ab; }
+.tidle-analysis__reach-landing { fill: var(--tidle-recorded); }
+.tidle-analysis__reach-registration { fill: #6b75d9; }
+
+.tidle-analysis__reach-pages {
+  position: relative;
+  min-inline-size: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tidle-analysis__reach-pages > li {
+  position: absolute;
+  inset-block-start: var(--reach-position);
+  inset-inline: 0;
+  display: grid;
+  gap: 2px;
+  transform: translateY(-50%);
+}
+
 .tidle-analysis__conversion {
   inline-size: 100%;
   display: grid;
