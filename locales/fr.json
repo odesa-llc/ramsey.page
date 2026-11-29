@@ -74,6 +74,9 @@
     "parisAlt": "Rue parisienne"
   },
   "portfolio": {
+    "closetLink": "Visiter ramsey.page",
+    "closetDemo": "Deux sacs en cuir, une veste et un bonnet côtelé oscillent sur une tringle.",
+    "closetDescription": "J’ai créé un dressing interactif pour mes projets de couture. Les pièces se balancent sur une tringle et donnent accès à mes notes de fabrication.",
     "tidleTimeline": {
       "storeAcquisition": "Acquisition sur l’App Store",
       "storeDates": "App Store Connect · du 25 nov. 2025 au 27 nov. 2026",
