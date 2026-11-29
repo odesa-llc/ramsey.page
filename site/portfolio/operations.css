@@ -1084,8 +1084,7 @@ html:has(.project-focus[open]) { overflow: hidden; }
   .tidle-analysis__lane-summary { min-block-size: 44px; }
 }
 
-.tidle-analysis__totals,
-.tidle-analysis__summary {
+.tidle-analysis__totals {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
@@ -1107,15 +1106,13 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tidle-analysis small,
 .tidle-analysis__metadata,
 .tidle-analysis__note,
-.tidle-analysis__summary,
 .tidle-analysis__gaps {
   font-size: 12px;
   line-height: 1.35;
 }
 
 .tidle-analysis small,
-.tidle-analysis__metadata,
-.tidle-analysis__summary { opacity: .72; }
+.tidle-analysis__metadata { opacity: .72; }
 
 .tidle-analysis__pages,
 .tidle-analysis__milestones,

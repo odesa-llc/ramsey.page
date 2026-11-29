@@ -103,8 +103,6 @@
       "taskSaved": "Task added",
       "taskDone": "Task completed",
       "repeatDays": "Tasks added on 2+ days",
-      "noTask": "67 of 88 · 76% with no saved task",
-      "repeatTasks": "8 saved 2+",
       "gaps": "Tracking gaps",
       "firstSession": "Verify iOS first opens and link the first session to the first save",
       "capture": "Track capture starts and voice outcomes",
