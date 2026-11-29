@@ -7,11 +7,8 @@ const activity = scene.querySelector(".tidle-activity");
 const list = scene.querySelector(".tidle-list");
 const rows = scene.querySelector(".tidle-rows");
 const tasks = [...rows.children];
-const receipt = scene.querySelector(".demo-receipt");
-const receiptImage = receipt.querySelector("img");
 
 const easeOut = "cubic-bezier(.23, 1, .32, 1)";
-const receiptStart = 37.815 - (960 / 1354) * 405.208;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let inView = false;
 let playback;
@@ -79,40 +76,33 @@ async function addPaperTask(paper, row) {
   appendTask(row);
 }
 
-async function closeList() {
-  revealEntry(`${tasks.length} tasks added`);
-  add.textContent = "Done";
-  const collapse = list.animate([
-    { height: `${list.offsetHeight}px`, opacity: 1 },
-    { height: "0px", opacity: 0, paddingBlock: "0px", marginTop: "0px" },
-  ], { duration: 400, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" });
+async function completeTask(row) {
+  row.classList.add("is-complete");
+  row.querySelector(".tidle-check").animate(
+    { transform: ["scale(1)", "scale(1.2)", "scale(1)"] },
+    { duration: 240, easing: easeOut },
+  );
+  await hold(330);
 
-  await collapse.finished;
-  list.hidden = true;
-  collapse.cancel();
-}
+  const fade = row.animate(
+    { opacity: [1, 0], transform: ["translateX(0)", "translateX(.4em)"] },
+    { duration: 180, easing: "ease-in", fill: "forwards" },
+  );
+  await fade.finished;
 
-async function printReceipt() {
-  receipt.hidden = false;
-  await receiptImage.animate({
-    transform: [`translateY(${receiptStart}px)`, "translateY(0)"],
-  }, { duration: 5700, easing: "linear" }).finished;
+  const startHeight = list.offsetHeight;
+  const remaining = [...rows.children].filter((task) => task !== row);
+  const startPositions = remaining.map((task) => task.offsetTop);
+  row.remove();
+  fade.cancel();
 
-  await hold(500);
-  pulseAdd();
-  receiptImage.animate({ transform: ["translateY(0)", "translateY(5px)"] }, {
-    duration: 130,
-    easing: easeOut,
-    fill: "forwards",
+  const timing = { duration: 360, easing: easeOut };
+  const reflow = list.animate({ height: [`${startHeight}px`, `${list.offsetHeight}px`] }, timing);
+  remaining.forEach((task, index) => {
+    const distance = startPositions[index] - task.offsetTop;
+    if (distance) task.animate({ transform: [`translateY(${distance}px)`, "translateY(0)"] }, timing);
   });
-
-  await hold(300);
-  await receiptImage.animate([
-    { transform: "translateY(5px) rotate(0)" },
-    { transform: "translateY(9px) rotate(1.6deg)", offset: .13 },
-    { transform: "translateY(5px) rotate(1.3deg)", offset: .28 },
-    { transform: "translateY(340px) rotate(5.5deg)" },
-  ], { duration: 950, easing: "cubic-bezier(.42, 0, .88, .4)", fill: "forwards" }).finished;
+  await reflow.finished;
 }
 
 function resetWidget(animated = false) {
@@ -121,29 +111,26 @@ function resetWidget(animated = false) {
   }
 
   papers.forEach((paper) => { paper.hidden = animated; });
+  tasks.forEach((row) => row.classList.remove("is-complete"));
   rows.replaceChildren(...(animated ? [] : tasks));
   setEntry(null);
-  add.textContent = "Add";
   activity.hidden = true;
-  list.hidden = false;
-  receipt.hidden = true;
 }
 
-async function playWidget(signal) {
-  while (!signal.aborted) {
-    resetWidget(true);
-    await hold(550);
+async function playWidget() {
+  resetWidget(true);
+  await hold(550);
 
-    for (const [index, row] of tasks.entries()) {
-      await addPaperTask(papers[index], row);
-      await hold(435);
-    }
-
-    await hold(600);
-    await closeList();
-    await printReceipt();
-    await hold(400);
+  for (const [index, row] of tasks.entries()) {
+    await addPaperTask(papers[index], row);
+    await hold(435);
   }
+
+  setEntry(null);
+  await hold(450);
+  await completeTask(tasks[0]);
+  await hold(400);
+  await completeTask(tasks[2]);
 }
 
 function updateMotion() {
@@ -152,7 +139,7 @@ function updateMotion() {
   if (shouldRun && !playback) {
     playback = new AbortController();
     const { signal } = playback;
-    playWidget(signal).catch((error) => {
+    playWidget().catch((error) => {
       if (signal.aborted) return;
       playback = null;
       resetWidget();

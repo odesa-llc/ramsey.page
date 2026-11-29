@@ -864,26 +864,6 @@ html:has(.project-focus[open]) { overflow: hidden; }
   line-height: 1.08;
 }
 
-.demo-receipt {
-  position: absolute;
-  top: 302px;
-  left: 50%;
-  width: 485.208px;
-  height: 340px;
-  margin-left: -242.604px;
-  overflow: hidden;
-}
-
-.demo-receipt img {
-  position: absolute;
-  top: 0;
-  left: 40px;
-  display: block;
-  width: 405.208px;
-  height: auto;
-  transform-origin: 15% 0;
-}
-
 .tidle-preview {
   position: absolute;
   top: var(--capture-top);
@@ -1005,11 +985,33 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .tidle-check {
+  display: grid;
+  place-items: center;
   flex: none;
   width: 1.1em;
   height: 1.1em;
   border: 1px solid #91a1a3;
   border-radius: 50%;
+}
+
+.tidle-row.is-complete .tidle-check {
+  border-color: #c8dee0;
+  background: #c8dee0;
+  color: #191a1c;
+}
+
+.tidle-row.is-complete .tidle-check::after {
+  content: "";
+  width: .5em;
+  height: .3em;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.tidle-row.is-complete .tidle-task {
+  color: #c5c5ca;
+  text-decoration: line-through;
 }
 
 @keyframes dot-pulse {
