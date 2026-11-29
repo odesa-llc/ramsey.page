@@ -18,6 +18,9 @@
       length: Number(element.dataset.depth),
       limit: Number(element.dataset.limit),
       stiffness: Number(element.dataset.stiffness),
+      idleSway: Number(element.dataset.idleSway || 0),
+      idlePeriod: Number(element.dataset.idlePeriod),
+      mobile: element.ownerSVGElement.classList.contains('closet-hotspots-mobile'),
       angle: 0,
       velocity: 0
     }];
@@ -63,24 +66,50 @@
   function animate(now) {
     const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 1 / 30) : 1 / 60;
     lastFrame = now;
-    for (const piece of swinging) {
-      piece.velocity -= (piece.stiffness * piece.angle + 5.3 * piece.velocity) * dt;
+    let keepAnimating = false;
+    for (const piece of projects.values()) {
+      const swaysAtRest = piece.idleSway !== 0 && piece.mobile === mobileLayout.matches;
+      if (!swaysAtRest && !swinging.has(piece)) continue;
+      if (gesture?.piece === piece) {
+        keepAnimating = true;
+        continue;
+      }
+      const restingAngle = swaysAtRest
+        ? piece.idleSway * Math.sin(2 * Math.PI * now / piece.idlePeriod)
+        : 0;
+      piece.velocity -= (piece.stiffness * (piece.angle - restingAngle) + 5.3 * piece.velocity) * dt;
       const next = piece.angle + piece.velocity * dt;
       if (Math.abs(next) > piece.limit) piece.velocity *= -.18;
-      if (reduceMotion.matches || (Math.abs(next) < .04 && Math.abs(piece.velocity) < .3)) {
+      if (!swaysAtRest && Math.abs(next) < .04 && Math.abs(piece.velocity) < .3) {
         rotate(piece, 0);
         piece.velocity = 0;
         swinging.delete(piece);
       } else {
         rotate(piece, next);
+        keepAnimating = true;
       }
     }
-    frame = swinging.size ? requestAnimationFrame(animate) : 0;
+    frame = keepAnimating ? requestAnimationFrame(animate) : 0;
     if (!frame) lastFrame = 0;
   }
 
+  function updateMotion() {
+    if (!scene.hidden && !document.hidden && !reduceMotion.matches) {
+      if (!frame) frame = requestAnimationFrame(animate);
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    lastFrame = 0;
+    swinging.clear();
+    for (const piece of projects.values()) {
+      rotate(piece, 0);
+      piece.velocity = 0;
+    }
+  }
+
   function release(piece, velocity) {
-    if (reduceMotion.matches) return;
+    if (scene.hidden || document.hidden || reduceMotion.matches) return;
     piece.velocity = clamp(velocity, -105, 105);
     swinging.add(piece);
     if (!frame) frame = requestAnimationFrame(animate);
@@ -199,8 +228,11 @@
     }
     if (!initial) window.scrollTo(0, 0);
     updateMobileGestures();
+    updateMotion();
   }
   window.addEventListener('hashchange', showPage);
+  document.addEventListener('visibilitychange', updateMotion);
+  reduceMotion.addEventListener('change', updateMotion);
   showPage();
   if (document.readyState === 'complete') {
     swayOnLoad();
