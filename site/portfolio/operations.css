@@ -1029,17 +1029,15 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .tidle-analysis h3,
 .tidle-analysis h4,
-.tidle-analysis h5,
 .tidle-analysis p,
 .tidle-analysis ol,
 .tidle-analysis ul { margin: 0; }
 
 .tidle-analysis h3 { color: inherit; }
 .tidle-analysis h4 { font-size: 14px; font-weight: 600; }
-.tidle-analysis h5 { font: inherit; font-weight: 600; }
 
 .tidle-analysis__header,
-.tidle-analysis__lane {
+.tidle-analysis__lane-content {
   display: grid;
   gap: 6px;
   min-inline-size: 0;
@@ -1048,6 +1046,40 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tidle-analysis__lane {
   padding-block-start: 12px;
   border-block-start: 1px solid var(--tidle-rule);
+}
+
+.tidle-analysis__lane-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 24px;
+  padding-inline-end: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tidle-analysis__lane-summary::-webkit-details-marker { display: none; }
+
+.tidle-analysis__lane-summary::after {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 6px;
+  block-size: 6px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  opacity: .65;
+  transform: rotate(-45deg);
+}
+
+.tidle-analysis__lane[open] > .tidle-analysis__lane-summary::after {
+  transform: rotate(45deg);
+}
+
+.tidle-analysis__lane-content { margin-block-start: 6px; }
+
+@media (pointer: coarse) {
+  .tidle-analysis__lane-summary { min-block-size: 44px; }
 }
 
 .tidle-analysis__totals,
@@ -1074,7 +1106,6 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tidle-analysis__metadata,
 .tidle-analysis__note,
 .tidle-analysis__summary,
-.tidle-analysis h5,
 .tidle-analysis__gaps {
   font-size: 12px;
   line-height: 1.35;

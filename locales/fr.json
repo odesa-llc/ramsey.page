@@ -101,7 +101,9 @@
       "gaps": "Suivi à compléter",
       "firstSession": "Vérifier les premières ouvertures iOS et relier la première session au premier ajout",
       "capture": "Suivre le début de la saisie et le résultat de la transcription",
-      "completion": "Horodater l’achèvement des tâches",
+      "completion": "Suivre où et quand les tâches sont cochées",
+      "widgetAdoption": "Mesurer l’adoption des widgets",
+      "widgetToSave": "Relier les actions des widgets aux tâches ajoutées",
       "returnVisits": "Mesurer les visites suivantes"
     },
     "title": "Portfolio",

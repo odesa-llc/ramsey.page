@@ -101,7 +101,9 @@
       "gaps": "Tracking gaps",
       "firstSession": "Verify iOS first opens and link the first session to the first save",
       "capture": "Track capture starts and voice outcomes",
-      "completion": "Track completion timestamp",
+      "completion": "Track when and where tasks are checked off",
+      "widgetAdoption": "Measure widget adoption",
+      "widgetToSave": "Track widget taps through to task saves",
       "returnVisits": "Measure return visits"
     },
     "title": "Portfolio",
