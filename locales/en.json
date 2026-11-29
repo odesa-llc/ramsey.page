@@ -100,7 +100,7 @@
       "completion": "Track completion timestamp",
       "returnVisits": "Measure return visits"
     },
-    "title": "Tidle, PwC, Maslo, odesa, and Tricount",
+    "title": "Portfolio",
     "tricountDescription": "I’m redesigning Tricount, a shared-expense app, to make it easier to see who paid, what everyone owes, and how to settle up.",
     "tricountMotionDescription": "I’m reworking Tricount around the way friends take turns picking up the bill. I want each person to see which expenses include them, what they owe, and how to settle up. The motion takes a cue from jazz. Everyone gets a turn, and a shared rhythm keeps the group together.",
     "tricountFindingsTitle": "Splitwise user feedback",

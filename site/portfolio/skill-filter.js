@@ -10,6 +10,7 @@
     "product-design": ["Product design", "ux ui interaction design"],
     salesforce: ["Salesforce", "crm service cloud sales cloud", "salesforce-cloud.svg"],
     stripe: ["Stripe", "payments billing subscriptions", "stripe-mark.svg"],
+    "user-research": ["User research", "ux research usability testing interviews surveys"],
     "web-development": ["Web development", "frontend web app"],
   };
   const popular = ["stripe", "figma", "ai", "salesforce"];
