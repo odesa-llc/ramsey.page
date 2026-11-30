@@ -280,6 +280,15 @@ def build(base_path='/', output=None, site_url='https://odesa-llc.github.io'):
         text = translate(path.read_text(), catalogs['en'])
         text = re.sub(r'<head\b[^>]*>', lambda m: m[0] + '<meta name="robots" content="noindex">' + bootstrap(catalogs['en']), text, count=1, flags=re.I)
         path.write_text(text)
+    # Ramsey Works serves the portfolio directory as its root. Keep its project
+    # URLs inside that directory so sewing-site routes like /tidle/ stay separate.
+    portfolio_directory = output / 'portfolio'
+    portfolio = (portfolio_directory / 'index.html').read_text()
+    project_page = portfolio.replace('<head>', '<head><base href="../">', 1)
+    for slug in re.findall(r'\bdata-project="([a-z]+)"', portfolio):
+        destination = portfolio_directory / slug / 'index.html'
+        destination.parent.mkdir()
+        destination.write_text(project_page)
     for page, (filename, _) in PAGES.items():
         template = (source / filename).read_text()
         for lang in LANGUAGES:
@@ -315,7 +324,7 @@ def build(base_path='/', output=None, site_url='https://odesa-llc.github.io'):
         if path.suffix in {'.html', '.css', '.js'} and 'vendor' not in path.relative_to(output).parts:
             text = path.read_text()
             if path.suffix == '.html':
-                links = BLANK_FAVICON_LINK if path.relative_to(output).as_posix() == 'portfolio/index.html' else FAVICON_LINKS
+                links = BLANK_FAVICON_LINK if portfolio_directory in path.parents else FAVICON_LINKS
                 text = add_favicon(text, links)
             path.write_text(prefix_paths(text, base_path, path.name))
     namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'

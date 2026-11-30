@@ -11,6 +11,10 @@
   const content = dialog.querySelector(".project-focus__content");
   const back = dialog.querySelector(".project-focus__back");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const listing = new URL(".", document.baseURI);
+  const base = document.querySelector("base");
+  if (base) base.href = listing.href;
+  const projects = new Map();
   const duration = 460;
   const slideEase = "cubic-bezier(.2, .72, .24, 1)";
   let active;
@@ -22,6 +26,7 @@
     title.classList.remove("project-focus-source");
     logo.classList.remove("project-focus-source");
     dialog.close();
+    dialog.scrollTop = 0;
     content.replaceChildren();
     active = undefined;
     opener.focus({ preventScroll: true });
@@ -34,9 +39,12 @@
       reset();
       return;
     }
-    active.closing = true;
-    for (const animation of active.animations) animation.reverse();
-    Promise.all(active.animations.map(animation => animation.finished)).then(reset);
+    const closing = active;
+    closing.closing = true;
+    for (const animation of closing.animations) animation.reverse();
+    Promise.allSettled(closing.animations.map(animation => animation.finished)).then(() => {
+      if (active === closing) reset();
+    });
   }
 
   function slide(element, from, heading = false) {
@@ -56,7 +64,7 @@
     return element.animate(frames, { duration, fill: "both" });
   }
 
-  function open({ panel, title, logo, detail }, opener) {
+  function open({ slug, panel, title, logo, detail }, opener, animate) {
     if (active) return;
     const titleBox = title.getBoundingClientRect();
     const logoBox = logo.getBoundingClientRect();
@@ -109,7 +117,8 @@
     logo.classList.add("project-focus-source");
     dialog.showModal();
 
-    const animations = reducedMotion.matches
+    const animateOpening = animate && !reducedMotion.matches;
+    const animations = !animateOpening
       ? [main.animate({ opacity: [0, 0] }, { duration: 0, fill: "both" })]
       : [
           slide(heading, headingStart, true),
@@ -117,44 +126,79 @@
           main.animate({ opacity: [1, 0] }, { duration, fill: "both", easing: "ease-out" }),
           back.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }),
         ];
-    if (!reducedMotion.matches) {
+    if (animateOpening) {
       for (const detailElement of [description, findings]) {
         if (detailElement) {
           animations.push(detailElement.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }));
         }
       }
     }
-    active = { panel, placeholder, title, logo, opener, animations, viewportWidth: innerWidth, viewportHeight: innerHeight };
+    active = { slug, panel, placeholder, title, logo, opener, animations, viewportWidth: innerWidth, viewportHeight: innerHeight };
   }
 
-  back.addEventListener("click", close);
-  dialog.addEventListener("cancel", event => {
-    event.preventDefault();
-    close();
-  });
+  function syncRoute() {
+    const slug = location.pathname.match(/\/([a-z]+)(?:\/(?:index\.html)?)?$/)?.[1];
+    const project = projects.get(slug);
+    if (!project) return close();
+    if (active?.slug === slug && !active.closing) return;
+    if (active) reset();
+    project.section.scrollIntoView({ block: "nearest" });
+    const url = new URL(slug, listing);
+    url.search = location.search;
+    url.hash = location.hash;
+    if (location.href !== url.href) history.replaceState(history.state, "", url);
+    open(project, project.trigger, false);
+  }
 
-  for (const project of main.querySelectorAll("section.operations")) {
-    const title = project.querySelector(".operations__title");
-    const logo = project.querySelector(".pwc-project__partners") ?? project.querySelector(".operations__project-icon");
-    if (!logo) continue;
-    const panel = project.querySelector(".operations__panel");
-    const detail = project.querySelector("template.project-focus__detail");
-    const titleButton = document.createElement("button");
-    titleButton.type = "button";
-    titleButton.className = "project-focus__trigger";
-    titleButton.setAttribute("aria-haspopup", "dialog");
-    titleButton.append(...title.childNodes);
-    title.append(titleButton);
-
-    const artworkButton = document.createElement("button");
-    artworkButton.type = "button";
-    artworkButton.className = "project-focus__artwork-trigger";
-    artworkButton.setAttribute("aria-label", `Open ${title.textContent.trim()} project`);
-    artworkButton.setAttribute("aria-haspopup", "dialog");
-    panel.append(artworkButton);
-
-    for (const button of [titleButton, artworkButton]) {
-      button.addEventListener("click", () => open({ title, logo, panel, detail }, button));
+  function returnToProjects() {
+    if (!active || active.closing) return;
+    if (history.state?.portfolioProject === active.slug) {
+      history.back();
+    } else {
+      listing.search = location.search;
+      history.replaceState(history.state, "", listing);
+      close();
     }
   }
+
+  for (const section of main.querySelectorAll("section[data-project]")) {
+    const slug = section.dataset.project;
+    const title = section.querySelector(".operations__title");
+    const logo = section.querySelector(".pwc-project__partners") ?? section.querySelector(".operations__project-icon");
+    const panel = section.querySelector(".operations__panel");
+    const detail = section.querySelector("template.project-focus__detail");
+    const trigger = document.createElement("a");
+    trigger.className = "project-focus__trigger";
+    trigger.append(...title.childNodes);
+    title.append(trigger);
+
+    const artwork = document.createElement("a");
+    artwork.className = "project-focus__artwork-trigger";
+    artwork.setAttribute("aria-label", `Open ${title.textContent.trim()} project`);
+    panel.append(artwork);
+
+    const project = { slug, section, title, logo, panel, detail, trigger };
+    projects.set(slug, project);
+    const url = new URL(slug, listing);
+    url.search = location.search;
+    for (const link of [trigger, artwork]) {
+      link.href = url.href;
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (active) return;
+        history.pushState({ ...history.state, portfolioProject: slug }, "", url);
+        open(project, link, true);
+      });
+    }
+  }
+
+  back.addEventListener("click", returnToProjects);
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    returnToProjects();
+  });
+  addEventListener("popstate", syncRoute);
+  syncRoute();
 })();

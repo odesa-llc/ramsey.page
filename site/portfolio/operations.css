@@ -346,6 +346,7 @@ button.skill-filter__toggle {
   color: inherit;
   font: inherit;
   font-variation-settings: inherit;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -480,8 +481,7 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .project-focus__findings h3,
-.project-focus__finding h4,
-.project-focus__finding p { margin: 0; }
+.project-focus__finding h4 { margin: 0; }
 
 .project-focus__findings h3 {
   color: #292a26;
@@ -492,9 +492,6 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .project-focus__finding {
   display: grid;
   gap: 8px;
-  padding: 16px;
-  border: 1px solid #dedad0;
-  background: #f5f2ea;
   color: #292a26;
 }
 
@@ -504,10 +501,28 @@ html:has(.project-focus[open]) { overflow: hidden; }
   line-height: 1.3;
 }
 
-.project-focus__finding p {
-  font-size: 14px;
-  line-height: 1.5;
+.project-focus__message {
+  --bubble-fill: #e8e8ed;
+  position: relative;
+  justify-self: start;
+  margin: 0 0 0 6px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--bubble-fill);
+  color: #1c1c1e;
+  font: 15px / 1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   text-wrap: pretty;
+}
+
+.project-focus__message::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: 0;
+  width: 18px;
+  height: 16px;
+  background: var(--bubble-fill);
+  clip-path: path("M 6 0 C 6 8 5 13 0 16 C 7 16 11 14 14 11 L 18 0 Z");
 }
 
 .project-focus__finding a {
