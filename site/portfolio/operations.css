@@ -474,7 +474,8 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .project-focus__columns > .operations__panel { grid-column: auto; }
 
 .project-focus__findings,
-.project-focus__feedback {
+.project-focus__feedback,
+.project-focus__principles {
   display: grid;
   gap: 16px;
 }
@@ -487,6 +488,10 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .project-focus__principle {
   display: grid;
   gap: 6px;
+}
+
+.project-focus__principles,
+.project-focus__principle + .project-focus__principle {
   padding-block-start: 16px;
   border-block-start: 1px solid #e1ded7;
 }
@@ -500,9 +505,11 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .project-focus__findings h3,
+.project-focus__principle h4,
 .project-focus__finding h4 { margin: 0; }
 
-.project-focus__findings h3 {
+.project-focus__findings h3,
+.project-focus__principle h4 {
   color: #292a26;
   font-size: 16px;
   font-weight: 600;
