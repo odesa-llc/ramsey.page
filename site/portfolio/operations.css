@@ -473,11 +473,30 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .project-focus__columns > .operations__panel { grid-column: auto; }
 
-.project-focus__findings {
-  align-self: start;
+.project-focus__findings,
+.project-focus__feedback {
   display: grid;
   gap: 16px;
+}
+
+.project-focus__findings {
+  align-self: start;
   max-inline-size: 360px;
+}
+
+.project-focus__principle {
+  display: grid;
+  gap: 6px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid #e1ded7;
+}
+
+.project-focus__principle p {
+  margin: 0;
+  color: #4b4b4b;
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 .project-focus__findings h3,
