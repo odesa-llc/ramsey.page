@@ -1,5 +1,10 @@
 (() => {
   const main = document.querySelector("main");
+  if (location.hash === "#tricount") {
+    history.replaceState(history.state, "", "#splitwise");
+    document.getElementById("splitwise")?.scrollIntoView();
+  }
+
   const dialog = document.querySelector(".project-focus");
   if (typeof dialog.showModal !== "function") return;
 

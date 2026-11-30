@@ -443,10 +443,10 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .project-focus[open] .project-focus__palette {
-    animation: tricount-palette-reveal 560ms cubic-bezier(.28,.65,.26,1) 80ms both;
+    animation: splitwise-palette-reveal 560ms cubic-bezier(.28,.65,.26,1) 80ms both;
   }
 
-  @keyframes tricount-palette-reveal {
+  @keyframes splitwise-palette-reveal {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0); }
   }
@@ -545,24 +545,24 @@ html:has(.project-focus[open]) { overflow: hidden; }
   height: 100%;
 }
 
-.tricount-project__panel,
+.splitwise-project__panel,
 .operations > .pwc-project__panel {
   inline-size: 56.25%;
   justify-self: start;
 }
 
-.tricount-project__panel {
+.splitwise-project__panel {
   display: grid;
   place-items: center;
   aspect-ratio: 9 / 16;
   background: #ede8de;
 }
 
-.tricount-project__panel picture {
+.splitwise-project__panel picture {
   width: 100%;
 }
 
-.tricount-project__panel img {
+.splitwise-project__panel img {
   display: block;
   width: 100%;
   height: auto;
