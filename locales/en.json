@@ -84,8 +84,6 @@
       "storeDownloads": "First-time downloads",
       "storeConversion": "Conversion rate",
       "storeConversionTidleRate": "2.63%",
-      "storeConversionUpper": "75th percentile",
-      "storeConversionUpperRate": "11.88%",
       "storeConversionPeer": "Peer median",
       "storeConversionPeerRate": "4.00%",
       "storeConversionLower": "25th percentile",
