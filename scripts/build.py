@@ -46,6 +46,9 @@ FAVICON_LINKS = '''<link rel="icon" href="/favicon-receipt.ico?v=20261110-torn1"
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/avatar-receipt-48.png?v=20261110-torn1">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/avatar-receipt-180.png?v=20261110-torn1">'''
 
+# An explicit transparent icon prevents browsers from loading the shared /favicon.ico.
+BLANK_FAVICON_LINK = '<link rel="icon" type="image/gif" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">'
+
 
 def flatten(value, prefix=''):
     result = {}
@@ -140,12 +143,12 @@ def clean_seo(source):
     return source
 
 
-def add_favicon(source):
-    """Apply the selected avatar to every page, replacing old empty icons."""
+def add_favicon(source, links=FAVICON_LINKS):
+    """Replace the page's existing favicon declarations."""
     source = re.sub(r'''<link\b(?=[^>]*\brel\s*=\s*["'](?:icon|shortcut icon|apple-touch-icon|apple-touch-icon-precomposed)["'])[^>]*>\s*''',
                     '', source, flags=re.I)
     # Keep charset first; these links need no script and work on redirect pages.
-    return re.sub(r'(</head\s*>)', lambda match: '\n' + FAVICON_LINKS + '\n' + match[1],
+    return re.sub(r'(</head\s*>)', lambda match: '\n' + links + '\n' + match[1],
                   source, count=1, flags=re.I)
 
 
@@ -312,7 +315,8 @@ def build(base_path='/', output=None, site_url='https://odesa-llc.github.io'):
         if path.suffix in {'.html', '.css', '.js'} and 'vendor' not in path.relative_to(output).parts:
             text = path.read_text()
             if path.suffix == '.html':
-                text = add_favicon(text)
+                links = BLANK_FAVICON_LINK if path.relative_to(output).as_posix() == 'portfolio/index.html' else FAVICON_LINKS
+                text = add_favicon(text, links)
             path.write_text(prefix_paths(text, base_path, path.name))
     namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     ET.register_namespace('', namespace)

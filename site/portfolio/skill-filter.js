@@ -30,6 +30,37 @@
   const noSkills = filter.querySelector(".skill-filter__no-skills");
   const empty = document.querySelector(".skill-filter__empty");
   const status = document.querySelector(".skill-filter__status");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const entrances = new WeakMap();
+
+  function animateEntrance(element, distance, delay = 0) {
+    entrances.get(element)?.cancel();
+    if (reducedMotion.matches || typeof element.animate !== "function") return;
+
+    const animation = element.animate([
+      { opacity: 0, transform: `translateY(${distance}px)` },
+      { opacity: 1, transform: "translateY(0)" },
+    ], { duration: 145, delay, easing: "cubic-bezier(.21,.68,.27,1)", fill: "backwards" });
+    entrances.set(element, animation);
+  }
+
+  function animateOptionRows() {
+    if (reducedMotion.matches) return;
+
+    // Read positions before animating so each wrapped row enters together.
+    const rows = new Map();
+    for (const { option } of choices) {
+      if (option.hidden) continue;
+      const top = option.offsetTop;
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push(option);
+    }
+
+    [...rows.values()].forEach((row, index) => {
+      const delay = 24 + Math.min(index, 5) * 32;
+      for (const option of row) animateEntrance(option, 4, delay);
+    });
+  }
 
   function updateProjects() {
     for (const { id, option, remove } of choices) {
@@ -74,6 +105,7 @@
       if (selected.has(id)) selected.delete(id);
       else selected.add(id);
       updateProjects();
+      if (selected.has(id)) animateEntrance(remove, 4);
     });
     groups[isPopular ? 0 : 1].append(option);
 
@@ -104,6 +136,8 @@
     if (open) {
       search.value = "";
       searchSkills();
+      animateEntrance(panel, -4);
+      animateOptionRows();
       search.focus({ preventScroll: true });
     }
   }
@@ -130,4 +164,5 @@
   });
 
   filter.hidden = false;
+  animateEntrance(toggle, 4);
 })();
