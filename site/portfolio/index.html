@@ -6,11 +6,11 @@
   <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=tidle-period-labels">
+  <link rel="stylesheet" href="operations.css?v=tidle-onward">
   <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=firebase-mark" defer></script>
-  <script src="project-focus.js?v=project-link-reveal" defer></script>
+  <script src="project-focus.js?v=tidle-onward" defer></script>
 </head>
 <body>
   <main>
@@ -120,14 +120,13 @@
           <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
         </div>
         <aside class="project-focus__findings tidle-analysis" aria-labelledby="tidle-analysis-title">
+          <fieldset class="tidle-tracking-periods" aria-label="Tracking timeline" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
+            <input type="radio" name="tidle-tracking-period" id="tidle-period-baseline" checked>
+            <label for="tidle-period-baseline"><!--i18n:portfolio.tidleTimeline.periodBaseline-->Through Dec 1<!--/i18n--></label>
+            <input type="radio" name="tidle-tracking-period" id="tidle-period-next" aria-controls="tidle-tracking-limitations">
+            <label for="tidle-period-next"><!--i18n:portfolio.tidleTimeline.periodNext-->Dec 1 onward<!--/i18n--></label>
+          </fieldset>
           <header class="tidle-analysis__header">
-            <fieldset class="tidle-tracking-periods" aria-label="Tracking timeline" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
-              <input type="radio" name="tidle-tracking-period" id="tidle-period-baseline" checked>
-              <label for="tidle-period-baseline"><!--i18n:portfolio.tidleTimeline.periodBaseline-->Through Dec 1<!--/i18n--></label>
-              <input type="radio" name="tidle-tracking-period" id="tidle-period-next">
-              <label for="tidle-period-next"><!--i18n:portfolio.tidleTimeline.periodNext-->Dec 1 onward<!--/i18n--></label>
-              <p class="tidle-tracking-periods__note"><!--i18n:portfolio.tidleTimeline.periodNextNote-->Starting [go-live date], I began recording when users checked off tasks. This lets me measure how long tasks take to complete and how many new profiles finish a first task within 24 hours or seven days.<!--/i18n--></p>
-            </fieldset>
             <h3 id="tidle-analysis-title"><!--i18n:portfolio.tidleTimeline.title-->Tidle usage<!--/i18n--></h3>
             <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.reportingDates-->Nov 25, 2025 to Nov 27, 2026<!--/i18n--></p>
             <div class="tidle-analysis__totals">
@@ -372,7 +371,7 @@
               </fieldset>
             </div>
           </details>
-          <details class="tidle-analysis__lane">
+          <details class="tidle-analysis__lane" id="tidle-tracking-limitations">
             <summary class="tidle-analysis__lane-summary">
               <h4><!--i18n:portfolio.tidleTimeline.gaps-->Tracking limitations<!--/i18n--></h4>
             </summary>
@@ -380,7 +379,8 @@
               <ul class="tidle-analysis__gaps">
                 <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.firstSession-->Verify iOS first opens and link the first session to the first save<!--/i18n--></li>
                 <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.capture-->Track capture starts and voice outcomes<!--/i18n--></li>
-                <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.completion-->Firebase records completion status. The check-off time and source aren’t captured.<!--/i18n--></li>
+                <li class="tidle-analysis__completion--baseline"><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.completion-->Firebase records completion status. The check-off time and source aren’t captured.<!--/i18n--></li>
+                <li class="tidle-analysis__completion--onward"><span class="tidle-analysis__check" aria-hidden="true">✓</span> <!--i18n:portfolio.tidleTimeline.completionPatched-->Task completion timestamps and source added in code. Firebase deployment pending.<!--/i18n--></li>
                 <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.widgetAdoption-->Measure widget adoption<!--/i18n--></li>
                 <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.widgetToSave-->Track widget taps through to task saves<!--/i18n--></li>
                 <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.returnVisits-->Measure return visits<!--/i18n--></li>
