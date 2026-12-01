@@ -124,9 +124,7 @@
       "profileMix": "76 invités, 14 inscrits",
       "periodTitle": "Périodes de suivi",
       "periodBaseline": "Jusqu’au 1er déc.",
-      "periodBaselineNote": "Données Firebase du 1er déc. 2026",
       "periodNext": "À partir du 1er déc.",
-      "periodNextNote": "À partir du [date de lancement], j’ai commencé à enregistrer le moment où les utilisateurs cochent leurs tâches. Je peux ainsi mesurer le temps nécessaire pour terminer une tâche et le nombre de nouveaux profils qui terminent leur première tâche dans les 24 heures ou les sept jours.",
       "reach": "Audience des pages",
       "reachViews": "Vues",
       "reachTotal": "2 938",
@@ -155,6 +153,7 @@
       "firstSession": "Vérifier les premières ouvertures iOS et relier la première session au premier ajout",
       "capture": "Suivre le début de la saisie et le résultat de la transcription",
       "completion": "Firebase enregistre le statut de la tâche. L’heure de validation et l’origine de l’action ne sont pas enregistrées.",
+      "completionPatched": "L’heure de validation et l’origine de l’action ont été ajoutées au code. Déploiement Firebase en attente.",
       "widgetAdoption": "Mesurer l’adoption des widgets",
       "widgetToSave": "Relier les actions des widgets aux tâches ajoutées",
       "returnVisits": "Mesurer les visites suivantes"
