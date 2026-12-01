@@ -6,7 +6,7 @@
   <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=splitwise-desktop">
+  <link rel="stylesheet" href="operations.css?v=tidle-demographics">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=row-entrance" defer></script>
   <script src="project-focus.js?v=project-paths" defer></script>
@@ -117,6 +117,7 @@
         <aside class="project-focus__findings tidle-analysis" aria-labelledby="tidle-analysis-title">
           <header class="tidle-analysis__header">
             <h3 id="tidle-analysis-title"><!--i18n:portfolio.tidleTimeline.title-->Tidle usage<!--/i18n--></h3>
+            <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.reportingDates-->Nov 25, 2025 to Nov 27, 2026<!--/i18n--></p>
             <div class="tidle-analysis__totals">
               <div>
                 <strong>526</strong>
@@ -135,7 +136,6 @@
               <h4 id="tidle-reach-title"><!--i18n:portfolio.tidleTimeline.reach-->Page reach<!--/i18n--></h4>
             </summary>
             <div class="tidle-analysis__lane-content">
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.reachDates-->Nov 25, 2025 to Nov 27, 2026<!--/i18n--></p>
               <div class="tidle-analysis__reach-chart">
                 <p class="tidle-analysis__reach-total">
                   <span><!--i18n:portfolio.tidleTimeline.reachViews-->Views<!--/i18n--></span>
@@ -178,10 +178,34 @@
           </details>
           <details class="tidle-analysis__lane">
             <summary class="tidle-analysis__lane-summary">
+              <h4 id="tidle-demographics-title"><!--i18n:portfolio.tidleTimeline.demographics-->Demographics<!--/i18n--></h4>
+            </summary>
+            <div class="tidle-analysis__lane-content">
+              <table class="tidle-analysis__country-table" aria-labelledby="tidle-demographics-title">
+                <thead>
+                  <tr>
+                    <th scope="col"><!--i18n:portfolio.tidleTimeline.country-->Country<!--/i18n--></th>
+                    <th scope="col"><!--i18n:portfolio.tidleTimeline.activeUsers-->Active users<!--/i18n--></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryUnitedStates-->United States<!--/i18n--></th><td>343</td></tr>
+                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryFrance-->France<!--/i18n--></th><td>32</td></tr>
+                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryGermany-->Germany<!--/i18n--></th><td>28</td></tr>
+                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryIndia-->India<!--/i18n--></th><td>25</td></tr>
+                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryCanada-->Canada<!--/i18n--></th><td>24</td></tr>
+                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryOther-->Other<!--/i18n--></th><td>77</td></tr>
+                </tbody>
+              </table>
+              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.countryNote-->Users can appear in more than one country row. Unknown locations are excluded.<!--/i18n--></p>
+            </div>
+          </details>
+          <details class="tidle-analysis__lane">
+            <summary class="tidle-analysis__lane-summary">
               <h4 id="tidle-store-title"><!--i18n:portfolio.tidleTimeline.storeAcquisition-->App Store acquisition<!--/i18n--></h4>
             </summary>
             <div class="tidle-analysis__lane-content">
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.storeDates-->App Store Connect · Nov 25, 2025 to Nov 27, 2026<!--/i18n--></p>
+              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.storeSource-->App Store Connect<!--/i18n--></p>
               <ul class="tidle-analysis__pages">
                 <li>
                   <span class="tidle-analysis__dot" aria-hidden="true"></span>
