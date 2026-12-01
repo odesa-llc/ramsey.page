@@ -149,7 +149,7 @@
       "gaps": "Limites du suivi",
       "firstSession": "Vérifier les premières ouvertures iOS et relier la première session au premier ajout",
       "capture": "Suivre le début de la saisie et le résultat de la transcription",
-      "completion": "Suivre où et quand les tâches sont cochées",
+      "completion": "Firebase enregistre le statut de la tâche. L’heure de validation et l’origine de l’action ne sont pas enregistrées.",
       "widgetAdoption": "Mesurer l’adoption des widgets",
       "widgetToSave": "Relier les actions des widgets aux tâches ajoutées",
       "returnVisits": "Mesurer les visites suivantes"
