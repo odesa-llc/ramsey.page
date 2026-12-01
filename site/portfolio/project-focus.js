@@ -88,6 +88,7 @@
     const mark = logo.cloneNode(true);
     const details = detail?.content.cloneNode(true);
     const palette = details?.querySelector(".project-focus__palette");
+    const actions = details?.querySelector(".operations__actions");
     const description = details?.querySelector(".project-focus__description");
     const findings = details?.querySelector(".project-focus__findings");
     findings?.remove();
@@ -119,7 +120,8 @@
     logo.classList.add("project-focus-source");
     dialog.showModal();
 
-    const animateOpening = animate && !reducedMotion.matches;
+    const motionEnabled = !reducedMotion.matches;
+    const animateOpening = animate && motionEnabled;
     const animations = !animateOpening
       ? [main.animate({ opacity: [0, 0] }, { duration: 0, fill: "both" })]
       : [
@@ -137,6 +139,13 @@
           animations.push(detailElement.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }));
         }
       }
+    }
+    if (actions && motionEnabled) {
+      const reveal = actions.animate(
+        { opacity: [0, 1] },
+        { delay: animateOpening ? 260 : 80, duration: 180, fill: "backwards", easing: "ease-out" },
+      );
+      if (animateOpening) animations.push(reveal);
     }
     active = { slug, panel, placeholder, title, logo, opener, animations, viewportWidth: innerWidth, viewportHeight: innerHeight };
   }
