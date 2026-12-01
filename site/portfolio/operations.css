@@ -130,7 +130,7 @@ button.skill-filter__toggle {
   font-weight: 500;
 }
 
-.skill-filter__options[data-skill-group="popular"] button {
+.skill-filter__options[data-skill-group="work"] button {
   gap: 5px;
   padding-inline: 9px;
 }
@@ -141,8 +141,6 @@ button.skill-filter__toggle {
   height: 14px;
   object-fit: contain;
 }
-
-.skill-filter__option-count { color: #666664; }
 
 .skill-filter__no-skills {
   margin: 12px 0 0;

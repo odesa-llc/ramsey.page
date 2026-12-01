@@ -1,39 +1,22 @@
 (() => {
   const catalog = {
-    "zero-to-one": ["0→1 Product", "0 to 1 zero to one greenfield from scratch"],
-    "3d-visualization": ["3D Visualization", "3d visualisation 3d preview interactive model"],
-    ai: ["AI Product Design", "artificial intelligence machine learning ai-assisted generative ai"],
-    "brand-design": ["Brand Design", "branding visual identity rebrand"],
-    "creative-coding": ["Creative Coding", "interactive web generative design"],
-    "design-engineering": ["Design Engineering", "design engineer front-end engineering design technologist code"],
-    "enterprise-ux": ["Enterprise UX", "b2b enterprise product design internal tools"],
-    firebase: ["Firebase", "backend"],
-    "interaction-design": ["Interaction Design", "ixd interaction patterns"],
-    ios: ["iOS", "iphone ipad app development"],
-    "mobile-ui": ["Mobile UI", "mobile app interface smartphone"],
-    "motion-design": ["Motion Design", "animation motion graphics motion ui"],
-    "open-data": ["Open Data", "public data civic data data integration"],
-    "product-analytics": ["Product Analytics", "activation metrics instrumentation measurement app analytics"],
-    "product-design": ["Product Design", "ux ui"],
-    prototyping: ["Prototyping", "working prototype rapid prototyping"],
-    "access-control": ["Role-Based Access", "access control permissions rbac role management"],
-    salesforce: ["Salesforce", "crm service cloud sales cloud", "salesforce-cloud.svg"],
-    stripe: ["Stripe", "payments billing subscriptions", "stripe-mark.svg"],
-    "user-research": ["User Research", "ux research desk research reviews review analysis"],
-    "web-development": ["Web Development", "frontend web app"],
-    mapping: ["Web Mapping", "maps geospatial gis routing"],
-    "workflow-design": ["Workflow Design", "business process service workflows"],
+    work: {
+      "design-engineering": ["Design Engineering", "design engineer front-end engineering designed and built design technologist"],
+      "ai-workflows": ["AI Workflows", "ai product design artificial intelligence generative ai"],
+      "user-research": ["User Research", "ux research desk research reviews"],
+      "product-analytics": ["Product Analytics", "activation metrics instrumentation measurement"],
+      "enterprise-workflows": ["Enterprise Workflows", "enterprise ux b2b crm business processes access control"],
+    },
+    tools: {
+      figma: ["Figma", "presentation layout", "figma-mark.svg"],
+      react: ["React", "reactjs"],
+      "html-css": ["HTML/CSS", "html css"],
+      javascript: ["JavaScript", "vanilla js"],
+      ga4: ["GA4", "google analytics 4"],
+      firebase: ["Firebase", "firestore"],
+      salesforce: ["Salesforce", "crm", "salesforce-cloud.svg"],
+    },
   };
-  const popular = [
-    "interaction-design",
-    "design-engineering",
-    "ai",
-    "product-analytics",
-    "enterprise-ux",
-    "user-research",
-    "motion-design",
-  ];
-  const orderedSkills = [...popular, ...Object.keys(catalog).filter(id => !popular.includes(id))];
   const selected = new Set();
   const projects = [...document.querySelectorAll("section[data-skills]")].map(element => ({
     element,
@@ -100,9 +83,7 @@
     status.textContent = count ? `Showing ${count} ${count === 1 ? "project" : "projects"}.` : "No projects match these filters.";
   }
 
-  const choices = orderedSkills.map(id => {
-    const [label, aliases, mark] = catalog[id];
-    const isPopular = popular.includes(id);
+  function createChoice(group, id, label, aliases, mark) {
     const option = document.createElement("button");
     option.type = "button";
     option.textContent = label;
@@ -114,21 +95,13 @@
       logo.alt = "";
       option.prepend(logo);
     }
-    if (!projects.some(({ skills }) => skills.has(id))) {
-      const count = document.createElement("span");
-      count.className = "skill-filter__option-count";
-      count.textContent = "0";
-      count.setAttribute("aria-hidden", "true");
-      option.append(count);
-      option.setAttribute("aria-label", `${label}, no tagged projects`);
-    }
     option.addEventListener("click", () => {
       if (selected.has(id)) selected.delete(id);
       else selected.add(id);
       updateProjects();
       if (selected.has(id)) animateEntrance(remove, 4);
     });
-    groups[isPopular ? 0 : 1].append(option);
+    group.append(option);
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -142,7 +115,13 @@
     });
     active.append(remove);
     return { id, searchText: `${label} ${aliases}`.toLowerCase(), option, remove };
-  });
+  }
+
+  const choices = groups.flatMap(group =>
+    Object.entries(catalog[group.dataset.skillGroup]).map(([id, [label, aliases, mark]]) =>
+      createChoice(group, id, label, aliases, mark)
+    )
+  );
 
   function searchSkills() {
     const query = search.value.trim().toLowerCase();
