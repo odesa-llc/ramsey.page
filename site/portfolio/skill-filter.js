@@ -13,7 +13,7 @@
       "html-css": ["HTML/CSS", "html css"],
       javascript: ["JavaScript", "vanilla js"],
       ga4: ["GA4", "google analytics 4"],
-      firebase: ["Firebase", "firestore"],
+      firebase: ["Firebase", "firestore", "firebase-mark.svg"],
       salesforce: ["Salesforce", "crm", "salesforce-cloud.svg"],
     },
   };
