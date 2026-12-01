@@ -476,6 +476,8 @@ html:has(.project-focus[open]) { overflow: hidden; }
   margin-block-end: 18px;
 }
 
+.project-focus__heading > .operations__title:focus { outline: none; }
+
 .project-focus__heading > * {
   position: absolute;
   margin: 0;

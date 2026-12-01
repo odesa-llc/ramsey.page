@@ -81,6 +81,8 @@
     const name = document.createElement("h2");
     name.className = "operations__title";
     name.id = "project-focus-title";
+    name.tabIndex = -1;
+    name.autofocus = true;
     name.textContent = title.textContent;
     name.style.fontSize = getComputedStyle(title).fontSize;
     const mark = logo.cloneNode(true);
