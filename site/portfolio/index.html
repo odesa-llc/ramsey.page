@@ -6,7 +6,7 @@
   <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=tidle-onward">
+  <link rel="stylesheet" href="operations.css?v=splitwise-sections">
   <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=firebase-mark" defer></script>
@@ -120,7 +120,7 @@
           <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
         </div>
         <aside class="project-focus__findings tidle-analysis" aria-labelledby="tidle-analysis-title">
-          <fieldset class="tidle-tracking-periods" aria-label="Tracking timeline" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
+          <fieldset class="project-focus__section-switch tidle-tracking-periods" aria-label="Tracking timeline" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
             <input type="radio" name="tidle-tracking-period" id="tidle-period-baseline" checked>
             <label for="tidle-period-baseline"><!--i18n:portfolio.tidleTimeline.periodBaseline-->Through Dec 1<!--/i18n--></label>
             <input type="radio" name="tidle-tracking-period" id="tidle-period-next" aria-controls="tidle-tracking-limitations">
@@ -508,36 +508,40 @@
         </span>
         <p class="project-focus__description"><!--i18n:portfolio.splitwiseMotionDescription-->I reworked Splitwise around the way friends take turns picking up the bill. It reminded me of jazz, where different musicians take the lead while everyone keeps time together. I wanted the app to feel warm and playful, so I used yellow, lilac, and green and let the music’s rhythm guide the motion. The redesign makes it easier for each person to see which expenses they’re part of, what they owe, and how to settle up. I laid out the project presentation in Figma.<!--/i18n--></p>
         <div class="project-focus__findings splitwise-project__findings">
-          <section class="project-focus__feedback" aria-labelledby="splitwise-findings-title">
-            <h3 id="splitwise-findings-title"><!--i18n:portfolio.splitwiseFindingsTitle-->1. Ran user research<!--/i18n--></h3>
+          <fieldset class="project-focus__section-switch" aria-labelledby="project-focus-title">
+            <input type="radio" name="splitwise-project-section" id="splitwise-show-research" aria-controls="splitwise-research" checked>
+            <label id="splitwise-research-label" for="splitwise-show-research"><!--i18n:portfolio.splitwiseFindingsTitle-->1. Ran user research<!--/i18n--></label>
+            <input type="radio" name="splitwise-project-section" id="splitwise-show-principles" aria-controls="splitwise-principles">
+            <label id="splitwise-principles-label" for="splitwise-show-principles"><!--i18n:portfolio.splitwiseGuidingPrinciplesTitle-->2. Set guiding principles<!--/i18n--></label>
+          </fieldset>
+          <section class="project-focus__feedback" id="splitwise-research" aria-labelledby="splitwise-research-label">
             <article class="project-focus__finding">
-              <h4><!--i18n:portfolio.splitwiseGroupsTitle-->Groups and one-to-one expenses<!--/i18n--></h4>
+              <h3><!--i18n:portfolio.splitwiseGroupsTitle-->Groups and one-to-one expenses<!--/i18n--></h3>
               <p class="project-focus__message" lang="en"><!--i18n:portfolio.splitwiseGroupsFinding-->“no way to see how it’s chopped and distributed things up … hard to make a distinction between regular splits and groups you are in”<!--/i18n--></p>
               <a href="https://apps.apple.com/gb/app/splitwise/id458023433?platform=iphone&amp;see-all=reviews#:~:text=Diabolically%20confusing"><!--i18n:portfolio.splitwiseGroupsSource-->App Store review<!--/i18n--> · <time datetime="2026-11-11"><!--i18n:portfolio.splitwiseGroupsDate-->Nov 11, 2026<!--/i18n--></time></a>
             </article>
             <article class="project-focus__finding">
-              <h4><!--i18n:portfolio.splitwiseParticipantsTitle-->Selecting people for a bill<!--/i18n--></h4>
+              <h3><!--i18n:portfolio.splitwiseParticipantsTitle-->Selecting people for a bill<!--/i18n--></h3>
               <p class="project-focus__message"><!--i18n:portfolio.splitwiseParticipantsFinding-->While adding an expense, a reviewer said they could select one person but couldn’t select a second.<!--/i18n--></p>
               <a href="https://appshunter.io/ios/app/splitwise/id458023433/reviews?sort=2#:~:text=I%20want%20to%20add%20an%20expense"><!--i18n:portfolio.splitwiseParticipantsSource-->App Store review<!--/i18n--> · <time datetime="2026-11"><!--i18n:portfolio.splitwiseParticipantsDate-->Early Nov 2026<!--/i18n--></time></a>
             </article>
             <article class="project-focus__finding">
-              <h4><!--i18n:portfolio.splitwiseLateJoinersTitle-->When people join a group late<!--/i18n--></h4>
+              <h3><!--i18n:portfolio.splitwiseLateJoinersTitle-->When people join a group late<!--/i18n--></h3>
               <p class="project-focus__message"><!--i18n:portfolio.splitwiseLateJoinersFinding-->“Some people who joined later are left out of the calculation, so the amounts people owe or are owed are completely off.”<!--/i18n--></p>
               <a href="https://play.google.com/store/apps/details?hl=de&amp;id=com.Splitwise.SplitwiseMobile#:~:text=Die%20App%20rechnet%20leider%20immer%20wieder%20falsch"><!--i18n:portfolio.splitwiseLateJoinersSource-->Google Play review by Darius R (translated from German)<!--/i18n--> · <time datetime="2026-10-17"><!--i18n:portfolio.splitwiseLateJoinersDate-->Oct 17, 2026<!--/i18n--></time></a>
             </article>
           </section>
-          <section class="project-focus__principles" aria-labelledby="splitwise-guiding-principles-title">
-            <h3 id="splitwise-guiding-principles-title"><!--i18n:portfolio.splitwiseGuidingPrinciplesTitle-->2. Set guiding principles<!--/i18n--></h3>
+          <section class="project-focus__principles" id="splitwise-principles" aria-labelledby="splitwise-principles-label">
             <div class="project-focus__principle">
-              <h4 id="splitwise-principle-title"><!--i18n:portfolio.splitwisePrincipleTitle-->Remove Friction<!--/i18n--></h4>
+              <h3 id="splitwise-principle-title"><!--i18n:portfolio.splitwisePrincipleTitle-->Remove Friction<!--/i18n--></h3>
               <p><!--i18n:portfolio.splitwisePrinciple-->If Splitwise can reliably work it out, it should.<!--/i18n--></p>
             </div>
             <div class="project-focus__principle">
-              <h4 id="splitwise-transparency-title"><!--i18n:portfolio.splitwiseTransparencyTitle-->Be Transparent<!--/i18n--></h4>
+              <h3 id="splitwise-transparency-title"><!--i18n:portfolio.splitwiseTransparencyTitle-->Be Transparent<!--/i18n--></h3>
               <p><!--i18n:portfolio.splitwiseTransparency-->Make it easy to see which expenses went into a balance and how each share was calculated.<!--/i18n--></p>
             </div>
             <div class="project-focus__principle">
-              <h4 id="splitwise-accuracy-title"><!--i18n:portfolio.splitwiseAccuracyTitle-->Be Accurate<!--/i18n--></h4>
+              <h3 id="splitwise-accuracy-title"><!--i18n:portfolio.splitwiseAccuracyTitle-->Be Accurate<!--/i18n--></h3>
               <p><!--i18n:portfolio.splitwiseAccuracy-->If it’s unclear who’s included or how an expense should be split, ask before updating anyone’s balance.<!--/i18n--></p>
             </div>
           </section>
