@@ -385,10 +385,6 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .project-focus::backdrop { background: transparent; }
 
-@media (min-width: 992px) {
-  .project-focus { --focus-inset: 32px; }
-}
-
 .project-focus__close {
   position: fixed;
   z-index: 2;
@@ -418,6 +414,17 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .project-focus__close::after { transform: rotate(-45deg); }
 .project-focus__close:hover { background: #f2f1ee; }
 .project-focus__close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (min-width: 992px) {
+  .project-focus {
+    --focus-inset: 32px;
+    --close-inset: calc(16px + env(safe-area-inset-top, 0px));
+    padding-block: var(--close-clearance) var(--focus-inset);
+    scroll-padding-block: var(--close-clearance) 0;
+  }
+
+  .project-focus__close { inset-block: var(--close-inset) auto; }
+}
 
 .project-focus__content {
   width: min(100%, var(--focus-artwork-width));
