@@ -208,6 +208,12 @@
     }
   }
 
+  content.addEventListener("change", event => {
+    if (event.target.name !== "tidle-tracking-period") return;
+    const limitations = content.querySelector("#tidle-tracking-limitations");
+    limitations.open = event.target.id === "tidle-period-next";
+  });
+
   closeButton.addEventListener("click", returnToProjects);
   dialog.addEventListener("cancel", event => {
     event.preventDefault();
