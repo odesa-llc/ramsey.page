@@ -1190,6 +1190,26 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tidle-analysis small,
 .tidle-analysis__metadata { opacity: .72; }
 
+.tidle-analysis__country-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tidle-analysis__country-table :is(th, td) {
+  padding-block: 6px;
+  border-block-end: 1px solid var(--tidle-rule);
+  text-align: start;
+}
+
+.tidle-analysis__country-table tbody th { font-weight: 400; }
+
+.tidle-analysis__country-table tr > :last-child {
+  padding-inline-start: 12px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
 .tidle-analysis__pages,
 .tidle-analysis__milestones,
 .tidle-analysis__gaps {
