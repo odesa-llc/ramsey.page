@@ -1468,7 +1468,11 @@ html:has(.project-focus[open]) { overflow: hidden; }
   padding: 0 2px 4px;
 }
 
-.tidle-analysis__milestones strong { padding: 7px 2px 0; }
+.tidle-analysis__milestone-value {
+  display: grid;
+  gap: 2px;
+  padding: 7px 2px 0;
+}
 
 .tidle-analysis__track {
   position: relative;
