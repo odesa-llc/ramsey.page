@@ -311,19 +311,33 @@ button.skill-filter__toggle {
   opacity: var(--secondary-mark-opacity);
 }
 
-.operations__website {
-  display: block;
-  width: fit-content;
-  margin-top: 5px;
-  color: rgb(0 0 0 / var(--secondary-mark-opacity));
-  font-size: 12px;
+.operations__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.operations__website,
+.operations__explore {
+  font: inherit;
+  font-size: 13px;
   line-height: 1.4;
-  text-decoration: none;
+  letter-spacing: normal;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100, "opsz" 18, "wght" 500;
+}
+
+.operations__website {
+  color: #707070;
+  text-decoration: underline;
+  text-decoration-color: #b7b7b2;
+  text-underline-offset: .2em;
 }
 
 .operations__website:is(:hover, :focus-visible) {
-  color: #737373;
-  text-decoration: underline;
+  color: #4b4b4b;
+  text-decoration-color: currentColor;
 }
 
 .operations__panel {
@@ -412,17 +426,26 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .project-focus__close-icon::after {
   content: "";
   grid-area: 1 / 1;
-  inline-size: 13px;
+  inline-size: 11px;
   border-block-start: 1.5px solid currentColor;
 }
 
 .project-focus__close-icon::before { transform: rotate(45deg); }
 .project-focus__close-icon::after { transform: rotate(-45deg); }
-.project-focus__close:focus-visible { outline: none; }
-.project-focus__close:focus-visible .project-focus__close-icon { outline: 2px solid currentColor; outline-offset: 2px; }
-
 @media (hover: hover) {
   .project-focus__close:hover .project-focus__close-icon { background: #f5f4f1; }
+}
+
+.project-focus__close:focus-visible { outline: none; }
+.project-focus__close:focus-visible .project-focus__close-icon { background: #e4e3de; }
+
+@media (forced-colors: active) {
+  .project-focus__close:focus-visible .project-focus__close-icon {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    color: HighlightText;
+    background: Highlight;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -444,6 +467,8 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .project-focus__content {
   width: min(100%, var(--focus-artwork-width));
 }
+
+.project-focus__content > .operations__actions { margin-block-end: 16px; }
 
 .project-focus__heading {
   position: relative;
@@ -879,11 +904,7 @@ html:has(.project-focus[open]) { overflow: hidden; }
   padding: 0;
   border: 0;
   background: none;
-  color: #747474;
-  font: inherit;
-  letter-spacing: inherit;
-  font-weight: 500;
-  font-variation-settings: "wdth" 100, "opsz" 18, "wght" 500;
+  color: #858585;
 }
 
 @media (max-width: 991px) {

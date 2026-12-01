@@ -6,7 +6,7 @@
   <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=project-close-light">
+  <link rel="stylesheet" href="operations.css?v=project-actions">
   <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=firebase-mark" defer></script>
@@ -42,8 +42,6 @@
       <header class="operations__identity">
         <div>
           <h1 class="operations__title" id="operations-title">Tidle</h1>
-          <a class="operations__website" href="https://tidle.app">tidle.app</a>
-          <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
         </div>
         <img class="operations__project-icon tidle-project__icon" src="assets/tidle-app-icon.jpg" alt="" width="18" height="18">
       </header>
@@ -110,10 +108,14 @@
 
       <div class="operations__copy">
         <p>I designed, built, and shipped Tidle for iPhone + iPad. It turns quick notes into to-dos you can set reminders for or keep in view with a widget. Firebase for the backend and Stripe for payments.</p>
-        <button class="operations__explore" type="button" disabled>Explore <span aria-hidden="true">→</span></button>
+        <div class="operations__actions">
+          <a class="operations__website" href="https://tidle.app">tidle.app</a>
+          <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
+          <button class="operations__explore" type="button" disabled>Explore <span aria-hidden="true">→</span></button>
+        </div>
       </div>
       <template class="project-focus__detail">
-        <div>
+        <div class="operations__actions">
           <a class="operations__website" href="https://tidle.app">tidle.app</a>
           <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
         </div>
@@ -544,7 +546,6 @@
             <span aria-hidden="true">ramsey hatoum</span>
             <span aria-hidden="true">ramsey hatoum</span>
           </h2>
-          <a class="operations__website" href="https://ramsey.page/">ramsey.page</a>
         </div>
       </header>
 
@@ -701,6 +702,7 @@
 
       <div class="operations__copy">
         <p><!--i18n:portfolio.closetDescription-->I built an interactive closet for my sewing projects. The pieces sway on a rail and open into notes about how I made them.<!--/i18n--></p>
+        <a class="operations__website" href="https://ramsey.page/">ramsey.page</a>
       </div>
     </section>
 
