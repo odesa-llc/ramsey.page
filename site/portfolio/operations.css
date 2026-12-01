@@ -1259,8 +1259,12 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tidle-analysis small,
 .tidle-analysis__metadata { opacity: .72; }
 
+.tidle-analysis__reach-chart,
 .tidle-analysis__country-table {
-  inline-size: 100%;
+  inline-size: min(100%, 22rem);
+}
+
+.tidle-analysis__country-table {
   border-collapse: collapse;
   font-size: 14px;
 }
