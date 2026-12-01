@@ -1298,7 +1298,7 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .tidle-analysis__conversion {
-  inline-size: min(100%, 13rem);
+  inline-size: min(100%, 15.625rem);
   display: grid;
   gap: 4px;
   margin: 6px 0 0;
@@ -1310,12 +1310,13 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .tidle-analysis__conversion-plot {
-  --conversion-blue: #3c59ba;
-  --conversion-tidle-position: calc(100% * var(--conversion-tidle) / var(--conversion-median));
+  --conversion-height: 3.625rem;
+  --conversion-scale: calc(var(--conversion-height) / var(--conversion-median));
+  --conversion-lower-position: calc(var(--conversion-scale) * var(--conversion-lower));
   display: grid;
-  grid-template: auto .75rem auto / minmax(0, 1fr) max-content;
-  align-items: start;
-  gap: 4px;
+  grid-template: var(--conversion-height) auto / repeat(2, minmax(0, 1fr)) max-content;
+  gap: 6px 8px;
+  isolation: isolate;
   margin: 0;
   color: #4e5767;
   font-size: .6875rem;
@@ -1325,30 +1326,19 @@ html:has(.project-focus[open]) { overflow: hidden; }
 .tidle-analysis__conversion-plot::before,
 .tidle-analysis__conversion-plot::after {
   content: "";
-  grid-area: 2 / 1 / 3 / -1;
-  align-self: stretch;
+  grid-area: 1 / 1 / 2 / 3;
+  align-self: end;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .tidle-analysis__conversion-plot::before {
-  border-radius: 3px;
-  background: linear-gradient(
-    to right,
-    var(--conversion-blue) 0 var(--conversion-tidle-position),
-    #dce4fa var(--conversion-tidle-position) 100%
-  );
+  border-block-end: 1px solid #b9c1cd;
 }
 
 .tidle-analysis__conversion-plot::after {
-  justify-self: start;
-  margin-inline-start: calc(100% * var(--conversion-lower) / var(--conversion-median));
-  border-inline-start: 2px dotted #fff;
-}
-
-.tidle-analysis__conversion-label {
-  display: grid;
-  gap: 1px;
-  padding-block: 2px;
-  white-space: nowrap;
+  margin-block-end: var(--conversion-lower-position);
+  border-block-end: 1px dotted #263a51;
 }
 
 .tidle-analysis__conversion-label dd {
@@ -1358,25 +1348,64 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .tidle-analysis__conversion-label--tidle {
-  grid-area: 1 / 1 / 2 / -1;
-  justify-self: start;
-  margin-inline-start: var(--conversion-tidle-position);
-  transform: translateX(-50%);
-  display: flex;
-  gap: 4px;
-  color: var(--conversion-blue);
+  --conversion-value: var(--conversion-tidle);
+  --conversion-bar-color: var(--tidle-recorded);
+  grid-column: 1;
+}
+
+.tidle-analysis__conversion-label--median {
+  --conversion-value: var(--conversion-median);
+  --conversion-bar-color: color-mix(in srgb, var(--tidle-recorded) 27%, transparent);
+  grid-column: 2;
+}
+
+:is(.tidle-analysis__conversion-label--tidle, .tidle-analysis__conversion-label--median) {
+  --conversion-bar-height: calc(var(--conversion-scale) * var(--conversion-value));
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  min-inline-size: 0;
+  text-align: center;
+}
+
+:is(.tidle-analysis__conversion-label--tidle, .tidle-analysis__conversion-label--median)::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: end;
+  inline-size: 88%;
+  block-size: var(--conversion-bar-height);
+  background: var(--conversion-bar-color);
+}
+
+:is(.tidle-analysis__conversion-label--tidle, .tidle-analysis__conversion-label--median) dt {
+  grid-area: 2 / 1;
+}
+
+:is(.tidle-analysis__conversion-label--tidle, .tidle-analysis__conversion-label--median) dd {
+  grid-area: 1 / 1;
+  align-self: end;
+  z-index: 2;
+  margin-block-end: max(0px, calc(var(--conversion-bar-height) - 1lh - 5px));
+  color: #102c45;
+}
+
+.tidle-analysis__conversion-label--tidle dt {
+  color: #111216;
   font-weight: 600;
 }
 
-.tidle-analysis__conversion-label--lower { grid-area: 3 / 1; }
-
-.tidle-analysis__conversion-label--median {
-  grid-area: 3 / 2;
-  padding-inline: 5px;
-  border-radius: 4px;
-  background: #eef1f7;
-  text-align: end;
+.tidle-analysis__conversion-label--lower {
+  grid-area: 1 / 3;
+  display: grid;
+  align-self: end;
+  gap: 1px;
+  margin-block-end: var(--conversion-lower-position);
+  transform: translateY(50%);
+  white-space: nowrap;
 }
+
+.tidle-analysis__conversion-label--lower dd { grid-row: 1; }
 
 .tidle-analysis__dot {
   inline-size: 8px;
