@@ -74,6 +74,7 @@
     "parisAlt": "Paris street"
   },
   "portfolio": {
+    "closeProject": "Close project",
     "closetLink": "Visit ramsey.page",
     "closetDemo": "Two leather bags, a jacket, and a ribbed cap sway on a clothes rail.",
     "closetDescription": "I built an interactive closet for my sewing projects. The pieces sway on a rail and open into notes about how I made them.",

@@ -9,7 +9,7 @@
   if (typeof dialog.showModal !== "function") return;
 
   const content = dialog.querySelector(".project-focus__content");
-  const back = dialog.querySelector(".project-focus__back");
+  const closeButton = dialog.querySelector(".project-focus__close");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const listing = new URL(".", document.baseURI);
   const base = document.querySelector("base");
@@ -124,7 +124,7 @@
           slide(heading, headingStart, true),
           slide(panel, panelBox),
           main.animate({ opacity: [1, 0] }, { duration, fill: "both", easing: "ease-out" }),
-          back.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }),
+          closeButton.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }),
         ];
     if (animateOpening) {
       for (const detailElement of [description, findings]) {
@@ -194,7 +194,7 @@
     }
   }
 
-  back.addEventListener("click", returnToProjects);
+  closeButton.addEventListener("click", returnToProjects);
   dialog.addEventListener("cancel", event => {
     event.preventDefault();
     returnToProjects();

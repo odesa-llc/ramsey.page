@@ -74,6 +74,7 @@
     "parisAlt": "Rue parisienne"
   },
   "portfolio": {
+    "closeProject": "Fermer le projet",
     "closetLink": "Visiter ramsey.page",
     "closetDemo": "Deux sacs en cuir, une veste et un bonnet côtelé oscillent sur une tringle.",
     "closetDescription": "J’ai créé un dressing interactif pour mes projets de couture. Les pièces se balancent sur une tringle et donnent accès à mes notes de fabrication.",

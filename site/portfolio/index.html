@@ -6,11 +6,11 @@
   <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=work-and-tools">
+  <link rel="stylesheet" href="operations.css?v=project-close">
   <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=firebase-mark" defer></script>
-  <script src="project-focus.js?v=project-paths" defer></script>
+  <script src="project-focus.js?v=project-close" defer></script>
 </head>
 <body>
   <main>
@@ -710,7 +710,8 @@
     <p class="skill-filter__status" role="status"></p>
   </main>
   <dialog class="project-focus" aria-labelledby="project-focus-title">
-    <button class="project-focus__back" type="button" autofocus>Back to projects</button>
+    <button class="project-focus__close" type="button" aria-label="Close project"
+      data-i18n-aria-label="portfolio.closeProject" autofocus></button>
     <div class="project-focus__content"></div>
   </dialog>
 </body>

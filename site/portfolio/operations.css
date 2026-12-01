@@ -337,7 +337,7 @@ button.skill-filter__toggle {
 
 .project-focus__trigger,
 .project-focus__artwork-trigger,
-.project-focus__back {
+.project-focus__close {
   padding: 0;
   border: 0;
   background: none;
@@ -364,6 +364,9 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .project-focus {
   --focus-inset: 20px;
+  --close-size: 48px;
+  --close-inset: calc(16px + env(safe-area-inset-bottom, 0px));
+  --close-clearance: calc(var(--close-size) + var(--close-inset) + 12px);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -372,6 +375,8 @@ html:has(.project-focus[open]) { overflow: hidden; }
   max-height: none;
   margin: 0;
   padding: var(--focus-inset);
+  padding-block-end: var(--close-clearance);
+  scroll-padding-block-end: var(--close-clearance);
   border: 0;
   background: transparent;
   color: inherit;
@@ -384,17 +389,35 @@ html:has(.project-focus[open]) { overflow: hidden; }
   .project-focus { --focus-inset: 32px; }
 }
 
-.project-focus__back {
-  position: absolute;
+.project-focus__close {
+  position: fixed;
   z-index: 2;
-  inset-block-start: var(--focus-inset);
-  inset-inline-end: var(--focus-inset);
-  color: #4b4b4b;
-  font-size: 13px;
-  line-height: 1.6;
+  inset-block-end: var(--close-inset);
+  inset-inline: 0;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  inline-size: var(--close-size);
+  block-size: var(--close-size);
+  border: 1px solid #878783;
+  border-radius: 50%;
+  color: #292927;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
 }
 
-.project-focus__back:hover { text-decoration: underline; }
+.project-focus__close::before,
+.project-focus__close::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 17px;
+  border-block-start: 2px solid currentColor;
+}
+
+.project-focus__close::before { transform: rotate(45deg); }
+.project-focus__close::after { transform: rotate(-45deg); }
+.project-focus__close:hover { background: #f2f1ee; }
+.project-focus__close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .project-focus__content {
   width: min(100%, var(--focus-artwork-width));
