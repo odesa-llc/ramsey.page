@@ -124,9 +124,7 @@
       "profileMix": "76 guest, 14 registered",
       "periodTitle": "Tracking timeline",
       "periodBaseline": "Through Dec 1",
-      "periodBaselineNote": "Dec 1, 2026 Firebase snapshot",
       "periodNext": "Dec 1 onward",
-      "periodNextNote": "Starting [go-live date], I began recording when users checked off tasks. This lets me measure how long tasks take to complete and how many new profiles finish a first task within 24 hours or seven days.",
       "reach": "Page reach",
       "reachViews": "Views",
       "reachTotal": "2,938",
@@ -155,6 +153,7 @@
       "firstSession": "Verify iOS first opens and link the first session to the first save",
       "capture": "Track capture starts and voice outcomes",
       "completion": "Firebase records completion status. The check-off time and source aren’t captured.",
+      "completionPatched": "Task completion timestamps and source added in code. Firebase deployment pending.",
       "widgetAdoption": "Measure widget adoption",
       "widgetToSave": "Track widget taps through to task saves",
       "returnVisits": "Measure return visits"
