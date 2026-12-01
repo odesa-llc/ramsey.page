@@ -742,17 +742,31 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 @media (min-width: 992px) {
   .project-focus__content:has(.splitwise-project__findings) {
-    --splitwise-gap: clamp(24px, 3vw, 48px);
+    display: grid;
+    grid-template-columns: min(28vw, 22.5rem) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 48px);
     width: min(100%, 72rem);
   }
 
+  .project-focus__content:has(.splitwise-project__findings) > .project-focus__heading {
+    grid-column: 1 / -1;
+  }
+
   .project-focus__columns:has(> .splitwise-project__panel) {
-    grid-template-columns: min(28vw, 22.5rem) minmax(0, 1fr);
-    gap: var(--splitwise-gap);
+    display: contents;
+  }
+
+  .splitwise-project__description {
+    grid-area: 2 / 1;
   }
 
   .project-focus__columns > .splitwise-project__panel {
+    grid-area: 3 / 1;
     inline-size: 100%;
+  }
+
+  .splitwise-project__findings {
+    grid-area: 2 / 2 / span 2;
   }
 }
 
@@ -1215,7 +1229,7 @@ html:has(.project-focus[open]) { overflow: hidden; }
   70% { opacity: .32; }
 }
 
-.tidle-tracking-periods { margin-block-end: 10px; }
+.tidle-tracking-periods { inline-size: 100%; }
 
 .tidle-analysis:has(#tidle-period-next:checked) > :not(.tidle-tracking-periods, #tidle-tracking-limitations) {
   display: none;
