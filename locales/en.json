@@ -149,7 +149,7 @@
       "gaps": "Tracking limitations",
       "firstSession": "Verify iOS first opens and link the first session to the first save",
       "capture": "Track capture starts and voice outcomes",
-      "completion": "Track when and where tasks are checked off",
+      "completion": "Firebase records completion status. The check-off time and source aren’t captured.",
       "widgetAdoption": "Measure widget adoption",
       "widgetToSave": "Track widget taps through to task saves",
       "returnVisits": "Measure return visits"
