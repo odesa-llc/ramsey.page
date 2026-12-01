@@ -609,6 +609,34 @@ html:has(.project-focus[open]) { overflow: hidden; }
   height: auto;
 }
 
+@media (min-width: 992px) {
+  .project-focus__content:has(.splitwise-project__findings) {
+    --splitwise-gap: clamp(24px, 3vw, 48px);
+    width: min(100%, 72rem);
+  }
+
+  .project-focus__columns:has(> .splitwise-project__panel) {
+    grid-template-columns: min(28vw, 22.5rem) minmax(0, 1fr);
+    gap: var(--splitwise-gap);
+  }
+
+  .project-focus__columns > .splitwise-project__panel {
+    inline-size: 100%;
+  }
+
+  .splitwise-project__findings {
+    max-inline-size: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--splitwise-gap);
+  }
+
+  .splitwise-project__findings > .project-focus__principles {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
 .pwc-project__panel {
   aspect-ratio: 9 / 16;
   background: #f7f6f3;
