@@ -1166,6 +1166,70 @@ html:has(.project-focus[open]) { overflow: hidden; }
   70% { opacity: .32; }
 }
 
+.tidle-tracking-periods {
+  position: relative;
+  inline-size: min(100%, 28rem);
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.tidle-tracking-periods legend {
+  margin-block-end: 6px;
+  padding: 0;
+  font-size: 12px;
+  opacity: .72;
+}
+
+.tidle-tracking-periods input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+.tidle-tracking-periods label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-block-size: 36px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tidle-tracking-periods label::before {
+  content: "";
+  block-size: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.tidle-tracking-periods input:checked + label { font-weight: 600; }
+.tidle-tracking-periods input:checked + label::before { background: #339cff; }
+.tidle-tracking-periods input:focus-visible + label {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.tidle-tracking-periods__note {
+  grid-column: 1 / -1;
+  display: none;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#tidle-period-baseline:checked ~ .tidle-tracking-periods__note--baseline,
+#tidle-period-next:checked ~ .tidle-tracking-periods__note--next { display: block; }
+
+@media (pointer: coarse) {
+  .tidle-tracking-periods label { min-block-size: 44px; }
+}
+
 .tidle-analysis {
   --tidle-recorded: #339cff;
   --tidle-gap: #e25507;
