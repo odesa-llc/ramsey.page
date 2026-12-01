@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
   <link rel="stylesheet" href="operations.css?v=tidle-task-activity-legend">
+  <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=project-tags" defer></script>
   <script src="project-focus.js?v=project-paths" defer></script>
@@ -278,6 +279,87 @@
                   </li>
                 </ol>
               </div>
+            </div>
+          </details>
+          <details class="tidle-analysis__lane">
+            <summary class="tidle-analysis__lane-summary">
+              <h4 id="tidle-tap-map-title"><!--i18n:portfolio.tidleTapMap.title-->Where people tap (draft)<!--/i18n--></h4>
+            </summary>
+            <div class="tidle-analysis__lane-content">
+              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTapMap.context-->Task page · iOS app · Illustrative data<!--/i18n--></p>
+              <fieldset class="tidle-tap-map">
+                <legend class="tidle-tap-map__visually-hidden"><!--i18n:portfolio.tidleTapMap.selector-->Tap map view<!--/i18n--></legend>
+                <input class="tidle-tap-map__visually-hidden" type="radio" name="tidle-tap-map-view" id="tidle-tap-map-first" checked>
+                <input class="tidle-tap-map__visually-hidden" type="radio" name="tidle-tap-map-view" id="tidle-tap-map-dead">
+                <div class="tidle-tap-map__switch">
+                  <label for="tidle-tap-map-first"><!--i18n:portfolio.tidleTapMap.first-->First taps<!--/i18n--></label>
+                  <label for="tidle-tap-map-dead"><!--i18n:portfolio.tidleTapMap.dead-->Dead taps<!--/i18n--></label>
+                </div>
+                <div class="tidle-tap-map__layout">
+                  <figure class="tidle-tap-map__stage">
+                    <div class="tidle-tap-map__screen">
+                      <img src="assets/tidle-task-screen.jpg" width="600" height="1298" loading="lazy" decoding="async" alt="Tidle’s Task screen with a date strip, To Do list, and Add a task field" data-i18n-alt="portfolio.tidleTapMap.image">
+                      <div class="tidle-tap-map__heat" data-tap-view="first" aria-hidden="true">
+                        <span class="tidle-tap-map__spot" style="--x:30%;--y:68.1%;--diameter:45%;--strength:0.91"><span>1</span></span>
+                        <span class="tidle-tap-map__spot" style="--x:19%;--y:44.5%;--diameter:33%;--strength:0.78"><span>2</span></span>
+                        <span class="tidle-tap-map__spot" style="--x:49.4%;--y:22.3%;--diameter:29%;--strength:0.67"><span>3</span></span>
+                      </div>
+                      <div class="tidle-tap-map__heat" data-tap-view="dead" aria-hidden="true">
+                        <span class="tidle-tap-map__spot" style="--x:18.3%;--y:35.8%;--diameter:40%;--strength:0.86"><span>1</span></span>
+                        <span class="tidle-tap-map__spot" style="--x:49%;--y:30.3%;--diameter:30%;--strength:0.74"><span>2</span></span>
+                        <span class="tidle-tap-map__spot" style="--x:76%;--y:49.8%;--diameter:24%;--strength:0.65"><span>3</span></span>
+                      </div>
+                    </div>
+                    <figcaption class="tidle-tap-map__scale"><!--i18n:portfolio.tidleTapMap.lower-->Lower<!--/i18n--> <span aria-hidden="true"></span> <!--i18n:portfolio.tidleTapMap.higher-->Higher intensity<!--/i18n--></figcaption>
+                  </figure>
+                  <div data-tap-view="first">
+                    <table class="tidle-tap-map__table">
+                      <caption><!--i18n:portfolio.tidleTapMap.firstHeading-->First tap by location<!--/i18n--></caption>
+                      <thead><tr><th scope="col"><!--i18n:portfolio.tidleTapMap.area-->On-screen area<!--/i18n--></th><th scope="col"><!--i18n:portfolio.tidleTapMap.sessions-->Sessions<!--/i18n--></th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">1</span><!--i18n:portfolio.tidleTapMap.entry-->Add a task field<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:45%" aria-hidden="true"></span></th>
+                          <td><strong>18</strong> <small>45%</small></td>
+                        </tr>
+                        <tr>
+                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">2</span><!--i18n:portfolio.tidleTapMap.check-->Task checkbox<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:25%" aria-hidden="true"></span></th>
+                          <td><strong>10</strong> <small>25%</small></td>
+                        </tr>
+                        <tr>
+                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">3</span><!--i18n:portfolio.tidleTapMap.date-->Date strip<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:17.5%" aria-hidden="true"></span></th>
+                          <td><strong>7</strong> <small>17.5%</small></td>
+                        </tr>
+                        <tr>
+                          <th scope="row" class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTapMap.elsewhere-->Elsewhere<!--/i18n--></th>
+                          <td><strong>5</strong> <small>12.5%</small></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p class="tidle-analysis__metadata tidle-tap-map__note"><!--i18n:portfolio.tidleTapMap.firstNote-->One first tap per session · 40 sample sessions<!--/i18n--></p>
+                  </div>
+                  <div data-tap-view="dead">
+                    <table class="tidle-tap-map__table">
+                      <caption><!--i18n:portfolio.tidleTapMap.deadHeading-->Taps with no visible response<!--/i18n--></caption>
+                      <thead><tr><th scope="col"><!--i18n:portfolio.tidleTapMap.area-->On-screen area<!--/i18n--></th><th scope="col"><!--i18n:portfolio.tidleTapMap.taps-->Taps<!--/i18n--></th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">1</span><!--i18n:portfolio.tidleTapMap.todo-->To Do heading<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:50%" aria-hidden="true"></span></th>
+                          <td><strong>8</strong></td>
+                        </tr>
+                        <tr>
+                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">2</span><!--i18n:portfolio.tidleTapMap.belowDate-->Below the date strip<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:31.25%" aria-hidden="true"></span></th>
+                          <td><strong>5</strong></td>
+                        </tr>
+                        <tr>
+                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">3</span><!--i18n:portfolio.tidleTapMap.between-->Between task rows<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:18.75%" aria-hidden="true"></span></th>
+                          <td><strong>3</strong></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p class="tidle-analysis__metadata tidle-tap-map__note"><!--i18n:portfolio.tidleTapMap.deadNote-->16 sample taps across 9 of 40 sample sessions<!--/i18n--></p>
+                  </div>
+                </div>
+              </fieldset>
             </div>
           </details>
           <details class="tidle-analysis__lane">
