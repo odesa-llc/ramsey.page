@@ -1,19 +1,38 @@
 (() => {
   const catalog = {
-    "access-control": ["Access control", "permissions rbac role management"],
-    ai: ["AI", "artificial intelligence machine learning"],
-    figma: ["Figma", "", "figma-mark.svg"],
+    "zero-to-one": ["0→1 Product", "0 to 1 zero to one greenfield from scratch"],
+    "3d-visualization": ["3D Visualization", "3d visualisation 3d preview interactive model"],
+    ai: ["AI Product Design", "artificial intelligence machine learning ai-assisted generative ai"],
+    "brand-design": ["Brand Design", "branding visual identity rebrand"],
+    "creative-coding": ["Creative Coding", "interactive web generative design"],
+    "design-engineering": ["Design Engineering", "design engineer front-end engineering design technologist code"],
+    "enterprise-ux": ["Enterprise UX", "b2b enterprise product design internal tools"],
     firebase: ["Firebase", "backend"],
+    "interaction-design": ["Interaction Design", "ixd interaction patterns"],
     ios: ["iOS", "iphone ipad app development"],
-    mapping: ["Mapping", "maps geospatial gis routing"],
-    "open-data": ["Open data", "public data civic data data integration"],
-    "product-design": ["Product design", "ux ui interaction design"],
+    "mobile-ui": ["Mobile UI", "mobile app interface smartphone"],
+    "motion-design": ["Motion Design", "animation motion graphics motion ui"],
+    "open-data": ["Open Data", "public data civic data data integration"],
+    "product-analytics": ["Product Analytics", "activation metrics instrumentation measurement app analytics"],
+    "product-design": ["Product Design", "ux ui"],
+    prototyping: ["Prototyping", "working prototype rapid prototyping"],
+    "access-control": ["Role-Based Access", "access control permissions rbac role management"],
     salesforce: ["Salesforce", "crm service cloud sales cloud", "salesforce-cloud.svg"],
     stripe: ["Stripe", "payments billing subscriptions", "stripe-mark.svg"],
-    "user-research": ["User research", "ux research usability testing interviews surveys"],
-    "web-development": ["Web development", "frontend web app"],
+    "user-research": ["User Research", "ux research desk research reviews review analysis"],
+    "web-development": ["Web Development", "frontend web app"],
+    mapping: ["Web Mapping", "maps geospatial gis routing"],
+    "workflow-design": ["Workflow Design", "business process service workflows"],
   };
-  const popular = ["stripe", "figma", "ai", "salesforce"];
+  const popular = [
+    "interaction-design",
+    "design-engineering",
+    "ai",
+    "product-analytics",
+    "enterprise-ux",
+    "user-research",
+    "motion-design",
+  ];
   const orderedSkills = [...popular, ...Object.keys(catalog).filter(id => !popular.includes(id))];
   const selected = new Set();
   const projects = [...document.querySelectorAll("section[data-skills]")].map(element => ({
@@ -26,6 +45,7 @@
   const panel = filter.querySelector(".skill-filter__panel");
   const search = filter.querySelector(".skill-filter__search");
   const active = filter.querySelector(".skill-filter__active");
+  const all = filter.querySelector(".skill-filter__all");
   const groups = [...filter.querySelectorAll("[data-skill-group]")];
   const noSkills = filter.querySelector(".skill-filter__no-skills");
   const empty = document.querySelector(".skill-filter__empty");
@@ -49,7 +69,7 @@
 
     // Read positions before animating so each wrapped row enters together.
     const rows = new Map();
-    for (const { option } of choices) {
+    for (const option of [all, ...choices.map(({ option }) => option)]) {
       if (option.hidden) continue;
       const top = option.offsetTop;
       if (!rows.has(top)) rows.set(top, []);
@@ -68,6 +88,7 @@
       remove.hidden = !selected.has(id);
     }
     active.hidden = selected.size === 0;
+    all.setAttribute("aria-pressed", String(selected.size === 0));
 
     let count = 0;
     for (const { element, skills } of projects) {
@@ -86,7 +107,7 @@
     option.type = "button";
     option.textContent = label;
     option.setAttribute("aria-pressed", "false");
-    if (isPopular && mark) {
+    if (mark) {
       const logo = document.createElement("img");
       logo.className = "skill-filter__logo";
       logo.src = `assets/${mark}`;
@@ -125,6 +146,7 @@
 
   function searchSkills() {
     const query = search.value.trim().toLowerCase();
+    all.hidden = query !== "";
     for (const { option, searchText } of choices) option.hidden = !searchText.includes(query);
     for (const group of groups) group.parentElement.hidden = !group.querySelector("button:not([hidden])");
     noSkills.hidden = choices.some(({ option }) => !option.hidden);
@@ -143,6 +165,10 @@
   }
 
   toggle.addEventListener("click", () => setOpen(panel.hidden));
+  all.addEventListener("click", () => {
+    selected.clear();
+    updateProjects();
+  });
   search.addEventListener("input", searchSkills);
   filter.addEventListener("keydown", event => {
     if (event.key !== "Escape" || panel.hidden) return;
