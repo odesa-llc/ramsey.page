@@ -12,3 +12,7 @@ and `site/concepts/tile-layout-1.html` through `tile-layout-4.html`.
 
 Project-page openings start with the title and description. Omit category or
 platform labels above project titles.
+
+## Publishing routine copy and layout edits
+
+My request authorizes publishing routine copy and layout edits. Use the existing deployment pipeline. Once it succeeds, check the exact live URL once for the requested change. Skip separate review and extra manual checks. Investigate if deployment fails or the live page still shows the old version.
