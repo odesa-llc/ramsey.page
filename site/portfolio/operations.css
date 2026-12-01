@@ -395,25 +395,40 @@ html:has(.project-focus[open]) { overflow: hidden; }
   place-items: center;
   inline-size: var(--close-size);
   block-size: var(--close-size);
-  border: 1px solid #878783;
-  border-radius: 50%;
-  color: #292927;
-  background: #fff;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
 }
 
-.project-focus__close::before,
-.project-focus__close::after {
+.project-focus__close-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 1px solid #cccac5;
+  border-radius: 50%;
+  color: #42423e;
+  background: #fff;
+}
+
+.project-focus__close-icon::before,
+.project-focus__close-icon::after {
   content: "";
   grid-area: 1 / 1;
-  inline-size: 17px;
-  border-block-start: 2px solid currentColor;
+  inline-size: 13px;
+  border-block-start: 1.5px solid currentColor;
 }
 
-.project-focus__close::before { transform: rotate(45deg); }
-.project-focus__close::after { transform: rotate(-45deg); }
-.project-focus__close:hover { background: #f2f1ee; }
-.project-focus__close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.project-focus__close-icon::before { transform: rotate(45deg); }
+.project-focus__close-icon::after { transform: rotate(-45deg); }
+.project-focus__close:focus-visible { outline: none; }
+.project-focus__close:focus-visible .project-focus__close-icon { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (hover: hover) {
+  .project-focus__close:hover .project-focus__close-icon { background: #f5f4f1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-focus__close-icon { transition: background-color 160ms ease, transform 160ms ease; }
+  .project-focus__close:active .project-focus__close-icon { transform: scale(.93); }
+}
 
 @media (min-width: 992px) {
   .project-focus {

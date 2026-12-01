@@ -124,7 +124,10 @@
           slide(heading, headingStart, true),
           slide(panel, panelBox),
           main.animate({ opacity: [1, 0] }, { duration, fill: "both", easing: "ease-out" }),
-          closeButton.animate({ opacity: [0, 1] }, { duration, easing: "ease-in" }),
+          closeButton.animate(
+            { opacity: [0, 1], transform: ["translateY(3px)", "none"] },
+            { duration: 220, fill: "both", easing: "ease-out" },
+          ),
         ];
     if (animateOpening) {
       for (const detailElement of [description, findings]) {
