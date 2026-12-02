@@ -775,6 +775,84 @@ html:has(.project-focus[open]) { overflow: hidden; }
   background: #f7f6f3;
 }
 
+#airline-role-project.pwc-airline__study {
+  min-inline-size: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.pwc-airline__study > h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pwc-airline__study .project-focus__section-switch {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(6px, 1.5vw, 12px);
+  margin-block-end: 8px;
+}
+
+.pwc-airline__study .project-focus__section-switch label {
+  overflow-wrap: anywhere;
+}
+
+.pwc-airline__study:has(#pwc-role-show-access:checked) > .pwc-airline__tab:not(#pwc-role-access),
+.pwc-airline__study:has(#pwc-role-show-roles:checked) > .pwc-airline__tab:not(#pwc-role-roles),
+.pwc-airline__study:has(#pwc-role-show-exceptions:checked) > .pwc-airline__tab:not(#pwc-role-exceptions),
+.pwc-airline__study:has(#pwc-role-show-rollout:checked) > .pwc-airline__tab:not(#pwc-role-rollout) {
+  display: none;
+}
+
+#airline-role-project.pwc-airline__study .problem-copy h2,
+#airline-role-project.pwc-airline__study .project-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  -webkit-text-stroke: 0;
+}
+
+#airline-role-project.pwc-airline__study .project-context {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  border: 0;
+  padding: 0;
+}
+
+#airline-role-project.pwc-airline__study .project-context + .project-context,
+.pwc-airline__study .problem-copy + .project-context { margin-block-start: 16px; }
+
+#airline-role-project.pwc-airline__study .context-copy p {
+  color: #4b4b4b;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#airline-role-project.pwc-airline__study .section-visual {
+  margin-block-start: 8px;
+  font-family: "Notebook Hand", "Segoe Print", cursive;
+}
+
+.project-focus__content:has(.pwc-airline__study) { width: min(100%, 72rem); }
+
+.project-focus__columns:has(> .pwc-airline__study) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-focus__columns:has(> .pwc-airline__study) > .pwc-project__panel {
+  inline-size: min(100%, 18rem);
+}
+
+@media (max-width: 991px) {
+  .pwc-airline__study { grid-row: 1; }
+}
+
+@media (min-width: 992px) {
+  .project-focus__columns:has(> .pwc-airline__study) {
+    grid-template-columns: min(24vw, 18rem) minmax(0, 1fr);
+  }
+}
+
 .pwc-project__sketch {
   position: absolute;
   top: 50%;

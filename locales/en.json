@@ -74,6 +74,11 @@
     "parisAlt": "Paris street"
   },
   "portfolio": {
+    "pwcRoleTitle": "Role management",
+    "pwcRoleAccess": "Access needs",
+    "pwcRoleRoles": "Roles",
+    "pwcRoleExceptions": "Exceptions",
+    "pwcRoleRollout": "Rollout",
     "closeProject": "Close project",
     "closetLink": "Visit ramsey.page",
     "closetDemo": "Two leather bags, a jacket, and a ribbed cap sway on a clothes rail.",

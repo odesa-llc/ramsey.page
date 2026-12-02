@@ -27,6 +27,7 @@
     logo.classList.remove("project-focus-source");
     dialog.close();
     dialog.scrollTop = 0;
+    active.disposeAirlineStudy?.();
     content.replaceChildren();
     active = undefined;
     opener.focus({ preventScroll: true });
@@ -64,7 +65,7 @@
     return element.animate(frames, { duration, fill: "both" });
   }
 
-  function open({ slug, panel, title, logo, detail }, opener, animate) {
+  function open({ slug, section, panel, title, logo, detail }, opener, animate) {
     if (active) return;
     const titleBox = title.getBoundingClientRect();
     const logoBox = logo.getBoundingClientRect();
@@ -86,7 +87,8 @@
     name.textContent = title.textContent;
     name.style.fontSize = getComputedStyle(title).fontSize;
     const mark = logo.cloneNode(true);
-    const details = detail?.content.cloneNode(true);
+    const manufacturerSelected = slug === "pwc" && section.querySelector("#pwc-manufacturer:checked");
+    const details = manufacturerSelected ? undefined : detail?.content.cloneNode(true);
     const palette = details?.querySelector(".project-focus__palette");
     const actions = details?.querySelector(".operations__actions");
     const description = details?.querySelector(".project-focus__description");
@@ -119,6 +121,9 @@
     title.classList.add("project-focus-source");
     logo.classList.add("project-focus-source");
     dialog.showModal();
+    const disposeAirlineStudy = findings?.matches(".pwc-airline__study")
+      ? initializeAirlineRoleStudy(findings)
+      : undefined;
 
     const motionEnabled = !reducedMotion.matches;
     const animateOpening = animate && motionEnabled;
@@ -147,7 +152,7 @@
       );
       if (animateOpening) animations.push(reveal);
     }
-    active = { slug, panel, placeholder, title, logo, opener, animations, viewportWidth: innerWidth, viewportHeight: innerHeight };
+    active = { slug, panel, placeholder, title, logo, opener, animations, disposeAirlineStudy, viewportWidth: innerWidth, viewportHeight: innerHeight };
   }
 
   function syncRoute() {

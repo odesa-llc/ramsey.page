@@ -6,11 +6,13 @@
   <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="operations.css?v=tidle-redesign-centered">
+  <link rel="stylesheet" href="role-management/project.css?v=pwc-case-study">
+  <link rel="stylesheet" href="operations.css?v=pwc-case-study">
   <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=firebase-mark" defer></script>
-  <script src="project-focus.js?v=tidle-onward" defer></script>
+  <script src="role-management/project.js?v=pwc-case-study" defer></script>
+  <script src="project-focus.js?v=pwc-case-study" defer></script>
 </head>
 <body>
   <main>
@@ -455,6 +457,37 @@
         <p class="pwc-project__airline">I designed role-based access for an airline’s safety reporting app on Salesforce CRM, defining what 80,000+ employees across 40 user roles could see and do.</p>
         <p class="pwc-project__manufacturer">I led the design and rollout of Salesforce lead-to-opportunity workflows for a manufacturer.</p>
       </div>
+
+      <template class="project-focus__detail">
+        <p class="project-focus__description"><!--i18n:role.intro-->At PwC, I designed a role-based access model for a Fortune 500 airline’s employee app, defining what 80,000+ employees across 40 roles could see and do.<!--/i18n--></p>
+        <div class="project-focus__findings pwc-airline__study" id="airline-role-project" data-airline-icons="assets/airline-icons.svg">
+          <h3 id="pwc-role-title"><!--i18n:portfolio.pwcRoleTitle-->Role management<!--/i18n--></h3>
+          <fieldset class="project-focus__section-switch" aria-labelledby="pwc-role-title">
+            <input type="radio" name="pwc-role-section" id="pwc-role-show-access" aria-controls="pwc-role-access" checked>
+            <label id="pwc-role-access-label" for="pwc-role-show-access"><!--i18n:portfolio.pwcRoleAccess-->Access needs<!--/i18n--></label>
+            <input type="radio" name="pwc-role-section" id="pwc-role-show-roles" aria-controls="pwc-role-roles">
+            <label id="pwc-role-roles-label" for="pwc-role-show-roles"><!--i18n:portfolio.pwcRoleRoles-->Roles<!--/i18n--></label>
+            <input type="radio" name="pwc-role-section" id="pwc-role-show-exceptions" aria-controls="pwc-role-exceptions">
+            <label id="pwc-role-exceptions-label" for="pwc-role-show-exceptions"><!--i18n:portfolio.pwcRoleExceptions-->Exceptions<!--/i18n--></label>
+            <input type="radio" name="pwc-role-section" id="pwc-role-show-rollout" aria-controls="pwc-role-rollout">
+            <label id="pwc-role-rollout-label" for="pwc-role-show-rollout"><!--i18n:portfolio.pwcRoleRollout-->Rollout<!--/i18n--></label>
+          </fieldset>
+          <!--pwc-role:filter-->
+          <section class="pwc-airline__tab" id="pwc-role-access" aria-labelledby="pwc-role-access-label">
+            <!--pwc-role:problem-->
+            <!--pwc-role:access-->
+          </section>
+          <section class="pwc-airline__tab" id="pwc-role-roles" aria-labelledby="pwc-role-roles-label">
+            <!--pwc-role:roles-->
+          </section>
+          <section class="pwc-airline__tab" id="pwc-role-exceptions" aria-labelledby="pwc-role-exceptions-label">
+            <!--pwc-role:exceptions-->
+          </section>
+          <section class="pwc-airline__tab" id="pwc-role-rollout" aria-labelledby="pwc-role-rollout-label">
+            <!--pwc-role:rollout-->
+          </section>
+        </div>
+      </template>
     </section>
 
     <section class="operations odesa-project" id="maslo" data-project="maslo" aria-labelledby="maslo-title" data-skills="design-engineering">

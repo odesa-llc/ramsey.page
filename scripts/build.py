@@ -152,10 +152,10 @@ def add_favicon(source, links=FAVICON_LINKS):
                   source, count=1, flags=re.I)
 
 
-def bootstrap(messages):
+def bootstrap(messages, script_path='/i18n.js'):
     runtime = {key: value for key, value in messages.items() if key.startswith(('runtime.', 'home.'))}
     payload = json.dumps(runtime, ensure_ascii=False).replace('<', '\\u003c').replace('&', '\\u0026')
-    return '<script id="portfolio-messages" type="application/json">' + payload + '</script>\n<script src="/i18n.js?v=1"></script>'
+    return f'<script id="portfolio-messages" type="application/json">{payload}</script>\n<script src="{script_path}?v=1"></script>'
 
 
 def render(source, page, lang, messages, site_url, base_path, gateway=False, analytics=None):
@@ -275,14 +275,31 @@ def build(base_path='/', output=None, site_url='https://odesa-llc.github.io'):
     (source / 'i18n-preview.js').write_text(preview_source)
     if output.exists(): shutil.rmtree(output)
     shutil.copytree(source, output, ignore=shutil.ignore_patterns('.DS_Store'))
+    # Ramsey Works serves the portfolio directory as its root. Share the authored
+    # role study and ship its dependencies within that root.
+    portfolio_directory = output / 'portfolio'
+    portfolio_index = portfolio_directory / 'index.html'
+    role_sections = dict(re.findall(
+        r'<!--role-study:([a-z]+)-->(.*?)<!--/role-study-->',
+        (source / PAGES['role'][0]).read_text(), re.S,
+    ))
+    portfolio_index.write_text(re.sub(
+        r'<!--pwc-role:([a-z]+)-->',
+        lambda match: role_sections[match[1]].strip().replace('<br>', ' ').replace('href="/assets/', 'href="assets/'),
+        portfolio_index.read_text(),
+    ))
+    for asset in ('i18n.js', 'assets/airline-icons.svg', 'role-management/project.css', 'role-management/project.js'):
+        target = portfolio_directory / asset
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / asset, target)
     # Retain studies locally but make every nonproduction HTML page nonindexable.
     for path in output.rglob('*.html'):
         text = translate(path.read_text(), catalogs['en'])
-        text = re.sub(r'<head\b[^>]*>', lambda m: m[0] + '<meta name="robots" content="noindex">' + bootstrap(catalogs['en']), text, count=1, flags=re.I)
+        script_path = 'i18n.js' if path == portfolio_index else '/i18n.js'
+        text = re.sub(r'<head\b[^>]*>', lambda m: m[0] + '<meta name="robots" content="noindex">' + bootstrap(catalogs['en'], script_path), text, count=1, flags=re.I)
         path.write_text(text)
-    # Ramsey Works serves the portfolio directory as its root. Keep its project
-    # URLs inside that directory so sewing-site routes like /tidle/ stay separate.
-    portfolio_directory = output / 'portfolio'
+    # Keep project URLs inside the portfolio root so /tidle/ remains separate
+    # from the sewing-site route.
     portfolio = (portfolio_directory / 'index.html').read_text()
     project_page = portfolio.replace('<head>', '<head><base href="../">', 1)
     for slug in re.findall(r'\bdata-project="([a-z]+)"', portfolio):

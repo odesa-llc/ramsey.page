@@ -74,6 +74,11 @@
     "parisAlt": "Rue parisienne"
   },
   "portfolio": {
+    "pwcRoleTitle": "Gestion des rôles",
+    "pwcRoleAccess": "Besoins d’accès",
+    "pwcRoleRoles": "Rôles",
+    "pwcRoleExceptions": "Exceptions",
+    "pwcRoleRollout": "Déploiement",
     "closeProject": "Fermer le projet",
     "closetLink": "Visiter ramsey.page",
     "closetDemo": "Deux sacs en cuir, une veste et un bonnet côtelé oscillent sur une tringle.",

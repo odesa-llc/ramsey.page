@@ -1,7 +1,7 @@
 
-(() => {
+function initializeAirlineRoleStudy(study) {
   const text=window.portfolioText;
-  const pool=document.getElementById('employee-pool-cloud');
+  const pool=study.querySelector('#employee-pool-cloud');
   const poolPoints=[];
   let poolSeed=84001;
   const poolRandom=()=>{poolSeed=(poolSeed*1664525+1013904223)>>>0;return poolSeed/4294967296;};
@@ -19,7 +19,7 @@
     dot.style.setProperty('--pool-turn',(poolRandom()*60-30).toFixed(1)+'deg');
     pool.append(dot);
   }
-  const root=document.getElementById('airline-department-grid');
+  const root=study.querySelector('#airline-department-grid');
   const paper=root.querySelector('.airline-paper');
   const grid=root.querySelector('.department-grid');
   const summary=root.querySelector('.selection-summary');
@@ -47,7 +47,16 @@
   };
   replay.addEventListener('click',revealDots);
   replay.hidden=motionPreference.matches;
-  motionPreference.addEventListener('change',()=>{replay.hidden=motionPreference.matches;if(motionPreference.matches){if(revealObserver)revealObserver.disconnect();paper.classList.remove('is-preparing');activeReveals.forEach(animation=>animation.cancel());activeReveals=[];}});
+  const handleMotionChange = () => {
+    replay.hidden = motionPreference.matches;
+    if (motionPreference.matches) {
+      revealObserver?.disconnect();
+      paper.classList.remove('is-preparing');
+      activeReveals.forEach(animation => animation.cancel());
+      activeReveals = [];
+    }
+  };
+  motionPreference.addEventListener('change', handleMotionChange);
   const employeesPerDot=1000;
   const formatEmployees=count=>'≈'+(count*employeesPerDot).toLocaleString(document.documentElement.lang);
   const departments=[
@@ -73,7 +82,7 @@
     const section=document.createElement('section');section.className='department';section.dataset.department=dept.id;section.style.setProperty('--dept-colour','var('+dept.colour+')');section.setAttribute('aria-label',text('runtime.roleDepartmentAria',{department:dept.name,employees:formatEmployees(dept.count)}));
     const button=document.createElement('button');button.type='button';button.className='department-select cursor-interaction';button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',text('runtime.roleDepartmentButton',{department:dept.name,employees:formatEmployees(dept.count)}));
     const avatar=document.createElement('span');avatar.className='department-avatar';avatar.setAttribute('aria-hidden','true');
-    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('class','lucide');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href','/assets/airline-icons.svg#'+dept.icon);icon.append(use);avatar.append(icon);
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('class','lucide');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');const use=document.createElementNS('http://www.w3.org/2000/svg','use');use.setAttribute('href',study.dataset.airlineIcons+'#'+dept.icon);icon.append(use);avatar.append(icon);
     const label=document.createElement('span');label.className='department-name';label.textContent=dept.name;
     button.append(avatar,label);
     const people=document.createElement('div');people.className='people-grid';people.setAttribute('role','img');people.setAttribute('aria-label',text('runtime.rolePeople',{count:dept.count,employees:formatEmployees(dept.count),department:dept.name}));
@@ -87,4 +96,12 @@
     if('IntersectionObserver' in window){revealObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){revealObserver.disconnect();revealDots();}},{threshold:.15});revealObserver.observe(paper);}
     else revealDots();
   }
-})();
+  return () => {
+    motionPreference.removeEventListener('change', handleMotionChange);
+    revealObserver?.disconnect();
+    activeReveals.forEach(animation => animation.cancel());
+  };
+}
+
+const standaloneAirlineRoleStudy = document.getElementById('airline-role-project');
+if (standaloneAirlineRoleStudy) initializeAirlineRoleStudy(standaloneAirlineRoleStudy);

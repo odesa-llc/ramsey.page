@@ -8,7 +8,20 @@
 <link rel="stylesheet" href="/role-management/project.css?v=1">
 <script src="/role-management/project.js?v=1" defer></script>
 </head><body>
-<div id="airline-role-project">
+<div id="airline-role-project" data-airline-icons="/assets/airline-icons.svg">
+  <!--role-study:filter-->
+  <svg class="pen-filter" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="airline-pen-line" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="2" seed="8" result="pen-grain" />
+        <feDisplacementMap in="SourceGraphic" in2="pen-grain" scale="1.65" xChannelSelector="R" yChannelSelector="G" result="pen-stroke" />
+        <feOffset in="pen-stroke" dx=".3" dy=".2" result="pen-echo" />
+        <feComponentTransfer in="pen-echo" result="faint-echo"><feFuncA type="linear" slope=".24" /></feComponentTransfer>
+        <feMerge><feMergeNode in="faint-echo" /><feMergeNode in="pen-stroke" /></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <!--/role-study-->
   <header class="direction-nav direction-nav-centered avatar-name-easy-tilt"><nav class="direction-center-links" aria-label="Main navigation" data-i18n-aria-label="nav.main"><a href="/"><!--i18n:nav.work-->work<!--/i18n--></a><a class="ascii-face-button" href="/" aria-label="ramsey hatoum home" data-i18n-aria-label="nav.home"><img class="ascii-face" src="/assets/ascii-face/ramsey-retro-selected-portrait-smile.svg?v=2" alt="" aria-hidden="true" draggable="false"><span class="ascii-face-name">ramsey hatoum</span></a><a href="/about/"><!--i18n:nav.about-->about<!--/i18n--></a></nav></header>
   <main class="project-main">
     <section class="project-opening" aria-labelledby="role-project-title">
@@ -17,9 +30,13 @@
         <p class="project-intro"><!--i18n:role.intro-->At PwC, I designed a role-based access model for a Fortune 500 airline’s employee app, defining what 80,000+ employees across 40 roles could see and do.<!--/i18n--></p>
         <a class="project-follow" href="#role-project-context"><!--i18n:role.follow-->the role-management challenge ↓<!--/i18n--></a>
       </div>
+    <!--role-study:problem-->
       <div class="problem-copy"><h2><!--i18n:role.problem-->Problem: how do we manage app access for +80,000 employees?<!--/i18n--></h2></div>
+    <!--/role-study-->
+
 
     </section>
+    <!--role-study:access-->
     <section class="project-context" id="role-project-context" aria-labelledby="role-context-title">
       <h2 class="project-section-title" id="role-context-title"><!--i18n:role.mapStart-->01. I mapped<!--/i18n--><br><!--i18n:role.mapEnd-->access needs.<!--/i18n--></h2>
       <div class="context-copy">
@@ -38,6 +55,8 @@
         <p><!--i18n:role.beyondBody-->Access needed to reflect both where someone worked and the job they did.<!--/i18n--></p>
       </div>
     </section>
+    <!--/role-study-->
+    <!--role-study:roles-->
     <section class="project-context" aria-labelledby="role-groups-title">
       <h2 class="project-section-title" id="role-groups-title"><!--i18n:role.codesStart-->03. I turned codes<!--/i18n--><br><!--i18n:role.codesEnd-->into roles.<!--/i18n--></h2>
       <div class="context-copy">
@@ -46,17 +65,6 @@
       <div class="section-visual department-visual">
         
 <div id="airline-department-grid">
-  <svg class="pen-filter" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="airline-pen-line" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="2" seed="8" result="pen-grain" />
-        <feDisplacementMap in="SourceGraphic" in2="pen-grain" scale="1.65" xChannelSelector="R" yChannelSelector="G" result="pen-stroke" />
-        <feOffset in="pen-stroke" dx=".3" dy=".2" result="pen-echo" />
-        <feComponentTransfer in="pen-echo" result="faint-echo"><feFuncA type="linear" slope=".24" /></feComponentTransfer>
-        <feMerge><feMergeNode in="faint-echo" /><feMergeNode in="pen-stroke" /></feMerge>
-      </filter>
-    </defs>
-  </svg>
   <div class="airline-preview">
     <section class="airline-paper" aria-label="Airline staff grouped by department" data-i18n-aria-label="role.departmentLabel">
       <div class="airline-subtitle"><!--i18n:role.dotCaption-->one dot ≈ 1,000 employees<!--/i18n--></div>
@@ -69,6 +77,8 @@
 
       </div>
     </section>
+    <!--/role-study-->
+    <!--role-study:exceptions-->
     <section class="project-context" aria-labelledby="role-permissions-title">
       <h2 class="project-section-title" id="role-permissions-title"><!--i18n:role.exceptionsStart-->04. I made room<!--/i18n--><br><!--i18n:role.exceptionsEnd-->for exceptions.<!--/i18n--></h2>
       <div class="context-copy">
@@ -129,12 +139,15 @@
         </figure>
       </div>
     </section>
+    <!--/role-study-->
+    <!--role-study:rollout-->
     <section class="project-context" aria-labelledby="role-rollout-title">
       <h2 class="project-section-title" id="role-rollout-title"><!--i18n:role.testStart-->05. We tested<!--/i18n--><br><!--i18n:role.testEnd-->the model and launched.<!--/i18n--></h2>
       <div class="context-copy">
         <p><!--i18n:role.testBody-->We put the model through user acceptance testing before rollout.<!--/i18n--></p>
       </div>
     </section>
+    <!--/role-study-->
     <footer class="project-footer" aria-label="More work" data-i18n-aria-label="role.moreWork">
       <a href="/"><!--i18n:role.allProjects-->← all projects<!--/i18n--></a>
       <a href="/fuzz/"><!--i18n:role.nextProject-->Breadboard Fuzz →<!--/i18n--></a>
