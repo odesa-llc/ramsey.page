@@ -1244,15 +1244,24 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .tidle-redesign {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  justify-content: center;
   gap: clamp(12px, 1.8vw, 22px);
 }
 
 @media (min-width: 960px) {
-  .tidle-redesign { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tidle-redesign { grid-template-columns: repeat(4, minmax(0, 190px)); }
 }
 
-.tidle-redesign figure { margin: 0; }
+.tidle-redesign figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 8px;
+  margin: 0;
+}
+
+.tidle-redesign picture { display: block; }
 
 .tidle-redesign img {
   display: block;
@@ -1261,7 +1270,7 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 
 .tidle-redesign figcaption {
-  margin-block-start: 8px;
+  align-self: end;
   font-size: 14px;
   line-height: 1.3;
   text-align: center;
