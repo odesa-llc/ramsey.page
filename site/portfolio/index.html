@@ -125,6 +125,8 @@
             <label for="tidle-period-baseline"><!--i18n:portfolio.tidleTimeline.periodBaseline-->Through Dec 1<!--/i18n--></label>
             <input type="radio" name="tidle-tracking-period" id="tidle-period-next" aria-controls="tidle-tracking-limitations">
             <label for="tidle-period-next"><!--i18n:portfolio.tidleTimeline.periodNext-->Dec 1 onward<!--/i18n--></label>
+            <input type="radio" name="tidle-tracking-period" id="tidle-period-feedback" aria-controls="tidle-feedback">
+            <label for="tidle-period-feedback"><!--i18n:portfolio.tidleTimeline.feedback-->User feedback<!--/i18n--></label>
             <input type="radio" name="tidle-tracking-period" id="tidle-period-redesign" aria-controls="tidle-redesign">
             <label for="tidle-period-redesign"><!--i18n:portfolio.tidleRedesign.tab-->Redesign<!--/i18n--></label>
           </fieldset>
@@ -389,6 +391,7 @@
               </ul>
             </div>
           </details>
+          <div id="tidle-feedback"></div>
           <div class="tidle-redesign" id="tidle-redesign">
             <figure>
               <img src="assets/tidle-redesign-01-write-a-note.png" width="1179" height="2556" loading="lazy" decoding="async" alt="Tidle’s Notes screen with a typed note and the iPhone keyboard open." data-i18n-alt="portfolio.tidleRedesign.writeAlt">
@@ -401,6 +404,13 @@
             <figure>
               <img src="assets/tidle-redesign-03-tasks-added.png" width="1179" height="2556" loading="lazy" decoding="async" alt="Tidle confirms two added tasks, each with its own minus button." data-i18n-alt="portfolio.tidleRedesign.addedAlt">
               <figcaption><!--i18n:portfolio.tidleRedesign.added-->Tasks added<!--/i18n--></figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/tidle-redesign-listening.png">
+                <img src="assets/tidle-redesign-listening.gif" width="510" height="1106" loading="lazy" decoding="async" alt="A soft halo pulses around the Stop button as Tidle transcribes a note." data-i18n-alt="portfolio.tidleRedesign.listeningAlt">
+              </picture>
+              <figcaption><!--i18n:portfolio.tidleRedesign.listening-->Dictate a change<!--/i18n--></figcaption>
             </figure>
             <figure>
               <img src="assets/tidle-redesign-04-voice-reschedule.png" width="1179" height="2556" loading="lazy" decoding="async" alt="A dictated instruction moves the project update to Monday." data-i18n-alt="portfolio.tidleRedesign.rescheduleAlt">

@@ -1231,9 +1231,12 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .tidle-tracking-periods {
   inline-size: 100%;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(6px, 1vw, 12px);
 }
 
+.tidle-analysis:not(:has(#tidle-period-feedback:checked)) > #tidle-feedback,
+.tidle-analysis:has(#tidle-period-feedback:checked) > :not(.tidle-tracking-periods, #tidle-feedback),
 .tidle-analysis:not(:has(#tidle-period-redesign:checked)) > .tidle-redesign,
 .tidle-analysis:has(#tidle-period-redesign:checked) > :not(.tidle-tracking-periods, .tidle-redesign) {
   display: none;
@@ -1241,8 +1244,16 @@ html:has(.project-focus[open]) { overflow: hidden; }
 
 .tidle-redesign {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 144px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 1.8vw, 22px);
+}
+
+@media (min-width: 560px) {
+  .tidle-redesign { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 960px) {
+  .tidle-redesign { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
 .tidle-redesign figure { margin: 0; }
@@ -1695,21 +1706,22 @@ html:has(.project-focus[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, var(--focus-artwork-width)) minmax(0, 520px);
   }
 
-  .project-focus__columns:has(#tidle-period-redesign:checked) > .operations__panel {
+  .project-focus__columns:has(:is(#tidle-period-feedback, #tidle-period-redesign):checked) > .operations__panel {
     display: none;
   }
 
-  .tidle-analysis:has(#tidle-period-redesign:checked) {
+  .tidle-analysis:has(:is(#tidle-period-feedback, #tidle-period-redesign):checked) {
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
     max-inline-size: none;
   }
 
-  .tidle-analysis:has(#tidle-period-redesign:checked) > .tidle-tracking-periods {
+  .tidle-analysis:has(:is(#tidle-period-feedback, #tidle-period-redesign):checked) > .tidle-tracking-periods {
     grid-column: 2;
   }
 
-  .tidle-redesign { grid-column: 1 / -1; }
+  .tidle-redesign,
+  #tidle-feedback { grid-column: 1 / -1; }
 }
 
 @font-face {
