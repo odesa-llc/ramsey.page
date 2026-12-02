@@ -103,6 +103,8 @@
       "deadNote": "16 appuis fictifs sur 9 des 40 sessions fictives"
     },
     "tidleRedesign": {
+      "listening": "Dicter une modification",
+      "listeningAlt": "Un halo pulse autour du bouton Arrêter pendant que Tidle transcrit une note.",
       "tab": "Refonte",
       "write": "Écrire une note",
       "writeAlt": "Écran Notes de Tidle avec une note saisie et le clavier de l’iPhone ouvert.",
@@ -116,6 +118,7 @@
       "boardAlt": "Le tableau de Tidle affiche la mise à jour du projet reportée au lundi."
     },
     "tidleTimeline": {
+      "feedback": "Retours utilisateurs",
       "storeAcquisition": "Acquisition sur l’App Store",
       "storeSource": "App Store Connect",
       "storePageViews": "Vues de la fiche produit",

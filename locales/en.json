@@ -103,6 +103,8 @@
       "deadNote": "16 sample taps across 9 of 40 sample sessions"
     },
     "tidleRedesign": {
+      "listening": "Dictate a change",
+      "listeningAlt": "A soft halo pulses around the Stop button as Tidle transcribes a note.",
       "tab": "Redesign",
       "write": "Write a note",
       "writeAlt": "Tidle’s Notes screen with a typed note and the iPhone keyboard open.",
@@ -116,6 +118,7 @@
       "boardAlt": "The Tidle board shows the rescheduled project update on Monday."
     },
     "tidleTimeline": {
+      "feedback": "User feedback",
       "storeAcquisition": "App Store acquisition",
       "storeSource": "App Store Connect",
       "storePageViews": "Product-page views",
