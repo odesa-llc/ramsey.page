@@ -119,12 +119,14 @@
           <a class="operations__website" href="https://tidle.app">tidle.app</a>
           <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
         </div>
-        <aside class="project-focus__findings tidle-analysis" aria-labelledby="tidle-analysis-title">
-          <fieldset class="project-focus__section-switch tidle-tracking-periods" aria-label="Tracking timeline" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
+        <aside class="project-focus__findings tidle-analysis" aria-label="Tidle">
+          <fieldset class="project-focus__section-switch tidle-tracking-periods" aria-label="Tidle sections" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
             <input type="radio" name="tidle-tracking-period" id="tidle-period-baseline" checked>
             <label for="tidle-period-baseline"><!--i18n:portfolio.tidleTimeline.periodBaseline-->Through Dec 1<!--/i18n--></label>
             <input type="radio" name="tidle-tracking-period" id="tidle-period-next" aria-controls="tidle-tracking-limitations">
             <label for="tidle-period-next"><!--i18n:portfolio.tidleTimeline.periodNext-->Dec 1 onward<!--/i18n--></label>
+            <input type="radio" name="tidle-tracking-period" id="tidle-period-redesign" aria-controls="tidle-redesign">
+            <label for="tidle-period-redesign"><!--i18n:portfolio.tidleRedesign.tab-->Redesign<!--/i18n--></label>
           </fieldset>
           <header class="tidle-analysis__header">
             <h3 id="tidle-analysis-title"><!--i18n:portfolio.tidleTimeline.title-->Tidle usage<!--/i18n--></h3>
@@ -387,6 +389,28 @@
               </ul>
             </div>
           </details>
+          <div class="tidle-redesign" id="tidle-redesign">
+            <figure>
+              <img src="assets/tidle-redesign-01-write-a-note.png" width="1179" height="2556" loading="lazy" decoding="async" alt="Tidle’s Notes screen with a typed note and the iPhone keyboard open." data-i18n-alt="portfolio.tidleRedesign.writeAlt">
+              <figcaption><!--i18n:portfolio.tidleRedesign.write-->Write a note<!--/i18n--></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/tidle-redesign-02-finding-tasks.png" width="1179" height="2556" loading="lazy" decoding="async" alt="Tidle displays Finding tasks while it reads the note." data-i18n-alt="portfolio.tidleRedesign.findAlt">
+              <figcaption><!--i18n:portfolio.tidleRedesign.find-->Finding tasks<!--/i18n--></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/tidle-redesign-03-tasks-added.png" width="1179" height="2556" loading="lazy" decoding="async" alt="Tidle confirms two added tasks, each with its own minus button." data-i18n-alt="portfolio.tidleRedesign.addedAlt">
+              <figcaption><!--i18n:portfolio.tidleRedesign.added-->Tasks added<!--/i18n--></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/tidle-redesign-04-voice-reschedule.png" width="1179" height="2556" loading="lazy" decoding="async" alt="A dictated instruction moves the project update to Monday." data-i18n-alt="portfolio.tidleRedesign.rescheduleAlt">
+              <figcaption><!--i18n:portfolio.tidleRedesign.reschedule-->Voice reschedule<!--/i18n--></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/tidle-redesign-05-updated-board.png" width="1179" height="2556" loading="lazy" decoding="async" alt="The Tidle board shows the rescheduled project update on Monday." data-i18n-alt="portfolio.tidleRedesign.boardAlt">
+              <figcaption><!--i18n:portfolio.tidleRedesign.board-->Updated board<!--/i18n--></figcaption>
+            </figure>
+          </div>
         </aside>
       </template>
     </section>
