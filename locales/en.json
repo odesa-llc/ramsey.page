@@ -102,6 +102,19 @@
       "firstNote": "One first tap per session · 40 sample sessions",
       "deadNote": "16 sample taps across 9 of 40 sample sessions"
     },
+    "tidleRedesign": {
+      "tab": "Redesign",
+      "write": "Write a note",
+      "writeAlt": "Tidle’s Notes screen with a typed note and the iPhone keyboard open.",
+      "find": "Finding tasks",
+      "findAlt": "Tidle displays Finding tasks while it reads the note.",
+      "added": "Tasks added",
+      "addedAlt": "Tidle confirms two added tasks, each with its own minus button.",
+      "reschedule": "Voice reschedule",
+      "rescheduleAlt": "A dictated instruction moves the project update to Monday.",
+      "board": "Updated board",
+      "boardAlt": "The Tidle board shows the rescheduled project update on Monday."
+    },
     "tidleTimeline": {
       "storeAcquisition": "App Store acquisition",
       "storeSource": "App Store Connect",
@@ -122,7 +135,7 @@
       "allPages": "All tracked pages",
       "profiles": "Firebase profiles",
       "profileMix": "76 guest, 14 registered",
-      "periodTitle": "Tracking timeline",
+      "periodTitle": "Tidle sections",
       "periodBaseline": "Through Dec 1",
       "periodNext": "Dec 1 onward",
       "reach": "Page reach",

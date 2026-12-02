@@ -102,6 +102,19 @@
       "firstNote": "Un premier appui par session · 40 sessions fictives",
       "deadNote": "16 appuis fictifs sur 9 des 40 sessions fictives"
     },
+    "tidleRedesign": {
+      "tab": "Refonte",
+      "write": "Écrire une note",
+      "writeAlt": "Écran Notes de Tidle avec une note saisie et le clavier de l’iPhone ouvert.",
+      "find": "Détection des tâches",
+      "findAlt": "Tidle affiche la détection des tâches pendant la lecture de la note.",
+      "added": "Tâches ajoutées",
+      "addedAlt": "Tidle confirme l’ajout de deux tâches. Chacune a son bouton moins.",
+      "reschedule": "Report par la voix",
+      "rescheduleAlt": "Une instruction dictée reporte la mise à jour du projet au lundi.",
+      "board": "Tableau mis à jour",
+      "boardAlt": "Le tableau de Tidle affiche la mise à jour du projet reportée au lundi."
+    },
     "tidleTimeline": {
       "storeAcquisition": "Acquisition sur l’App Store",
       "storeSource": "App Store Connect",
@@ -122,7 +135,7 @@
       "allPages": "Toutes les pages suivies",
       "profiles": "Profils Firebase",
       "profileMix": "76 invités, 14 inscrits",
-      "periodTitle": "Périodes de suivi",
+      "periodTitle": "Sections de Tidle",
       "periodBaseline": "Jusqu’au 1er déc.",
       "periodNext": "À partir du 1er déc.",
       "reach": "Audience des pages",
