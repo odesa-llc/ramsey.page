@@ -1711,6 +1711,16 @@ html:has(.project-focus[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, var(--focus-artwork-width)) minmax(0, 520px);
   }
 
+  .project-focus__content:has(#tidle-period-redesign:checked) { width: 100%; }
+
+  .project-focus__columns:has(#tidle-period-redesign:checked) {
+    grid-template-columns: minmax(0, var(--focus-artwork-width)) minmax(0, 1fr);
+  }
+
+  .tidle-analysis:has(#tidle-period-redesign:checked) > .tidle-tracking-periods {
+    max-inline-size: 520px;
+  }
+
   .project-focus__columns:has(:is(#tidle-period-feedback, #tidle-period-redesign):checked) > .operations__panel {
     display: none;
   }
