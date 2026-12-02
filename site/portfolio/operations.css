@@ -1248,12 +1248,8 @@ html:has(.project-focus[open]) { overflow: hidden; }
   gap: clamp(12px, 1.8vw, 22px);
 }
 
-@media (min-width: 560px) {
-  .tidle-redesign { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 @media (min-width: 960px) {
-  .tidle-redesign { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tidle-redesign { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .tidle-redesign figure { margin: 0; }
