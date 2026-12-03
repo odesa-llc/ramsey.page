@@ -119,7 +119,7 @@
       "boardAlt": "Le tableau de Tidle affiche la mise à jour du projet reportée au lundi.",
       "priority": "Priorité dans les notes",
       "priorityDescription": "Saisissez une priorité ou réglez-la en faisant glisser le curseur.",
-      "priorityAlt": "Le curseur bouge pendant la saisie et la suppression des priorités haute et basse."
+      "priorityAlt": "Le curseur de la note passe de priorité basse à haute quand le mot sélectionné est remplacé."
     },
     "tidleTimeline": {
       "feedback": "Retours utilisateurs",

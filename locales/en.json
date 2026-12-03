@@ -119,7 +119,7 @@
       "boardAlt": "The Tidle board shows the rescheduled project update on Monday.",
       "priority": "Priority in Notes",
       "priorityDescription": "Type a priority or slide the gauge to set it.",
-      "priorityAlt": "The gauge moves as high and low priority are typed and deleted."
+      "priorityAlt": "The Notes gauge moves from Low to High when the selected word is replaced."
     },
     "tidleTimeline": {
       "feedback": "User feedback",
