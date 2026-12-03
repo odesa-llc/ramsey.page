@@ -555,6 +555,10 @@ html:has(.project-focus[open]) { overflow: hidden; }
   border: 0;
 }
 
+.project-focus__section-switch--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .project-focus__section-switch input {
   position: absolute;
   inline-size: 1px;
@@ -735,10 +739,33 @@ html:has(.project-focus[open]) { overflow: hidden; }
   border-block-start: 0;
 }
 
-.splitwise-project__findings:has(#splitwise-show-research:checked) > #splitwise-principles,
-.splitwise-project__findings:has(#splitwise-show-principles:checked) > #splitwise-research {
+.odesa-project__findings:not(:has(#odesa-show-problem:checked)) > #odesa-problem,
+.odesa-project__findings:not(:has(#odesa-show-decisions:checked)) > #odesa-decisions,
+.odesa-project__findings:not(:has(#odesa-show-prototype:checked)) > #odesa-prototype,
+.splitwise-project__findings:not(:has(#splitwise-show-research:checked)) > #splitwise-research,
+.splitwise-project__findings:not(:has(#splitwise-show-principles:checked)) > #splitwise-principles,
+.splitwise-project__findings:not(:has(#splitwise-show-flow:checked)) > #splitwise-flow {
   display: none;
 }
+
+.splitwise-expense-example {
+  margin: 6px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #e1ded7;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.splitwise-expense-example figcaption { font-weight: 600; }
+
+.splitwise-expense-example dl { margin: 8px 0 0; }
+.splitwise-expense-example dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+}
+.splitwise-expense-example dd { margin: 0; }
 
 @media (min-width: 992px) {
   .project-focus__content:has(.splitwise-project__findings) {

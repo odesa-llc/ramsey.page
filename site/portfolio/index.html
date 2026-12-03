@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="assets/gt-standard.css">
   <link rel="stylesheet" href="assets/notebook-hand.css">
   <link rel="stylesheet" href="role-management/project.css?v=pwc-case-study">
-  <link rel="stylesheet" href="operations.css?v=tidle-priority-header">
+  <link rel="stylesheet" href="operations.css?v=project-case-tabs">
   <link rel="stylesheet" href="tidle-tap-map.css">
   <script src="operations.js?v=tidle-completion" defer></script>
   <script src="skill-filter.js?v=firebase-mark" defer></script>
@@ -547,6 +547,28 @@
       <div class="operations__copy">
         <p><!--i18n:portfolio.odesaDescription-->I’m building odesa, an AI-assisted sewing board that turns a product link or photos into a sewing plan with a draft pattern, material suggestions, and a 3D preview.<!--/i18n--></p>
       </div>
+
+      <template class="project-focus__detail">
+        <div class="project-focus__findings odesa-project__findings">
+          <fieldset class="project-focus__section-switch project-focus__section-switch--three" aria-labelledby="project-focus-title">
+            <input type="radio" name="odesa-project-section" id="odesa-show-problem" aria-controls="odesa-problem" checked>
+            <label id="odesa-problem-label" for="odesa-show-problem"><!--i18n:portfolio.odesaProblemTab-->1. Problem<!--/i18n--></label>
+            <input type="radio" name="odesa-project-section" id="odesa-show-decisions" aria-controls="odesa-decisions">
+            <label id="odesa-decisions-label" for="odesa-show-decisions"><!--i18n:portfolio.odesaDecisionsTab-->2. Design Decisions<!--/i18n--></label>
+            <input type="radio" name="odesa-project-section" id="odesa-show-prototype" aria-controls="odesa-prototype">
+            <label id="odesa-prototype-label" for="odesa-show-prototype"><!--i18n:portfolio.odesaPrototypeTab-->3. Prototype<!--/i18n--></label>
+          </fieldset>
+          <section class="project-focus__principle" id="odesa-problem" aria-labelledby="odesa-problem-label">
+            <p><!--i18n:portfolio.odesaProblem-->A handbag photo gives me a shape to work from. Before I can sew it, I still need to work out the pattern pieces, construction, and materials.<!--/i18n--></p>
+          </section>
+          <section class="project-focus__principle" id="odesa-decisions" aria-labelledby="odesa-decisions-label">
+            <p><!--i18n:portfolio.odesaDecisions-->I use AI to draft a starting pattern and suggest materials. Details a photo can’t establish, like fabric weight, stay open for the maker to decide.<!--/i18n--></p>
+          </section>
+          <section class="project-focus__principle" id="odesa-prototype" aria-labelledby="odesa-prototype-label">
+            <p><!--i18n:portfolio.odesaPrototype-->I put the references, draft pattern, materials, and 3D preview on one board so I can check the plan against the bag I’m trying to make.<!--/i18n--></p>
+          </section>
+        </div>
+      </template>
     </section>
 
     <section class="operations" id="splitwise" data-project="splitwise" aria-labelledby="splitwise-title" data-skills="user-research figma">
@@ -580,11 +602,13 @@
         </span>
         <p class="project-focus__description splitwise-project__description"><!--i18n:portfolio.splitwiseMotionDescription-->I reworked Splitwise around the way friends take turns picking up the bill. It reminded me of jazz, where different musicians take the lead while everyone keeps time together. I wanted the app to feel warm and playful, so I used yellow, lilac, and green and let the music’s rhythm guide the motion. The redesign makes it easier for each person to see which expenses they’re part of, what they owe, and how to settle up. I laid out the project presentation in Figma.<!--/i18n--></p>
         <div class="project-focus__findings splitwise-project__findings">
-          <fieldset class="project-focus__section-switch" aria-labelledby="project-focus-title">
+          <fieldset class="project-focus__section-switch project-focus__section-switch--three" aria-labelledby="project-focus-title">
             <input type="radio" name="splitwise-project-section" id="splitwise-show-research" aria-controls="splitwise-research" checked>
-            <label id="splitwise-research-label" for="splitwise-show-research"><!--i18n:portfolio.splitwiseFindingsTitle-->1. Ran User Research<!--/i18n--></label>
+            <label id="splitwise-research-label" for="splitwise-show-research"><!--i18n:portfolio.splitwiseFindingsTitle-->1. User Research<!--/i18n--></label>
             <input type="radio" name="splitwise-project-section" id="splitwise-show-principles" aria-controls="splitwise-principles">
-            <label id="splitwise-principles-label" for="splitwise-show-principles"><!--i18n:portfolio.splitwiseGuidingPrinciplesTitle-->2. Set Guiding Principles<!--/i18n--></label>
+            <label id="splitwise-principles-label" for="splitwise-show-principles"><!--i18n:portfolio.splitwiseGuidingPrinciplesTitle-->2. Design Principles<!--/i18n--></label>
+            <input type="radio" name="splitwise-project-section" id="splitwise-show-flow" aria-controls="splitwise-flow">
+            <label id="splitwise-flow-label" for="splitwise-show-flow"><!--i18n:portfolio.splitwiseFlowTab-->3. Expense Flow<!--/i18n--></label>
           </fieldset>
           <section class="project-focus__feedback" id="splitwise-research" aria-labelledby="splitwise-research-label">
             <article class="project-focus__finding">
@@ -616,6 +640,17 @@
               <h3 id="splitwise-accuracy-title"><!--i18n:portfolio.splitwiseAccuracyTitle-->Be Accurate<!--/i18n--></h3>
               <p><!--i18n:portfolio.splitwiseAccuracy-->If it’s unclear who’s included or how an expense should be split, ask before updating anyone’s balance.<!--/i18n--></p>
             </div>
+          </section>
+          <section class="project-focus__principle" id="splitwise-flow" aria-labelledby="splitwise-flow-label">
+            <p><!--i18n:portfolio.splitwiseFlow-->I put who paid, who’s included, and each share on the same screen so people can check the split before saving.<!--/i18n--></p>
+            <figure class="splitwise-expense-example">
+              <figcaption><!--i18n:portfolio.splitwiseFlowExample-->Example · Alex paid $60 for dinner<!--/i18n--></figcaption>
+              <dl>
+                <div><dt>Alex</dt><dd>$30</dd></div>
+                <div><dt>Sam</dt><dd>$30</dd></div>
+                <div><dt>Jo</dt><dd><!--i18n:portfolio.splitwiseFlowExcluded-->Not included<!--/i18n--></dd></div>
+              </dl>
+            </figure>
           </section>
         </div>
       </template>
