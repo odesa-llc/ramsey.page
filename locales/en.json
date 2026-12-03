@@ -116,7 +116,10 @@
       "reschedule": "Voice reschedule",
       "rescheduleAlt": "A dictated instruction moves the project update to Monday.",
       "board": "Updated board",
-      "boardAlt": "The Tidle board shows the rescheduled project update on Monday."
+      "boardAlt": "The Tidle board shows the rescheduled project update on Monday.",
+      "priority": "Priority in Notes",
+      "priorityDescription": "Type a priority or slide the gauge to set it.",
+      "priorityAlt": "The gauge moves as high and low priority are typed and deleted."
     },
     "tidleTimeline": {
       "feedback": "User feedback",

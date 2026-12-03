@@ -116,7 +116,10 @@
       "reschedule": "Report par la voix",
       "rescheduleAlt": "Une instruction dictée reporte la mise à jour du projet au lundi.",
       "board": "Tableau mis à jour",
-      "boardAlt": "Le tableau de Tidle affiche la mise à jour du projet reportée au lundi."
+      "boardAlt": "Le tableau de Tidle affiche la mise à jour du projet reportée au lundi.",
+      "priority": "Priorité dans les notes",
+      "priorityDescription": "Saisissez une priorité ou réglez-la en faisant glisser le curseur.",
+      "priorityAlt": "Le curseur bouge pendant la saisie et la suppression des priorités haute et basse."
     },
     "tidleTimeline": {
       "feedback": "Retours utilisateurs",

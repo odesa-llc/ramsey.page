@@ -1354,6 +1354,19 @@ html:has(.project-focus[open]) { overflow: hidden; }
   text-align: center;
 }
 
+.tidle-redesign .tidle-redesign__feature {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  grid-template-rows: auto auto;
+  justify-self: center;
+  width: min(100%, 420px);
+}
+
+.tidle-redesign__feature figcaption {
+  display: grid;
+  gap: 4px;
+}
+
 .tidle-analysis:has(#tidle-period-next:checked) > :not(.tidle-tracking-periods, #tidle-tracking-limitations) {
   display: none;
 }
