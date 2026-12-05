@@ -162,6 +162,7 @@
       "countryCanada": "Canada",
       "countryOther": "Autres",
       "countryNote": "Un même utilisateur peut apparaître dans plusieurs pays. Les localisations inconnues sont exclues.",
+      "milestones": "Étapes clés",
       "taskActivity": "Activité sur iOS et sur le web",
       "snapshot": "Données Firebase · 1er déc. 2026",
       "snapshotNote": "Seules les tâches encore présentes dans Firebase sont comptées. Parmi les 14 profils dont les dates permettent de mesurer le délai, 11 ont ajouté une première tâche dans les 24 heures suivant la création de leur profil et 12 dans les sept jours.",
