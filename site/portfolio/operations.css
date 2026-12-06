@@ -767,6 +767,29 @@ html:has(.project-focus[open]) { overflow: hidden; }
 }
 .splitwise-expense-example dd { margin: 0; }
 
+.splitwise-people-first {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 22px);
+  margin: 1.4rem 0 0;
+}
+
+.splitwise-people-first img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.splitwise-people-first figcaption h3 { margin: 0 0 .45rem; }
+.splitwise-people-first figcaption p + p { margin-top: .65rem; }
+
+@media (max-width: 520px) {
+  .splitwise-people-first { grid-template-columns: minmax(0, 1fr); }
+  .splitwise-people-first img { max-width: 14rem; }
+}
+
 @media (min-width: 992px) {
   .project-focus__content:has(.splitwise-project__findings) {
     display: grid;
