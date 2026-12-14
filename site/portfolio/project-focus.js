@@ -170,7 +170,7 @@
     if (limitations) limitations.open = tab.id === "tidle-period-next";
     const hash = "#" + (tabs.indexOf(tab) + 1);
     if ((!location.hash || /^#\d+$/.test(location.hash)) && location.hash !== hash) {
-      history.replaceState(history.state, "", hash);
+      history.replaceState(history.state, "", location.pathname + location.search + hash);
     }
   }
 
@@ -240,7 +240,7 @@
       const state = { ...history.state };
       // Close should go straight back to the listing across tab changes.
       if (state.portfolioProject === active.slug) state.projectSteps = (state.projectSteps || 1) + 1;
-      history.pushState(state, "", hash);
+      history.pushState(state, "", location.pathname + location.search + hash);
     }
     syncTab();
   });
