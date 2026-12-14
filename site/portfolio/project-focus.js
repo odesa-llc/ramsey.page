@@ -153,13 +153,32 @@
       if (animateOpening) animations.push(reveal);
     }
     active = { slug, panel, placeholder, title, logo, opener, animations, disposeAirlineStudy, viewportWidth: innerWidth, viewportHeight: innerHeight };
+    syncTab();
+  }
+
+  function projectTabs() {
+    return Array.from(content.querySelectorAll('.project-focus__section-switch > input[type="radio"]'));
+  }
+
+  function syncTab() {
+    const tabs = projectTabs();
+    if (!tabs.length) return;
+    const number = /^#[1-9]\d*$/.test(location.hash) ? Number(location.hash.slice(1)) : 1;
+    const tab = tabs[number - 1] ?? tabs[0];
+    tab.checked = true;
+    const limitations = content.querySelector("#tidle-tracking-limitations");
+    if (limitations) limitations.open = tab.id === "tidle-period-next";
+    const hash = "#" + (tabs.indexOf(tab) + 1);
+    if ((!location.hash || /^#\d+$/.test(location.hash)) && location.hash !== hash) {
+      history.replaceState(history.state, "", hash);
+    }
   }
 
   function syncRoute() {
     const slug = location.pathname.match(/\/([a-z]+)(?:\/(?:index\.html)?)?$/)?.[1];
     const project = projects.get(slug);
     if (!project) return close();
-    if (active?.slug === slug && !active.closing) return;
+    if (active?.slug === slug && !active.closing) return syncTab();
     if (active) reset();
     project.section.scrollIntoView({ block: "nearest" });
     const url = new URL(slug, listing);
@@ -172,7 +191,7 @@
   function returnToProjects() {
     if (!active || active.closing) return;
     if (history.state?.portfolioProject === active.slug) {
-      history.back();
+      history.go(-(history.state.projectSteps || 1));
     } else {
       listing.search = location.search;
       history.replaceState(history.state, "", listing);
@@ -207,16 +226,23 @@
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (active) return;
-        history.pushState({ ...history.state, portfolioProject: slug }, "", url);
+        history.pushState({ ...history.state, portfolioProject: slug, projectSteps: 1 }, "", url);
         open(project, link, true);
       });
     }
   }
 
   content.addEventListener("change", event => {
-    if (event.target.name !== "tidle-tracking-period") return;
-    const limitations = content.querySelector("#tidle-tracking-limitations");
-    limitations.open = event.target.id === "tidle-period-next";
+    const index = projectTabs().indexOf(event.target);
+    if (index < 0 || !event.target.checked) return;
+    const hash = "#" + (index + 1);
+    if (location.hash !== hash) {
+      const state = { ...history.state };
+      // Close should go straight back to the listing across tab changes.
+      if (state.portfolioProject === active.slug) state.projectSteps = (state.projectSteps || 1) + 1;
+      history.pushState(state, "", hash);
+    }
+    syncTab();
   });
 
   closeButton.addEventListener("click", returnToProjects);
@@ -225,5 +251,6 @@
     returnToProjects();
   });
   addEventListener("popstate", syncRoute);
+  addEventListener("hashchange", syncRoute);
   syncRoute();
 })();
