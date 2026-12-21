@@ -647,9 +647,25 @@ body .sewing-inspo-credits :is(summary, dt, dd, a) {
   min-height: 0;
   margin: 0;
   transform: none;
+  overflow: visible;
 }
 .bag-preview-page .object-shelf :is(#handbag-making, #handbag-2-making) > section {
   min-height: 0;
+}
+/* Use the space above each title without shifting the process diagrams. */
+.object-shelf h2 {
+  position: relative;
+  scroll-margin-top: 32px;
+}
+.object-shelf .project-date {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%) rotate(1deg);
+  color: #686e61;
+  font-size: 14px;
+  line-height: 1.24;
+  white-space: nowrap;
 }
 :is(.skull-cap-project, .belt-project) {
   display: grid;
