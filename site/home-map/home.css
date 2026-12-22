@@ -724,25 +724,14 @@ body .sewing-inspo-credits :is(summary, dt, dd, a) {
 .bag-demo.skull-cap-map .bp-callout {
   font-size: clamp(11px, 3.3vw, 14px);
 }
-.bag-demo.skull-cap-map .bp-note-piece[data-stage="fit"] {
-  flex: 1.2;
-}
 .bag-demo.skull-cap-map .bp-note-piece .bp-art {
   margin-top: 19px;
 }
 .bag-demo.skull-cap-map .bp-art[data-stage="join"] img {
   width: 86%;
 }
-.bag-demo.skull-cap-map .bp-art[data-stage="fit"] {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-}
-.bag-demo.skull-cap-map .bp-art[data-stage="fit"] img {
-  width: calc(50% - 2px);
-}
-.bag-demo.skull-cap-map .bp-art[data-stage="finished"] {
+.bag-demo.skull-cap-map .bp-art:is([data-stage="fit"], [data-stage="finished"]) {
+  width: 56%;
   transform: none;
 }
 .bag-demo.skull-cap-map .skull-cap-day {

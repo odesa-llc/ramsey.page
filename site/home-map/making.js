@@ -73,7 +73,7 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
     const cutoutAnchors=demo.classList.contains('bag-two-map')
       ? {pattern:[.66,.05],wip:[.36,.06],fitting:[.55,.24],final:[.55,.045]}
       : demo.classList.contains('skull-cap-map')
-        ? {finished:[.55,0]}
+        ? {fit:[.66,0],finished:[.55,0]}
         : {hardware:[.66,.12],finished:[.54,.16]};
     function target(i){
       if (calloutTargets[i]) {
