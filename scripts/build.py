@@ -275,37 +275,31 @@ def build(base_path='/', output=None, site_url='https://odesa-llc.github.io'):
     (source / 'i18n-preview.js').write_text(preview_source)
     if output.exists(): shutil.rmtree(output)
     shutil.copytree(source, output, ignore=shutil.ignore_patterns('.DS_Store'))
-    # Ramsey Works serves the portfolio directory as its root. Share the authored
-    # role study and ship its dependencies within that root.
+    # ramsey.works serves the self-contained deck from this directory.
     portfolio_directory = output / 'portfolio'
-    portfolio_index = portfolio_directory / 'index.html'
-    role_sections = dict(re.findall(
-        r'<!--role-study:([a-z]+)-->(.*?)<!--/role-study-->',
-        (source / PAGES['role'][0]).read_text(), re.S,
-    ))
-    portfolio_index.write_text(re.sub(
-        r'<!--pwc-role:([a-z]+)-->',
-        lambda match: role_sections[match[1]].strip().replace('<br>', ' ').replace('href="/assets/', 'href="assets/'),
-        portfolio_index.read_text(),
-    ))
-    for asset in ('i18n.js', 'assets/airline-icons.svg', 'role-management/project.css', 'role-management/project.js'):
-        target = portfolio_directory / asset
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source / asset, target)
-    # Retain studies locally but make every nonproduction HTML page nonindexable.
     for path in output.rglob('*.html'):
-        text = translate(path.read_text(), catalogs['en'])
-        script_path = 'i18n.js' if path == portfolio_index else '/i18n.js'
-        text = re.sub(r'<head\b[^>]*>', lambda m: m[0] + '<meta name="robots" content="noindex">' + bootstrap(catalogs['en'], script_path), text, count=1, flags=re.I)
+        text = path.read_text()
+        extra = '<meta name="robots" content="noindex">'
+        if portfolio_directory not in path.parents:
+            text = translate(text, catalogs['en'])
+            extra += bootstrap(catalogs['en'], '/i18n.js')
+        text = re.sub(r'<head\b[^>]*>', lambda m: m[0] + extra, text, count=1, flags=re.I)
         path.write_text(text)
-    # Keep project URLs inside the portfolio root so /tidle/ remains separate
-    # from the sewing-site route.
-    portfolio = (portfolio_directory / 'index.html').read_text()
-    project_page = portfolio.replace('<head>', '<head><base href="../">', 1)
-    for slug in re.findall(r'\bdata-project="([a-z]+)"', portfolio):
+    # Keep old ramsey.works bookmarks separate from the sewing site routes.
+    project_slides = {'tidle': 'tidle', 'splitwise': 'splitwise', 'odesa': 'odesa',
+                      'pwc': 'selected-work', 'maslo': 'selected-work'}
+    deck = (portfolio_directory / 'index.html').read_text()
+    for slug, slide in project_slides.items():
+        if f'<article id="{slide}"' not in deck:
+            raise ValueError(f'Missing portfolio slide for {slug}: {slide}')
         destination = portfolio_directory / slug / 'index.html'
-        destination.parent.mkdir()
-        destination.write_text(project_page)
+        destination.parent.mkdir(exist_ok=True)
+        destination.write_text(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex"><title>Ramsey — Design Portfolio</title>'
+            f'<script>location.replace("../" + location.search + "#{slide}")</script>'
+            f'<meta http-equiv="refresh" content="0;url=../#{slide}"></head>'
+            f'<body><a href="../#{slide}">View portfolio</a></body></html>')
     for page, (filename, _) in PAGES.items():
         template = (source / filename).read_text()
         for lang in LANGUAGES:

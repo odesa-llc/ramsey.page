@@ -3,854 +3,312 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><!--i18n:portfolio.title-->Portfolio<!--/i18n--></title>
-  <link rel="stylesheet" href="assets/gt-standard.css">
-  <link rel="stylesheet" href="assets/notebook-hand.css">
-  <link rel="stylesheet" href="role-management/project.css?v=pwc-case-study">
-  <link rel="stylesheet" href="operations.css?v=project-case-tabs">
-  <link rel="stylesheet" href="tidle-tap-map.css">
-  <script src="operations.js?v=tidle-completion" defer></script>
-  <script src="skill-filter.js?v=firebase-mark" defer></script>
-  <script src="role-management/project.js?v=pwc-case-study" defer></script>
-  <script src="project-focus.js?v=project-tab-links" defer></script>
+  <meta name="theme-color" content="#262420">
+  <meta name="description" content="Selected work by Ramsey. Apps, design, sewing, and leatherwork.">
+  <title>Hi, I’m Ramsey — Design Portfolio</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="deck.js" defer></script>
 </head>
 <body>
-  <main>
-    <div class="skill-filter" hidden>
-      <div class="skill-filter__toolbar">
-        <button class="skill-filter__toggle" type="button" aria-expanded="false" aria-controls="skill-filter-panel">
-          Filter projects <span class="skill-filter__chevron" aria-hidden="true"></span>
-        </button>
-        <div class="skill-filter__active" role="group" aria-label="Selected filters" hidden></div>
-      </div>
-
-      <div class="skill-filter__panel" id="skill-filter-panel" hidden>
-        <input class="skill-filter__search" type="search" aria-label="Search work and tools" placeholder="Search work and tools…" autocomplete="off">
-        <div class="skill-filter__group">
-          <h2>Work</h2>
-          <div class="skill-filter__options" role="group" aria-label="Work" data-skill-group="work">
-            <button type="button" class="skill-filter__all" aria-pressed="true">All</button>
-          </div>
-        </div>
-        <div class="skill-filter__group">
-          <h2>Tools</h2>
-          <div class="skill-filter__options" role="group" aria-label="Tools" data-skill-group="tools"></div>
-        </div>
-        <p class="skill-filter__no-skills" role="status" hidden>No filters found.</p>
-      </div>
-    </div>
-
-    <section class="operations" data-project="tidle" aria-labelledby="operations-title" data-skills="design-engineering product-analytics react ga4 firebase">
-      <header class="operations__identity">
-        <div>
-          <h1 class="operations__title" id="operations-title">Tidle</h1>
-        </div>
-        <img class="operations__project-icon tidle-project__icon" src="assets/tidle-app-icon.jpg" alt="" width="18" height="18">
-      </header>
-      <svg class="operations__platform" viewBox="0 0 24 24" role="img" aria-label="Available on the App Store">
-        <path fill="currentColor" d="M8.8086 14.9194l6.1107-11.0368c.0837-.1513.1682-.302.2437-.4584.0685-.142.1267-.2854.1646-.4403.0803-.3259.0588-.6656-.066-.9767-.1238-.3095-.3417-.5678-.6201-.7355a1.4175 1.4175 0 0 0-.921-.1924c-.3207.043-.6135.1935-.8443.4288-.1094.1118-.1996.2361-.2832.369-.092.1463-.175.2979-.259.4492l-.3864.6979-.3865-.6979c-.0837-.1515-.1667-.303-.2587-.4492-.0837-.1329-.1739-.2572-.2835-.369-.2305-.2353-.5233-.3857-.844-.429a1.4181 1.4181 0 0 0-.921.1926c-.2784.1677-.4964.426-.6203.7355-.1246.311-.1461.6508-.066.9767.038.155.0962.2984.1648.4403.0753.1564.1598.307.2437.4584l1.248 2.2543-4.8625 8.7825H2.0295c-.1676 0-.3351-.0007-.5026.0092-.1522.009-.3004.0284-.448.0714-.3108.0906-.5822.2798-.7783.548-.195.2665-.3006.5929-.3006.9279 0 .3352.1057.6612.3006.9277.196.2683.4675.4575.7782.548.1477.043.296.0623.4481.0715.1675.01.335.009.5026.009h13.0974c.0171-.0357.059-.1294.1-.2697.415-1.4151-.6156-2.843-2.0347-2.843zM3.113 18.5418l-.7922 1.5008c-.0818.1553-.1644.31-.2384.4705-.067.1458-.124.293-.1611.452-.0785.3346-.0576.6834.0645 1.0029.1212.3175.3346.583.607.7549.2727.172.5891.2416.9013.1975.3139-.044.6005-.1986.8263-.4402.1072-.1148.1954-.2424.2772-.3787.0902-.1503.1714-.3059.2535-.4612L6 19.4636c-.0896-.149-.9473-1.4704-2.887-.9218m20.5861-3.0056a1.4707 1.4707 0 0 0-.779-.5407c-.1476-.0425-.2961-.0616-.4483-.0705-.1678-.0099-.3352-.0091-.503-.0091H18.648l-4.3891-7.817c-.6655.7005-.9632 1.485-1.0773 2.1976-.1655 1.0333.0367 2.0934.546 3.0004l5.2741 9.3933c.084.1494.167.299.2591.4435.0837.131.1739.2537.2836.364.231.2323.5238.3809.8449.4232.3192.0424.643-.0244.9217-.1899.2784-.1653.4968-.4204.621-.7257.1246-.3072.146-.6425.0658-.9641-.0381-.1529-.0962-.2945-.165-.4346-.0753-.1543-.1598-.303-.2438-.4524l-1.216-2.1662h1.596c.1677 0 .3351.0009.5029-.009.1522-.009.3007-.028.4483-.0705a1.4707 1.4707 0 0 0 .779-.5407A1.5386 1.5386 0 0 0 24 16.452a1.539 1.539 0 0 0-.3009-.9158Z"/>
-      </svg>
-
-      <div class="operations__panel">
-        <div class="operations-demo" role="img" aria-label="Handwritten notes turn into five tasks in Tidle. Two are checked off and disappear, and the remaining three slide up.">
-          <img class="demo-background" src="assets/tidle-shallow-water.jpg" alt="" width="921" height="849" fetchpriority="high">
-
-          <div class="demo-paper-feed" aria-hidden="true">
-            <div class="demo-paper demo-paper--sticky" style="--x:122px; --lift:24px; --tilt:-9deg; --paper-color:#f9e5a9">
-              <div class="demo-paper__face">
-                <p>Pick up black cotton thread.</p>
-              </div>
-            </div>
-            <div class="demo-paper demo-paper--a4" style="--x:180px; --lift:10px; --tilt:-6deg; --paper-color:#fffdfa">
-              <div class="demo-paper__face">
-                <p>Start with the rough sketch. It shows what we noticed before we settled on an answer. Put the finished version next to it so people can see exactly what changed.</p>
-                <p>One example is enough. Give the images some room and make the labels short. Export the deck and send the slides before the end of the day.</p>
-              </div>
-            </div>
-            <div class="demo-paper demo-paper--sticky" style="--x:416px; --lift:39px; --tilt:8deg; --paper-color:#f4d6c2; --ink:#55352e">
-              <div class="demo-paper__face">
-                <p>Ask the dentist for a morning slot.</p>
-              </div>
-            </div>
-            <div class="demo-paper demo-paper--a4" style="--x:315px; --lift:13px; --tilt:7deg; --paper-color:#f3f6f5; --ink:#243547; --paper-position:75% 20%">
-              <div class="demo-paper__face">
-                <p>I left with a full notebook and a vague sense of what we had agreed on. The useful parts are in the margins, next to the questions I meant to ask.</p>
-                <p>Review the notes while the conversation is still fresh. Pull out the decisions, the questions we left open, and the things worth sketching before we meet again.</p>
-              </div>
-            </div>
-            <div class="demo-paper demo-paper--sticky" style="--x:270px; --lift:4px; --tilt:3deg; --paper-color:#d4e5e6; --ink:#293d49">
-              <div class="demo-paper__face">
-                <p>Water the plants if the soil feels dry.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="tidle-preview" aria-hidden="true">
-            <div class="tidle-capture">
-              <span class="tidle-plus">+</span>
-              <div class="tidle-input">
-                <span class="tidle-entry" data-placeholder>New task</span>
-                <span class="tidle-activity" hidden><i></i><i></i><i></i></span>
-              </div>
-              <span class="tidle-add">Add</span>
-            </div>
-            <div class="tidle-list">
-              <strong>To Do</strong><span>Personal</span>
-              <ul class="tidle-rows">
-                <li class="tidle-row"><span class="tidle-check"></span><span class="tidle-task">Pick up thread</span></li>
-                <li class="tidle-row"><span class="tidle-check"></span><span class="tidle-task">Send slides</span></li>
-                <li class="tidle-row"><span class="tidle-check"></span><span class="tidle-task">Book dentist visit</span></li>
-                <li class="tidle-row"><span class="tidle-check"></span><span class="tidle-task">Review notes</span></li>
-                <li class="tidle-row"><span class="tidle-check"></span><span class="tidle-task">Water plants</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="operations__copy">
-        <p>I designed, built, and shipped Tidle for iPhone + iPad. It turns quick notes into to-dos you can set reminders for or keep in view with a widget. Firebase for the backend and Stripe for payments.</p>
-        <div class="operations__actions">
-          <a class="operations__website" href="https://tidle.app">tidle.app</a>
-          <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
-          <button class="operations__explore" type="button" disabled>Explore <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <template class="project-focus__detail">
-        <div class="operations__actions">
-          <a class="operations__website" href="https://tidle.app">tidle.app</a>
-          <a class="operations__website" href="https://apps.apple.com/us/app/tidle-get-things-done/id6755345753">App Store</a>
-        </div>
-        <aside class="project-focus__findings tidle-analysis" aria-label="Tidle">
-          <fieldset class="project-focus__section-switch tidle-tracking-periods" aria-label="Tidle sections" data-i18n-aria-label="portfolio.tidleTimeline.periodTitle">
-            <input type="radio" name="tidle-tracking-period" id="tidle-period-baseline" checked>
-            <label for="tidle-period-baseline"><!--i18n:portfolio.tidleTimeline.periodBaseline-->First Release<!--/i18n--></label>
-            <input type="radio" name="tidle-tracking-period" id="tidle-period-next" aria-controls="tidle-tracking-limitations">
-            <label for="tidle-period-next"><!--i18n:portfolio.tidleTimeline.periodNext-->Usage Review<!--/i18n--></label>
-            <input type="radio" name="tidle-tracking-period" id="tidle-period-feedback" aria-controls="tidle-feedback">
-            <label for="tidle-period-feedback"><!--i18n:portfolio.tidleTimeline.feedback-->User Feedback<!--/i18n--></label>
-            <input type="radio" name="tidle-tracking-period" id="tidle-period-redesign" aria-controls="tidle-redesign">
-            <label for="tidle-period-redesign"><!--i18n:portfolio.tidleRedesign.tab-->Redesign<!--/i18n--></label>
-          </fieldset>
-          <header class="tidle-analysis__header">
-            <h3 id="tidle-analysis-title"><!--i18n:portfolio.tidleTimeline.title-->Tidle usage<!--/i18n--></h3>
-            <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.reportingDates-->Nov 25, 2025 to Nov 27, 2026<!--/i18n--></p>
-            <div class="tidle-analysis__totals">
-              <div>
-                <strong>526</strong>
-                <span><!--i18n:portfolio.tidleTimeline.activeUsers-->Active users<!--/i18n--></span>
-                <small><!--i18n:portfolio.tidleTimeline.allPages-->All tracked pages<!--/i18n--></small>
-              </div>
-              <div>
-                <strong>90</strong>
-                <span><!--i18n:portfolio.tidleTimeline.profiles-->Firebase profiles<!--/i18n--></span>
-                <small><!--i18n:portfolio.tidleTimeline.profileMix-->76 guest, 14 registered<!--/i18n--></small>
-              </div>
-            </div>
-          </header>
-          <details class="tidle-analysis__lane">
-            <summary class="tidle-analysis__lane-summary">
-              <h4 id="tidle-reach-title"><!--i18n:portfolio.tidleTimeline.reach-->Page reach<!--/i18n--></h4>
-            </summary>
-            <div class="tidle-analysis__lane-content">
-              <div class="tidle-analysis__reach-chart">
-                <p class="tidle-analysis__reach-total">
-                  <span><!--i18n:portfolio.tidleTimeline.reachViews-->Views<!--/i18n--></span>
-                  <strong><!--i18n:portfolio.tidleTimeline.reachTotal-->2,938<!--/i18n--></strong>
-                </p>
-                <svg class="tidle-analysis__reach-bands" viewBox="0 0 295 174" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <g class="tidle-analysis__reach-task">
-                    <path fill-opacity=".27" d="M 5 28 C 151 28 144 7 290 7 V 81.1811 C 144 81.1811 151 102.1811 5 102.1811 Z"/>
-                    <rect x="0" y="28" width="5" height="74.1811"/>
-                    <rect x="290" y="7" width="5" height="74.1811"/>
-                  </g>
-                  <g class="tidle-analysis__reach-landing">
-                    <path fill-opacity=".27" d="M 5 102.1811 C 151 102.1811 144 97 290 97 V 128.6133 C 144 128.6133 151 133.7944 5 133.7944 Z"/>
-                    <rect x="0" y="102.1811" width="5" height="31.6133"/>
-                    <rect x="290" y="97" width="5" height="31.6133"/>
-                  </g>
-                  <g class="tidle-analysis__reach-registration">
-                    <path fill-opacity=".27" d="M 5 133.7944 C 151 133.7944 144 151 290 151 V 153.2056 C 144 153.2056 151 136 5 136 Z"/>
-                    <rect x="0" y="133.7944" width="5" height="2.2056"/>
-                    <rect x="290" y="151" width="5" height="2.2056"/>
-                  </g>
-                </svg>
-                <ul class="tidle-analysis__reach-pages" role="list">
-                  <li style="--reach-position: 25.3394%">
-                    <span><!--i18n:portfolio.tidleTimeline.workspace-->Task page<!--/i18n--></span>
-                    <strong><!--i18n:portfolio.tidleTimeline.reachTaskViews-->2,018<!--/i18n--></strong>
-                  </li>
-                  <li style="--reach-position: 64.8314%">
-                    <span><!--i18n:portfolio.tidleTimeline.landing-->Landing page<!--/i18n--></span>
-                    <strong>860</strong>
-                  </li>
-                  <li style="--reach-position: 87.4154%">
-                    <span><!--i18n:portfolio.tidleTimeline.registration-->Registration page<!--/i18n--></span>
-                    <strong>60</strong>
-                  </li>
-                </ul>
-              </div>
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.reachNote-->Includes repeat views.<!--/i18n--></p>
-            </div>
-          </details>
-          <details class="tidle-analysis__lane">
-            <summary class="tidle-analysis__lane-summary">
-              <h4 id="tidle-demographics-title"><!--i18n:portfolio.tidleTimeline.demographics-->Demographics<!--/i18n--></h4>
-            </summary>
-            <div class="tidle-analysis__lane-content">
-              <table class="tidle-analysis__country-table" aria-labelledby="tidle-demographics-title">
-                <thead>
-                  <tr>
-                    <th scope="col"><!--i18n:portfolio.tidleTimeline.country-->Country<!--/i18n--></th>
-                    <th scope="col"><!--i18n:portfolio.tidleTimeline.activeUsers-->Active users<!--/i18n--></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryUnitedStates-->United States<!--/i18n--></th><td>343</td></tr>
-                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryFrance-->France<!--/i18n--></th><td>32</td></tr>
-                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryGermany-->Germany<!--/i18n--></th><td>28</td></tr>
-                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryIndia-->India<!--/i18n--></th><td>25</td></tr>
-                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryCanada-->Canada<!--/i18n--></th><td>24</td></tr>
-                  <tr><th scope="row"><!--i18n:portfolio.tidleTimeline.countryOther-->Other<!--/i18n--></th><td>77</td></tr>
-                </tbody>
-              </table>
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.countryNote-->Users can appear in more than one country row. Unknown locations are excluded.<!--/i18n--></p>
-            </div>
-          </details>
-          <details class="tidle-analysis__lane">
-            <summary class="tidle-analysis__lane-summary">
-              <h4 id="tidle-store-title"><!--i18n:portfolio.tidleTimeline.storeAcquisition-->App Store acquisition<!--/i18n--></h4>
-            </summary>
-            <div class="tidle-analysis__lane-content">
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.storeSource-->App Store Connect<!--/i18n--></p>
-              <ul class="tidle-analysis__pages">
-                <li>
-                  <span class="tidle-analysis__dot" aria-hidden="true"></span>
-                  <strong>948</strong>
-                  <span><!--i18n:portfolio.tidleTimeline.storePageViews-->Product-page views<!--/i18n--></span>
-                </li>
-                <li>
-                  <span class="tidle-analysis__dot" aria-hidden="true"></span>
-                  <strong>78</strong>
-                  <span><!--i18n:portfolio.tidleTimeline.storeDownloads-->First-time downloads<!--/i18n--></span>
-                </li>
-                <li>
-                  <span class="tidle-analysis__dot" aria-hidden="true"></span>
-                  <strong><!--i18n:portfolio.tidleTimeline.storeConversionTidleRate-->2.63%<!--/i18n--></strong>
-                  <span id="tidle-conversion-title" title="Downloads and pre-orders ÷ unique device impressions" data-i18n-title="portfolio.tidleTimeline.storeConversionDefinition"><!--i18n:portfolio.tidleTimeline.storeConversion-->Conversion rate<!--/i18n--></span>
-                  <figure class="tidle-analysis__conversion" aria-labelledby="tidle-conversion-title">
-                    <dl class="tidle-analysis__conversion-plot" style="--conversion-lower: 1.24; --conversion-tidle: 2.63; --conversion-median: 4">
-                      <div class="tidle-analysis__conversion-label tidle-analysis__conversion-label--tidle">
-                        <dt>Tidle</dt>
-                        <dd><!--i18n:portfolio.tidleTimeline.storeConversionTidleRate-->2.63%<!--/i18n--></dd>
-                      </div>
-                      <div class="tidle-analysis__conversion-label tidle-analysis__conversion-label--lower">
-                        <dt><!--i18n:portfolio.tidleTimeline.storeConversionLower-->25th percentile<!--/i18n--></dt>
-                        <dd><!--i18n:portfolio.tidleTimeline.storeConversionLowerRate-->1.24%<!--/i18n--></dd>
-                      </div>
-                      <div class="tidle-analysis__conversion-label tidle-analysis__conversion-label--median">
-                        <dt><!--i18n:portfolio.tidleTimeline.storeConversionPeer-->Peer median<!--/i18n--></dt>
-                        <dd><!--i18n:portfolio.tidleTimeline.storeConversionPeerRate-->4.00%<!--/i18n--></dd>
-                      </div>
-                    </dl>
-                    <figcaption class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.storeConversionWeeks-->Median · 33 of 51 weeks<!--/i18n--><br><!--i18n:portfolio.tidleTimeline.storeConversionCohort-->Free Productivity apps<!--/i18n--></figcaption>
-                  </figure>
-                </li>
-              </ul>
-            </div>
-          </details>
-          <details class="tidle-analysis__lane">
-            <summary class="tidle-analysis__lane-summary">
-              <h4 id="tidle-activity-title"><!--i18n:portfolio.tidleTimeline.milestones-->Milestones<!--/i18n--></h4>
-            </summary>
-            <div class="tidle-analysis__lane-content">
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.snapshot-->Firebase snapshot · Dec 1, 2026<!--/i18n--></p>
-              <h5 style="margin: 0; font-size: 13px; font-weight: 600"><!--i18n:portfolio.tidleTimeline.taskActivity-->Task activity across iOS and Web<!--/i18n--></h5>
-              <div class="tidle-analysis__task-chart">
-                <svg class="tidle-analysis__area" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                  <path class="tidle-analysis__area-fill" d="M 0 10 H 10 V 78 H 30 V 92 H 50 V 97 H 60 V 100 H 0 Z"/>
-                  <path class="tidle-analysis__area-line" vector-effect="non-scaling-stroke" d="M 0 10 H 10 V 78 H 30 V 92 H 50 V 97 H 60"/>
-                </svg>
-                <ol class="tidle-analysis__milestones">
-                  <li>
-                    <span><!--i18n:portfolio.tidleTimeline.profileRecorded-->Profile created<!--/i18n--></span>
-                    <div class="tidle-analysis__track" aria-hidden="true" style="--tidle-point: 90%"><span class="tidle-analysis__dot" aria-hidden="true"></span></div>
-                    <div class="tidle-analysis__milestone-value"><strong>100%</strong><small>90/90</small></div>
-                  </li>
-                  <li>
-                    <span><!--i18n:portfolio.tidleTimeline.taskSaved-->Task added<!--/i18n--></span>
-                    <div class="tidle-analysis__track" aria-hidden="true" style="--tidle-point: 22%"><span class="tidle-analysis__dot" aria-hidden="true"></span></div>
-                    <div class="tidle-analysis__milestone-value"><strong>24%</strong><small>22/90</small></div>
-                  </li>
-                  <li>
-                    <span><!--i18n:portfolio.tidleTimeline.taskDone-->Task completed<!--/i18n--></span>
-                    <div class="tidle-analysis__track" aria-hidden="true" style="--tidle-point: 8%"><span class="tidle-analysis__dot" aria-hidden="true"></span></div>
-                    <div class="tidle-analysis__milestone-value"><strong>9%</strong><small>8/90</small></div>
-                  </li>
-                  <li>
-                    <span><!--i18n:portfolio.tidleTimeline.repeatDays-->Tasks added on 2+ days<!--/i18n--></span>
-                    <div class="tidle-analysis__track" aria-hidden="true" style="--tidle-point: 3%"><span class="tidle-analysis__dot" aria-hidden="true"></span></div>
-                    <div class="tidle-analysis__milestone-value"><strong>3%</strong><small>3/90</small></div>
-                  </li>
-                </ol>
-              </div>
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTimeline.snapshotNote-->This snapshot counts tasks still stored in Firebase. Of the 14 profiles with usable first-save timestamps, 11 saved within 24 hours of profile creation and 12 within seven days.<!--/i18n--></p>
-            </div>
-          </details>
-          <details class="tidle-analysis__lane">
-            <summary class="tidle-analysis__lane-summary">
-              <h4 id="tidle-tap-map-title"><!--i18n:portfolio.tidleTapMap.title-->Where people tap (draft)<!--/i18n--></h4>
-            </summary>
-            <div class="tidle-analysis__lane-content">
-              <p class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTapMap.context-->Task page · iOS app · Illustrative data<!--/i18n--></p>
-              <fieldset class="tidle-tap-map">
-                <legend class="tidle-tap-map__visually-hidden"><!--i18n:portfolio.tidleTapMap.selector-->Tap map view<!--/i18n--></legend>
-                <input class="tidle-tap-map__visually-hidden" type="radio" name="tidle-tap-map-view" id="tidle-tap-map-first" checked>
-                <input class="tidle-tap-map__visually-hidden" type="radio" name="tidle-tap-map-view" id="tidle-tap-map-dead">
-                <div class="tidle-tap-map__switch">
-                  <label for="tidle-tap-map-first"><!--i18n:portfolio.tidleTapMap.first-->First taps<!--/i18n--></label>
-                  <label for="tidle-tap-map-dead"><!--i18n:portfolio.tidleTapMap.dead-->Dead taps<!--/i18n--></label>
-                </div>
-                <div class="tidle-tap-map__layout">
-                  <figure class="tidle-tap-map__stage">
-                    <div class="tidle-tap-map__screen">
-                      <img src="assets/tidle-task-screen.jpg" width="600" height="1298" loading="lazy" decoding="async" alt="Tidle’s Task screen with a date strip, To Do list, and Add a task field" data-i18n-alt="portfolio.tidleTapMap.image">
-                      <div class="tidle-tap-map__heat" data-tap-view="first" aria-hidden="true">
-                        <span class="tidle-tap-map__spot" style="--x:30%;--y:68.1%;--diameter:45%;--strength:0.91"><span>1</span></span>
-                        <span class="tidle-tap-map__spot" style="--x:19%;--y:44.5%;--diameter:33%;--strength:0.78"><span>2</span></span>
-                        <span class="tidle-tap-map__spot" style="--x:49.4%;--y:22.3%;--diameter:29%;--strength:0.67"><span>3</span></span>
-                      </div>
-                      <div class="tidle-tap-map__heat" data-tap-view="dead" aria-hidden="true">
-                        <span class="tidle-tap-map__spot" style="--x:18.3%;--y:35.8%;--diameter:40%;--strength:0.86"><span>1</span></span>
-                        <span class="tidle-tap-map__spot" style="--x:49%;--y:30.3%;--diameter:30%;--strength:0.74"><span>2</span></span>
-                        <span class="tidle-tap-map__spot" style="--x:76%;--y:49.8%;--diameter:24%;--strength:0.65"><span>3</span></span>
-                      </div>
-                    </div>
-                    <figcaption class="tidle-tap-map__scale"><!--i18n:portfolio.tidleTapMap.lower-->Lower<!--/i18n--> <span aria-hidden="true"></span> <!--i18n:portfolio.tidleTapMap.higher-->Higher intensity<!--/i18n--></figcaption>
-                  </figure>
-                  <div data-tap-view="first">
-                    <table class="tidle-tap-map__table">
-                      <caption><!--i18n:portfolio.tidleTapMap.firstHeading-->First tap by location<!--/i18n--></caption>
-                      <thead><tr><th scope="col"><!--i18n:portfolio.tidleTapMap.area-->On-screen area<!--/i18n--></th><th scope="col"><!--i18n:portfolio.tidleTapMap.sessions-->Sessions<!--/i18n--></th></tr></thead>
-                      <tbody>
-                        <tr>
-                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">1</span><!--i18n:portfolio.tidleTapMap.entry-->Add a task field<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:45%" aria-hidden="true"></span></th>
-                          <td><strong>18</strong> <small>45%</small></td>
-                        </tr>
-                        <tr>
-                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">2</span><!--i18n:portfolio.tidleTapMap.check-->Task checkbox<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:25%" aria-hidden="true"></span></th>
-                          <td><strong>10</strong> <small>25%</small></td>
-                        </tr>
-                        <tr>
-                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">3</span><!--i18n:portfolio.tidleTapMap.date-->Date strip<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:17.5%" aria-hidden="true"></span></th>
-                          <td><strong>7</strong> <small>17.5%</small></td>
-                        </tr>
-                        <tr>
-                          <th scope="row" class="tidle-analysis__metadata"><!--i18n:portfolio.tidleTapMap.elsewhere-->Elsewhere<!--/i18n--></th>
-                          <td><strong>5</strong> <small>12.5%</small></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <p class="tidle-analysis__metadata tidle-tap-map__note"><!--i18n:portfolio.tidleTapMap.firstNote-->One first tap per session · 40 sample sessions<!--/i18n--></p>
-                  </div>
-                  <div data-tap-view="dead">
-                    <table class="tidle-tap-map__table">
-                      <caption><!--i18n:portfolio.tidleTapMap.deadHeading-->Taps with no visible response<!--/i18n--></caption>
-                      <thead><tr><th scope="col"><!--i18n:portfolio.tidleTapMap.area-->On-screen area<!--/i18n--></th><th scope="col"><!--i18n:portfolio.tidleTapMap.taps-->Taps<!--/i18n--></th></tr></thead>
-                      <tbody>
-                        <tr>
-                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">1</span><!--i18n:portfolio.tidleTapMap.todo-->To Do heading<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:50%" aria-hidden="true"></span></th>
-                          <td><strong>8</strong></td>
-                        </tr>
-                        <tr>
-                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">2</span><!--i18n:portfolio.tidleTapMap.belowDate-->Below the date strip<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:31.25%" aria-hidden="true"></span></th>
-                          <td><strong>5</strong></td>
-                        </tr>
-                        <tr>
-                          <th scope="row"><span class="tidle-tap-map__name"><span class="tidle-tap-map__index" aria-hidden="true">3</span><!--i18n:portfolio.tidleTapMap.between-->Between task rows<!--/i18n--></span><span class="tidle-tap-map__bar" style="--share:18.75%" aria-hidden="true"></span></th>
-                          <td><strong>3</strong></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <p class="tidle-analysis__metadata tidle-tap-map__note"><!--i18n:portfolio.tidleTapMap.deadNote-->16 sample taps across 9 of 40 sample sessions<!--/i18n--></p>
-                  </div>
-                </div>
-              </fieldset>
-            </div>
-          </details>
-          <details class="tidle-analysis__lane" id="tidle-tracking-limitations">
-            <summary class="tidle-analysis__lane-summary">
-              <h4><!--i18n:portfolio.tidleTimeline.gaps-->Tracking limitations<!--/i18n--></h4>
-            </summary>
-            <div class="tidle-analysis__lane-content">
-              <ul class="tidle-analysis__gaps">
-                <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.firstSession-->Verify iOS first opens and link the first session to the first save<!--/i18n--></li>
-                <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.capture-->Track capture starts and voice outcomes<!--/i18n--></li>
-                <li class="tidle-analysis__completion--baseline"><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.completion-->Firebase records completion status. The check-off time and source aren’t captured.<!--/i18n--></li>
-                <li class="tidle-analysis__completion--onward"><span class="tidle-analysis__check" aria-hidden="true">✓</span> <!--i18n:portfolio.tidleTimeline.completionPatched-->Task completion timestamps and source added in code. Firebase deployment pending.<!--/i18n--></li>
-                <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.widgetAdoption-->Measure widget adoption<!--/i18n--></li>
-                <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.widgetToSave-->Track widget taps through to task saves<!--/i18n--></li>
-                <li><span class="tidle-analysis__dot tidle-analysis__dot--gap" aria-hidden="true"></span> <!--i18n:portfolio.tidleTimeline.returnVisits-->Measure return visits<!--/i18n--></li>
-              </ul>
-            </div>
-          </details>
-          <div id="tidle-feedback"></div>
-          <div class="tidle-redesign" id="tidle-redesign">
-            <figure>
-              <figcaption><!--i18n:portfolio.tidleRedesign.write-->Write a note<!--/i18n--></figcaption>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="assets/tidle-redesign-03-tasks-added.png?v=history-icon">
-                <img src="assets/tidle-redesign-writing.gif?v=history-icon" width="510" height="1106" loading="lazy" decoding="async" alt="Typing a note, finding tasks, and confirming two added tasks, each with a minus button." data-i18n-alt="portfolio.tidleRedesign.writeAlt">
-              </picture>
-            </figure>
-            <figure>
-              <figcaption><!--i18n:portfolio.tidleRedesign.listening-->Dictate a change<!--/i18n--></figcaption>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="assets/tidle-redesign-listening.png">
-                <img src="assets/tidle-redesign-listening.gif" width="510" height="1106" loading="lazy" decoding="async" alt="A soft halo pulses around the Stop button as Tidle transcribes a note." data-i18n-alt="portfolio.tidleRedesign.listeningAlt">
-              </picture>
-            </figure>
-            <figure>
-              <figcaption><!--i18n:portfolio.tidleRedesign.reschedule-->Voice reschedule<!--/i18n--></figcaption>
-              <img src="assets/tidle-redesign-04-voice-reschedule.png" width="1179" height="2556" loading="lazy" decoding="async" alt="A dictated instruction moves the project update to Monday." data-i18n-alt="portfolio.tidleRedesign.rescheduleAlt">
-            </figure>
-            <figure>
-              <figcaption><!--i18n:portfolio.tidleRedesign.board-->Updated board<!--/i18n--></figcaption>
-              <img src="assets/tidle-redesign-05-updated-board.png?v=task-card" width="1179" height="2556" loading="lazy" decoding="async" alt="The Tidle board shows the rescheduled project update on Monday." data-i18n-alt="portfolio.tidleRedesign.boardAlt">
-            </figure>
-            <figure class="tidle-redesign__feature">
-              <figcaption>
-                <h4><!--i18n:portfolio.tidleRedesign.priority-->Priority in Notes<!--/i18n--></h4>
-                <p><!--i18n:portfolio.tidleRedesign.priorityDescription-->Type a priority or slide the gauge to set it.<!--/i18n--></p>
-              </figcaption>
-              <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="assets/tidle-redesign-priority.png?v=word-selection">
-                <img src="assets/tidle-redesign-priority.gif?v=word-selection" width="640" height="448" loading="lazy" decoding="async" alt="The Notes gauge moves from Low to High when the selected word is replaced." data-i18n-alt="portfolio.tidleRedesign.priorityAlt">
-              </picture>
-            </figure>
-          </div>
-        </aside>
-      </template>
-    </section>
-
-    <section class="operations pwc-project" data-project="pwc" aria-labelledby="pwc-title" data-skills="enterprise-workflows salesforce">
-      <header class="operations__identity pwc-project__identity">
-        <div class="pwc-project__heading">
-          <h2 class="operations__title" id="pwc-title">PwC</h2>
-          <div class="pwc-project__partners">
-            <img class="operations__project-icon pwc-project__logo" src="assets/pwc-logo.svg" alt="" width="24" height="20">
-            <span class="pwc-project__separator" aria-hidden="true">×</span>
-            <img class="pwc-project__salesforce" src="assets/salesforce-logo.svg" alt="Salesforce" width="24" height="17">
-          </div>
-        </div>
-        <div class="pwc-project__choices" role="radiogroup" aria-label="PwC projects">
-          <label class="pwc-project__choice">
-            <input type="radio" name="pwc-case" value="airline" checked>
-            <span>Airline</span>
-          </label>
-          <label class="pwc-project__choice">
-            <input type="radio" name="pwc-case" value="manufacturer" id="pwc-manufacturer">
-            <span>Manufacturer</span>
-          </label>
-          <label class="pwc-project__choice">
-            <input type="radio" name="pwc-case" value="bottling" disabled>
-            <span>Bottling</span>
-          </label>
-        </div>
-      </header>
-
-      <div class="operations__panel pwc-project__panel">
-        <img class="pwc-project__sketch" src="assets/pwc-project.png" width="800" height="457" alt="A handwritten diagram with linked ideas and annotations.">
-        <img class="pwc-project__plane" src="assets/pwc-airplane-cutout.webp" width="900" height="399" alt="" draggable="false">
-      </div>
-
-      <div class="operations__copy" aria-live="polite">
-        <p class="pwc-project__airline">I designed role-based access for an airline’s safety reporting app on Salesforce CRM, defining what 80,000+ employees across 40 user roles could see and do.</p>
-        <p class="pwc-project__manufacturer">I led the design and rollout of Salesforce lead-to-opportunity workflows for a manufacturer.</p>
-      </div>
-
-      <template class="project-focus__detail">
-        <p class="project-focus__description"><!--i18n:role.intro-->At PwC, I designed a role-based access model for a Fortune 500 airline’s employee app, defining what 80,000+ employees across 40 roles could see and do.<!--/i18n--></p>
-        <div class="project-focus__findings pwc-airline__study" id="airline-role-project" data-airline-icons="assets/airline-icons.svg">
-          <h3 id="pwc-role-title"><!--i18n:portfolio.pwcRoleTitle-->Role management<!--/i18n--></h3>
-          <fieldset class="project-focus__section-switch" aria-labelledby="pwc-role-title">
-            <input type="radio" name="pwc-role-section" id="pwc-role-show-access" aria-controls="pwc-role-access" checked>
-            <label id="pwc-role-access-label" for="pwc-role-show-access"><!--i18n:portfolio.pwcRoleAccess-->Access needs<!--/i18n--></label>
-            <input type="radio" name="pwc-role-section" id="pwc-role-show-roles" aria-controls="pwc-role-roles">
-            <label id="pwc-role-roles-label" for="pwc-role-show-roles"><!--i18n:portfolio.pwcRoleRoles-->Roles<!--/i18n--></label>
-            <input type="radio" name="pwc-role-section" id="pwc-role-show-exceptions" aria-controls="pwc-role-exceptions">
-            <label id="pwc-role-exceptions-label" for="pwc-role-show-exceptions"><!--i18n:portfolio.pwcRoleExceptions-->Exceptions<!--/i18n--></label>
-            <input type="radio" name="pwc-role-section" id="pwc-role-show-rollout" aria-controls="pwc-role-rollout">
-            <label id="pwc-role-rollout-label" for="pwc-role-show-rollout"><!--i18n:portfolio.pwcRoleRollout-->Rollout<!--/i18n--></label>
-          </fieldset>
-          <!--pwc-role:filter-->
-          <section class="pwc-airline__tab" id="pwc-role-access" aria-labelledby="pwc-role-access-label">
-            <!--pwc-role:problem-->
-            <!--pwc-role:access-->
-          </section>
-          <section class="pwc-airline__tab" id="pwc-role-roles" aria-labelledby="pwc-role-roles-label">
-            <!--pwc-role:roles-->
-          </section>
-          <section class="pwc-airline__tab" id="pwc-role-exceptions" aria-labelledby="pwc-role-exceptions-label">
-            <!--pwc-role:exceptions-->
-          </section>
-          <section class="pwc-airline__tab" id="pwc-role-rollout" aria-labelledby="pwc-role-rollout-label">
-            <!--pwc-role:rollout-->
-          </section>
-        </div>
-      </template>
-    </section>
-
-    <section class="operations odesa-project" id="maslo" data-project="maslo" aria-labelledby="maslo-title" data-skills="design-engineering">
-      <header class="operations__identity">
-        <h2 class="operations__title" id="maslo-title">Maslo</h2>
-        <img class="operations__project-icon maslo-project__logo" src="assets/odesa-logo.jpg" alt="" width="20" height="20">
-      </header>
-
-      <div class="operations__panel odesa-project__panel maslo-project__panel">
-        <img src="assets/maslo-rowhouse.webp"
-          srcset="assets/maslo-rowhouse-640.webp 640w, assets/maslo-rowhouse.webp 1254w"
-          sizes="(min-width: 992px) calc(min(41vw, 448px) - 12px), (min-width: 768px) 660px, calc(100vw - 64px)"
-          width="1254" height="1254" loading="lazy"
-          alt="A Washington, DC rowhouse outlined in white with a $2,000 per month label.">
-        <span class="maslo-project__threshold" aria-hidden="true"></span>
-        <svg class="maslo-project__outline" viewBox="0 0 1254 1254" aria-hidden="true">
-          <path pathLength="1" d="M 780 233 L 387 233 Q 377 233 377 243 L 367 448 L 373 1110 L 374 1171 Q 374 1178 381 1178 L 560 1178 Q 569 1178 569 1169 L 569 1147 L 809 1147 Q 816 1147 816 1138 L 806 447 L 787 241 Q 786 233 780 233 Z"/>
-        </svg>
-        <span class="odesa-project__price" aria-hidden="true">
-          <span class="odesa-project__price-value">
-            <span class="odesa-project__price-reel" data-rent="2000"><span>$2,000</span></span>
-          </span><span class="odesa-project__price-unit">/mo</span>
-        </span>
-      </div>
-
-      <div class="operations__copy">
-        <p>I built Maslo, a map-first DC rental search, and integrated city open data for budget and walkability filters, nearby Metro stops and grocery stores, and walking routes.</p>
-        <button class="operations__explore" type="button" disabled>Explore <span aria-hidden="true">→</span></button>
-      </div>
-    </section>
-
-    <section class="operations" id="odesa" data-project="odesa" aria-labelledby="odesa-title" data-skills="design-engineering ai-workflows react firebase">
-      <header class="operations__identity">
-        <h2 class="operations__title" id="odesa-title">odesa</h2>
-        <img class="operations__project-icon odesa-sewing__icon" src="assets/odesa-favicon.svg" alt="" width="18" height="18">
-      </header>
-
-      <div class="operations__panel odesa-project__panel">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/odesa-sewing-board-still.webp">
-          <img src="assets/odesa-sewing-board.gif" width="720" height="720" loading="lazy"
-            alt="Two handbag photos become a project board with a title, reference photos, a pattern, materials, and a 3D preview."
-            data-i18n-alt="portfolio.odesaDemo">
-        </picture>
-      </div>
-
-      <div class="operations__copy">
-        <p><!--i18n:portfolio.odesaDescription-->I’m building odesa, an AI-assisted sewing board that turns a product link or photos into a sewing plan with a draft pattern, material suggestions, and a 3D preview.<!--/i18n--></p>
-      </div>
-
-      <template class="project-focus__detail">
-        <div class="project-focus__findings odesa-project__findings">
-          <fieldset class="project-focus__section-switch project-focus__section-switch--three" aria-labelledby="project-focus-title">
-            <input type="radio" name="odesa-project-section" id="odesa-show-problem" aria-controls="odesa-problem" checked>
-            <label id="odesa-problem-label" for="odesa-show-problem"><!--i18n:portfolio.odesaProblemTab-->1. Problem<!--/i18n--></label>
-            <input type="radio" name="odesa-project-section" id="odesa-show-decisions" aria-controls="odesa-decisions">
-            <label id="odesa-decisions-label" for="odesa-show-decisions"><!--i18n:portfolio.odesaDecisionsTab-->2. Design Decisions<!--/i18n--></label>
-            <input type="radio" name="odesa-project-section" id="odesa-show-prototype" aria-controls="odesa-prototype">
-            <label id="odesa-prototype-label" for="odesa-show-prototype"><!--i18n:portfolio.odesaPrototypeTab-->3. Prototype<!--/i18n--></label>
-          </fieldset>
-          <section class="project-focus__principle" id="odesa-problem" aria-labelledby="odesa-problem-label">
-            <p><!--i18n:portfolio.odesaProblem-->A handbag photo gives me a shape to work from. Before I can sew it, I still need to work out the pattern pieces, construction, and materials.<!--/i18n--></p>
-          </section>
-          <section class="project-focus__principle" id="odesa-decisions" aria-labelledby="odesa-decisions-label">
-            <p><!--i18n:portfolio.odesaDecisions-->I use AI to draft a starting pattern and suggest materials. Details a photo can’t establish, like fabric weight, stay open for the maker to decide.<!--/i18n--></p>
-          </section>
-          <section class="project-focus__principle" id="odesa-prototype" aria-labelledby="odesa-prototype-label">
-            <p><!--i18n:portfolio.odesaPrototype-->I put the references, draft pattern, materials, and 3D preview on one board so I can check the plan against the bag I’m trying to make.<!--/i18n--></p>
-          </section>
-        </div>
-      </template>
-    </section>
-
-    <section class="operations" id="splitwise" data-project="splitwise" aria-labelledby="splitwise-title" data-skills="user-research figma">
-      <header class="operations__identity">
-        <h2 class="operations__title" id="splitwise-title">Splitwise</h2>
-        <img class="operations__project-icon" src="assets/splitwise-mark.svg" alt="" width="18" height="18">
-      </header>
-
-      <div class="operations__panel splitwise-project__panel">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/splitwise-splits-it-still.webp?v=4">
-          <img src="assets/splitwise-splits-it.gif?v=4" width="720" height="1280" loading="lazy"
-            alt="Three hands sway with yellow, green, and purple cards around the words “splitwise splits it”." data-i18n-alt="portfolio.splitwiseDemo">
-        </picture>
-      </div>
-
-      <div class="operations__copy">
-        <p><!--i18n:portfolio.splitwiseDescription-->For a creative content course, I redesigned Splitwise, a shared-expense app, to make it easier to see who paid, what everyone owes, and how to settle up.<!--/i18n--></p>
-      </div>
-
-      <template class="project-focus__detail">
-        <span class="project-focus__palette" role="img"
-          aria-label="Splitwise palette in mustard, cream, yellow, dusty lilac, deep green, and charcoal"
-          data-i18n-aria-label="portfolio.splitwisePalette">
-          <span style="--swatch-color: #f6d998"></span>
-          <span class="project-focus__swatch--cream" style="--swatch-color: #ede8de"></span>
-          <span style="--swatch-color: #e6b523"></span>
-          <span style="--swatch-color: #9d7e95"></span>
-          <span style="--swatch-color: #101e10"></span>
-          <span style="--swatch-color: #292a26"></span>
-        </span>
-        <p class="project-focus__description splitwise-project__description"><!--i18n:portfolio.splitwiseMotionDescription-->I reworked Splitwise around the way friends take turns picking up the bill. It reminded me of jazz, where different musicians take the lead while everyone keeps time together. I wanted the app to feel warm and playful, so I used yellow, lilac, and green and let the music’s rhythm guide the motion. The redesign makes it easier for each person to see which expenses they’re part of, what they owe, and how to settle up. I laid out the project presentation in Figma.<!--/i18n--></p>
-        <div class="project-focus__findings splitwise-project__findings">
-          <fieldset class="project-focus__section-switch project-focus__section-switch--three" aria-labelledby="project-focus-title">
-            <input type="radio" name="splitwise-project-section" id="splitwise-show-research" aria-controls="splitwise-research" checked>
-            <label id="splitwise-research-label" for="splitwise-show-research"><!--i18n:portfolio.splitwiseFindingsTitle-->1. User Research<!--/i18n--></label>
-            <input type="radio" name="splitwise-project-section" id="splitwise-show-principles" aria-controls="splitwise-principles">
-            <label id="splitwise-principles-label" for="splitwise-show-principles"><!--i18n:portfolio.splitwiseGuidingPrinciplesTitle-->2. Design Principles<!--/i18n--></label>
-            <input type="radio" name="splitwise-project-section" id="splitwise-show-flow" aria-controls="splitwise-flow">
-            <label id="splitwise-flow-label" for="splitwise-show-flow"><!--i18n:portfolio.splitwiseFlowTab-->3. Expense Flow<!--/i18n--></label>
-          </fieldset>
-          <section class="project-focus__feedback" id="splitwise-research" aria-labelledby="splitwise-research-label">
-            <article class="project-focus__finding">
-              <h3><!--i18n:portfolio.splitwiseGroupsTitle-->Groups and one-to-one expenses<!--/i18n--></h3>
-              <p class="project-focus__message" lang="en"><!--i18n:portfolio.splitwiseGroupsFinding-->“no way to see how it’s chopped and distributed things up … hard to make a distinction between regular splits and groups you are in”<!--/i18n--></p>
-              <a href="https://apps.apple.com/gb/app/splitwise/id458023433?platform=iphone&amp;see-all=reviews#:~:text=Diabolically%20confusing"><!--i18n:portfolio.splitwiseGroupsSource-->App Store review<!--/i18n--> · <time datetime="2026-11-11"><!--i18n:portfolio.splitwiseGroupsDate-->Nov 11, 2026<!--/i18n--></time></a>
-            </article>
-            <article class="project-focus__finding">
-              <h3><!--i18n:portfolio.splitwiseParticipantsTitle-->Selecting people for a bill<!--/i18n--></h3>
-              <p class="project-focus__message"><!--i18n:portfolio.splitwiseParticipantsFinding-->While adding an expense, a reviewer said they could select one person but couldn’t select a second.<!--/i18n--></p>
-              <a href="https://appshunter.io/ios/app/splitwise/id458023433/reviews?sort=2#:~:text=I%20want%20to%20add%20an%20expense"><!--i18n:portfolio.splitwiseParticipantsSource-->App Store review<!--/i18n--> · <time datetime="2026-11"><!--i18n:portfolio.splitwiseParticipantsDate-->Early Nov 2026<!--/i18n--></time></a>
-            </article>
-            <article class="project-focus__finding">
-              <h3><!--i18n:portfolio.splitwiseLateJoinersTitle-->When people join a group late<!--/i18n--></h3>
-              <p class="project-focus__message"><!--i18n:portfolio.splitwiseLateJoinersFinding-->“Some people who joined later are left out of the calculation, so the amounts people owe or are owed are completely off.”<!--/i18n--></p>
-              <a href="https://play.google.com/store/apps/details?hl=de&amp;id=com.Splitwise.SplitwiseMobile#:~:text=Die%20App%20rechnet%20leider%20immer%20wieder%20falsch"><!--i18n:portfolio.splitwiseLateJoinersSource-->Google Play review by Darius R (translated from German)<!--/i18n--> · <time datetime="2026-10-17"><!--i18n:portfolio.splitwiseLateJoinersDate-->Oct 17, 2026<!--/i18n--></time></a>
-            </article>
-            <article class="project-focus__finding">
-              <h3><!--i18n:portfolio.splitwiseRepaymentFindingTitle-->What do I owe each person?<!--/i18n--></h3>
-              <p class="project-focus__message" lang="en"><!--i18n:portfolio.splitwiseRepaymentFinding-->“… how much I owe each person who actually paid for something”<!--/i18n--></p>
-              <a href="https://itunes.apple.com/gb/rss/customerreviews/page=1/id=349866256/sortby=mostrecent/json#:~:text=Total%20balance%20only"><!--i18n:portfolio.splitwiseRepaymentSource-->Tricount · UK App Store review<!--/i18n--> · <time datetime="2024-04-16"><!--i18n:portfolio.splitwiseRepaymentDate-->Apr 16, 2024<!--/i18n--></time></a>
-            </article>
-          </section>
-          <section class="project-focus__principles" id="splitwise-principles" aria-labelledby="splitwise-principles-label">
-            <div class="project-focus__principle">
-              <h3 id="splitwise-principle-title"><!--i18n:portfolio.splitwisePrincipleTitle-->Remove Friction<!--/i18n--></h3>
-              <p><!--i18n:portfolio.splitwisePrinciple-->If Splitwise can reliably work it out, it should.<!--/i18n--></p>
-            </div>
-            <div class="project-focus__principle">
-              <h3 id="splitwise-transparency-title"><!--i18n:portfolio.splitwiseTransparencyTitle-->Be Transparent<!--/i18n--></h3>
-              <p><!--i18n:portfolio.splitwiseTransparency-->Make it easy to see which expenses went into a balance and how each share was calculated.<!--/i18n--></p>
-            </div>
-            <div class="project-focus__principle">
-              <h3 id="splitwise-accuracy-title"><!--i18n:portfolio.splitwiseAccuracyTitle-->Be Accurate<!--/i18n--></h3>
-              <p><!--i18n:portfolio.splitwiseAccuracy-->If it’s unclear who’s included or how an expense should be split, ask before updating anyone’s balance.<!--/i18n--></p>
-            </div>
-          </section>
-          <section class="project-focus__principle" id="splitwise-flow" aria-labelledby="splitwise-flow-label">
-            <p><!--i18n:portfolio.splitwiseFlow-->I put who paid, who’s included, and each share on the same screen so people can check the split before saving.<!--/i18n--></p>
-            <figure class="splitwise-expense-example">
-              <figcaption><!--i18n:portfolio.splitwiseFlowExample-->Example · Alex paid $60 for dinner<!--/i18n--></figcaption>
-              <dl>
-                <div><dt>Alex</dt><dd>$30</dd></div>
-                <div><dt>Sam</dt><dd>$30</dd></div>
-                <div><dt>Jo</dt><dd><!--i18n:portfolio.splitwiseFlowExcluded-->Not included<!--/i18n--></dd></div>
-              </dl>
-            </figure>
-            <figure class="splitwise-people-first">
-              <img src="assets/splitwise-people-first.webp?v=2" width="618" height="978" loading="lazy"
-                alt="Lisbon weekend group screen showing €23 owed to Maya, with €10 from Jules and €13 from Leo." data-i18n-alt="portfolio.splitwisePeopleFirstAlt">
-              <figcaption>
-                <h3><!--i18n:portfolio.splitwisePeopleFirstTitle-->People first<!--/i18n--></h3>
-                <p><!--i18n:portfolio.splitwisePeopleFirstResearch-->I looked through 128 written App Store reviews for Tricount, another expense-splitting app. Reviewers wanted to see what they owed each person and which expenses made up the balance.<!--/i18n--></p>
-                <p><!--i18n:portfolio.splitwisePeopleFirstDesign-->I put each person’s repayment under the balance, with the expenses right below. On the Lisbon trip, Maya can see she’s owed €23, with €10 from Jules and €13 from Leo.<!--/i18n--></p>
-              </figcaption>
-            </figure>
-          </section>
-        </div>
-      </template>
-    </section>
-
-
-    <section class="operations" id="ramsey-page" aria-labelledby="ramsey-page-title" data-skills="design-engineering html-css javascript">
-      <header class="operations__identity">
-        <div>
-          <h2 class="operations__title closet-project__wordmark" id="ramsey-page-title" aria-label="ramsey hatoum">
-            <span aria-hidden="true">ramsey hatoum</span>
-            <span aria-hidden="true">ramsey hatoum</span>
-          </h2>
-        </div>
-      </header>
-
-      <a class="operations__panel closet-preview" href="https://ramsey.page/"
-        aria-label="Visit ramsey.page" data-i18n-aria-label="portfolio.closetLink">
-        <svg class="closet-preview__image" viewBox="0 336 853 954" role="img"
-          aria-label="Two leather bags, a jacket, and a ribbed cap sway on a clothes rail."
-          data-i18n-aria-label="portfolio.closetDemo">
-          <svg width="853" height="1844" viewBox="0 0 853 1844">
-            <defs><clipPath id="preview-closet-hook-rail-occlusion">
-            <path d="M-24 -16 H24 V83 H-24 V22 H-9.7 V0 H-24 Z"></path>
-            </clipPath>
-            <g id="preview-closet-brushed-s-hook" clip-path="url(#preview-closet-hook-rail-occlusion)" transform="scale(1.22 1)">
-            <image href="https://ramsey.page/assets/closet/brushed-s-hook.png" x="-31.09" y="-12.13" width="52.36" height="89.6" preserveAspectRatio="none"></image>
+  <div class="viewer">
+    <header class="topbar">
+      <div class="top-actions">
+        <button id="motion" type="button" class="quiet" aria-label="Pause motion" title="Pause motion" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+            <g class="motion-pause">
+              <rect x="4" y="3" width="4" height="14" rx="1"/>
+              <rect x="12" y="3" width="4" height="14" rx="1"/>
             </g>
-            <filter id="preview-closet-jacket-chalk-wobble" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="773" color-interpolation-filters="sRGB">
-            <!-- Center gray leaves the artwork outside the pattern panel in place. -->
-            <feFlood flood-color="#808080" result="neutral"></feFlood>
-            <feTurbulence x="267" y="168" width="188" height="477" type="fractalNoise"
-            baseFrequency=".019 .026" numOctaves="2" seed="8" result="wobble"></feTurbulence>
-            <feMerge result="chalk-displacement">
-            <feMergeNode in="neutral"></feMergeNode>
-            <feMergeNode in="wobble"></feMergeNode>
-            </feMerge>
-            <feDisplacementMap in="SourceGraphic" in2="chalk-displacement" scale="12" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-            </filter>
-            <clipPath id="preview-closet-jacket-measure-line-clip">
-            <rect x="390" y="310" width="36" height="99"></rect>
-            <rect x="390" y="449" width="36" height="99"></rect>
-            </clipPath>
-            <g id="preview-closet-cropped-jacket">
-            <g filter="url(#preview-closet-jacket-chalk-wobble)">
-            <!-- The charcoal panel sits behind the original pattern markings. -->
-            <path fill="#1e1e1d" d="M312 222 C300 229 276 235 277 254 L280 626.5 H439 C434 568 427 511 427 465 C426 427 430 390 433 366 C429 339 429 319 431 301 C436 278 426 271 400 263 C366 254 342 239 312 222 Z"></path>
-            <image href="https://ramsey.page/assets/closet/cropped-jacket-collarless.webp" width="560" height="773" preserveAspectRatio="none"></image>
-            </g>
-            <path fill="none" stroke="#e6dec9" stroke-width="2.7" stroke-linecap="round" clip-path="url(#preview-closet-jacket-measure-line-clip)"
-            d="M408 316 C406.5 345 409.5 369 407.5 396 S407 437 409 459 C410.5 488 407.5 512 408 542 M398 317 Q407 315 418 317 M399 542 Q408 540 418 541"></path>
-            <text x="408" y="429" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 408 429)" fill="#e6dec9"
-            style="font: 400 23px 'Closet Hand', 'Segoe Print', cursive; font-synthesis: none">mm</text>
-            </g>
-            <clipPath id="preview-closet-jacket-body-clip">
-            <rect x="0" y="105" width="560" height="668"></rect>
-            </clipPath>
-            <clipPath id="preview-closet-jacket-hook-clip">
-            <!-- The rear tip disappears behind the rail at the top edge. -->
-            <path d="M225 0 H330 V105 H270 V12 H225 Z"></path>
-            </clipPath>
-            <image id="preview-closet-clasp-chain-art" href="https://ramsey.page/assets/closet/clasp-bag-chain.webp" width="560" height="408"></image>
-            <clipPath id="preview-closet-cap-left-clip-tip">
-            <path d="M348 118 H370 V147.8 Q364 148 359 146.4 Q355 145.4 351 144.6 H348 Z"></path>
-            </clipPath>
-            <clipPath id="preview-closet-cap-right-clip-tip">
-            <path d="M426 118 H446 V143 H442 Q438 146.9 431 146.2 L426 145.5 Z"></path>
-            </clipPath>
-            <svg id="preview-closet-indented-cap" width="1478" height="1064" viewBox="0 0 800 576" preserveAspectRatio="none">
-            <image id="preview-closet-cap-art" href="https://ramsey.page/assets/closet/closet-cap-shorter-stitch.png" width="800" height="576"></image>
-            <!-- Stretch each jaw tip outward from its join with the clip body. -->
-            <g clip-path="url(#preview-closet-cap-left-clip-tip)" transform="translate(370 0) scale(1.45 1) translate(-370 0)">
-            <use href="#preview-closet-cap-art"></use>
-            </g>
-            <g clip-path="url(#preview-closet-cap-right-clip-tip)" transform="translate(426 0) scale(1.45 1) translate(-426 0)">
-            <use href="#preview-closet-cap-art"></use>
-            </g>
-            </svg>
-            </defs>
-            <image href="https://ramsey.page/assets/closet/closet-wall-mobile.jpg" width="853" height="1844"></image>
-            <defs>
-            <image id="preview-closet-mobile-source" href="https://ramsey.page/assets/closet/closet-mobile.jpg" width="853" height="1844"></image>
-            <filter id="preview-closet-mobile-shadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-            <feDropShadow dx="10" dy="24" stdDeviation="15" flood-color="#342e27" flood-opacity=".32"></feDropShadow>
-            </filter>
-            <path id="preview-closet-mobile-piece-1" d="M53 783 C60 780.5 65 783 65 790 L60 810 L53 811 C43 810 41 803 41.5 796 C42 790 47 785.5 53 783 Z M309 791.5 Q316 791 321 798 Q325 805 321.5 812 Q319 818 310 819 L305 818 L305 796 Z M64 769 Q191 775 302 778 Q307 780 309 794 L304 900 Q303 940 277 952 Q267 958 223 956 L113 955 Q61 955 50 929 Q44 917 47 886 L53 805 Q55 783 63 769 Z"></path>
-            <clipPath id="preview-closet-mobile-piece-1-clip"><use href="#preview-closet-mobile-piece-1"></use></clipPath>
-            <clipPath id="preview-closet-mobile-piece-1-ring-rims">
-            <path d="M43 792 Q47 786 53.5 783 L57 784.5 Q50.5 786.5 46.5 792.5 Z M310.5 792 Q317 792 321 798 L321.5 801 L319.5 802 Q316.5 797 310.5 796 Z"></path>
-            </clipPath>
-            <path id="preview-closet-mobile-piece-2" d="M321 997 L412 665 Q425 611 434 581 Q443 559 461 557 Q473 553 482 560 L493 583 L511 627 L610 965 L593 971 L469 569 Q454 566 450 586 L437 626 L337 1001 Z M310 992 Q319 993 344 1000 Q501 989 599 959 Q606 956 612 959 Q635 1029 653 1084 Q663 1118 654 1135 Q650 1146 625 1150 Q500 1169 350 1175 Q312 1178 301 1168 Q289 1158 292 1130 L302 1041 Q305 1007 310 992 Z"></path>
-            <clipPath id="preview-closet-mobile-piece-2-clip"><use href="#preview-closet-mobile-piece-2"></use></clipPath>
-            <clipPath id="preview-closet-mobile-piece-2-body"><path d="M310 992 Q319 993 344 1000 Q501 989 599 959 Q606 956 612 959 Q635 1029 653 1084 Q663 1118 654 1135 Q650 1146 625 1150 Q500 1169 350 1175 Q312 1178 301 1168 Q289 1158 292 1130 L302 1041 Q305 1007 310 992 Z"></path></clipPath>
-            <path id="preview-closet-mobile-piece-3" d="M694 465 Q706 459 716 468 Q730 480 720 500 L700 535 Q694 548 700 555 Q707 564 715 552 Q723 544 709 525 L696 507 L696 502 L699 502 L714 522 Q730 542 719 555 Q707 569 696 556 Q688 548 697 530 L715 499 Q725 481 714 472 Q706 464 698 469 Z"></path>
-            <path id="preview-closet-mobile-piece-3-link" d="M699 575 Q698 563 706 560 Q719 557 719 577 L715 578 Q715 563 708 564 Q703 565 703 575 Z"></path>
-            <clipPath id="preview-closet-mobile-piece-3-clip"><use href="#preview-closet-mobile-piece-3"></use></clipPath>
-            <clipPath id="preview-closet-mobile-piece-3-link-clip"><use href="#preview-closet-mobile-piece-3-link"></use></clipPath>
-            <clipPath id="preview-closet-mobile-bag-photograph">
-            <rect x="0" y="641" width="100%" height="100%"></rect>
-            </clipPath>
-            <linearGradient id="preview-closet-mobile-strap-blend" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="643" y2="686">
-            <stop stop-color="white"></stop>
-            <stop offset="1" stop-color="white" stop-opacity="0"></stop>
-            </linearGradient>
-            <mask id="preview-closet-mobile-strap-mask" maskUnits="userSpaceOnUse" x="87" y="520" width="462" height="174">
-            <rect x="87" y="520" width="462" height="174" fill="url(#preview-closet-mobile-strap-blend)"></rect>
-            </mask>
-            <linearGradient id="preview-closet-mobile-strap-leather">
-            <stop stop-color="#292826"></stop>
-            <stop offset=".42" stop-color="#413d39"></stop>
-            <stop offset="1" stop-color="#252422"></stop>
-            </linearGradient>
-            <path id="preview-closet-mobile-piece-1-strap" d="M44 805 L161 533 Q175 518 189 533 L325 810 L306 820 L176 550 L63 812 Z"></path>
-            <path id="preview-closet-mobile-piece-2-strap"
-            d="M407 690 C417 652 429 581 449 549 C454 539 459 532 465 532
-            C471 532 477 539 482 550 C500 583 518 652 530 690 L513 690
-            C502 651 488 586 471 553 C469 549 467 545 465 545
-            C462 545 460 549 458 553 C441 584 430 649 420 690 Z"></path>
-            </defs>
-            <g class="closet-preview__piece" style="--pin-x:60px;--pin-y:468px;--sway:1.1deg;--sway-period:4.7s;--sway-delay:-.8s">
-            <use class="closet-jacket-art" href="#preview-closet-cropped-jacket" transform="translate(-136 460) scale(.7)"
-            clip-path="url(#preview-closet-jacket-body-clip)" filter="url(#preview-closet-mobile-shadow)" aria-hidden="true"></use>
-            <use class="closet-jacket-hook" href="#preview-closet-cropped-jacket" transform="translate(-136 460) scale(.7)"
-            clip-path="url(#preview-closet-jacket-hook-clip)" aria-hidden="true"></use>
-            </g>
-            <g transform="translate(370 539) scale(.82 1) translate(-175 -539)">
-            <g class="closet-preview__piece" style="--pin-x:175px;--pin-y:539px;--sway:2.4deg;--sway-period:4.8s;--sway-delay:-1.3s">
-            <g filter="url(#preview-closet-mobile-shadow)" aria-hidden="true">
-            <use href="#preview-closet-mobile-source" clip-path="url(#preview-closet-mobile-piece-1-clip)" transform="translate(0 22) translate(0 750) scale(1 .82) translate(0 -750)"></use>
-            <use class="closet-clasp-chain" href="#preview-closet-clasp-chain-art" transform="matrix(0.49521 0.01188 0.01676 0.70280 38.61518 525.80006)"></use>
-            <!-- The front of each D-ring passes through the last chain link. -->
-            <use href="#preview-closet-mobile-source" clip-path="url(#preview-closet-mobile-piece-1-ring-rims)" transform="translate(0 22) translate(0 750) scale(1 .82) translate(0 -750)"></use>
-            </g>
-            </g>
-            </g>
-            <g transform="translate(608 539) scale(.79) translate(-465 -539)">
-            <g class="closet-preview__piece" style="--pin-x:465px;--pin-y:539px;--sway:1.9deg;--sway-period:5.6s;--sway-delay:-3.4s">
-            <g filter="url(#preview-closet-mobile-shadow)" aria-hidden="true">
-            <g clip-path="url(#preview-closet-mobile-bag-photograph)">
-            <use href="#preview-closet-mobile-source" clip-path="url(#preview-closet-mobile-piece-2-clip)"></use>
-            <image href="https://ramsey.page/assets/closet/leather-bag-2-four-strips.webp" x="176" y="877" width="600" height="400"
-            clip-path="url(#preview-closet-mobile-piece-2-body)"></image>
-            </g>
-            <use href="#preview-closet-mobile-piece-2-strap" fill="url(#preview-closet-mobile-strap-leather)"
-            mask="url(#preview-closet-mobile-strap-mask)"></use>
-            </g>
-            </g>
-            </g>
-            <g class="closet-bag-hooks" aria-hidden="true">
-            <use href="#preview-closet-brushed-s-hook" transform="translate(370 468)"></use>
-            <use href="#preview-closet-brushed-s-hook" transform="translate(608 468)"></use>
-            </g>
-            <g transform="translate(763 469) scale(.84) translate(-707 -469)">
-            <g class="closet-preview__piece" style="--pin-x:707px;--pin-y:469px;--sway:2deg;--sway-period:3.6s;--sway-delay:-.55s">
-            <g filter="url(#preview-closet-mobile-shadow)" aria-hidden="true">
-            <use href="#preview-closet-mobile-source" clip-path="url(#preview-closet-mobile-piece-3-clip)"></use>
-            <g transform="translate(0 560) scale(1 1.95) translate(0 -560)">
-            <use href="#preview-closet-mobile-source" clip-path="url(#preview-closet-mobile-piece-3-link-clip)"></use>
-            </g>
-            <use class="closet-cap-assembly" href="#preview-closet-indented-cap" transform="translate(590.00 575.92) scale(0.159896 0.185) rotate(-4 739 74) translate(739 74) scale(.925 1.15) translate(-739 -74)"></use>
-            </g>
-            </g>
-            </g>
+            <path class="motion-play" d="M5 3.75 Q5 2.4 6.25 3.15 L16 9.18 Q17.2 10 16 10.82 L6.25 16.85 Q5 17.6 5 16.25Z"/>
           </svg>
-        </svg>
-      </a>
-
-      <div class="operations__copy">
-        <p><!--i18n:portfolio.closetDescription-->I built an interactive closet for my sewing projects. The pieces sway on a rail and open into notes about how I made them.<!--/i18n--></p>
-        <a class="operations__website" href="https://ramsey.page/">ramsey.page</a>
+        </button>
+        <button id="fullscreen" type="button" class="quiet" hidden>Fullscreen</button>
+        <button id="contents-open" type="button" class="quiet" aria-haspopup="dialog" aria-controls="contents">Contents</button>
       </div>
-    </section>
-
-    <div class="skill-filter__empty" hidden>
-      <p>No projects match these filters.</p>
-      <button class="skill-filter__clear" type="button">Clear filters</button>
+    </header>
+    <main class="stage" aria-label="Portfolio presentation">
+      <div class="canvas" id="canvas">
+        <article id="cover" class="page" aria-label="1 of 10. Hi, I’m Ramsey" aria-roledescription="slide" style="--paper:rgb(238 236 230)">
+<img class="art layer" src="assets/CoverPortfolio_figure4.png" alt="" style="left:34.0741%;top:35.9722%;width:6.3113%;height:12.2232%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_figure1.png" alt="" style="left:4.8149%;top:55.2778%;width:16.3769%;height:16.8762%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_figure2.png" alt="" style="left:12.5926%;top:45.4167%;width:12.4086%;height:13.5035%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_num2.png" alt="" style="left:10.9259%;top:45.2778%;width:1.5511%;height:1.4668%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_figure3.png" alt="" style="left:24.4444%;top:40.4167%;width:12.3561%;height:14.6246%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_num3.png" alt="" style="left:24.0741%;top:39.5833%;width:1.5584%;height:1.5754%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_figure4.png" alt="" style="left:68.8889%;top:36.5278%;width:15.5556%;height:9.9167%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_num4.png" alt="" style="left:77.0244%;top:36.6656%;width:1.5625%;height:2.3946%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_figure5.png" alt="" style="left:78.1481%;top:41.8056%;width:14.2593%;height:11.7774%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_num5.png" alt="" style="left:88.5163%;top:40.9002%;width:1.5624%;height:2.2926%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_figure6.png" alt="" style="left:88.5185%;top:45.2778%;width:7.6113%;height:14.6246%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_num6.png" alt="" style="left:90.3025%;top:44.3549%;width:1.5760%;height:1.4389%" decoding="async" draggable="false">
+<img class="art layer" src="assets/CoverV2_portrait.png" alt="Ramsey working on a laptop" style="left:-0.1852%;top:16.1285%;width:114.7500%;height:84.1186%" decoding="async" draggable="false">
+<h1 class="cover-title"><span class="ink layer" style="left:5.2778%;top:4.8958%;width:37.7778%;height:7.8117%;--text-size:8.61111cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Hi, I’m</span><span class="ink layer" style="left:5.2778%;top:11.0417%;width:37.5022%;height:7.8117%;--text-size:8.61111cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Ramsey</span></h1>
+<p class="ink layer" style="left:5.2778%;top:19.0278%;width:35.4156%;height:7.8117%;--text-size:2.50000cqw;--typeface:var(--body-font);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">I’m doing a product master’s in Paris. I design, launch, and build apps. Swipe for my work.</p>
+<p class="ink layer" style="left:5.6944%;top:26.4583%;width:36.8066%;height:2.2933%;--text-size:1.94444cqw;--typeface:var(--mono);--line-height:1.1700;color:rgb(91 85 78);font-weight:400;text-align:left">DESIGN PORTFOLIO</p>
+<img class="art layer" src="assets/CoverPortfolio_num4left.png" alt="" style="left:34.4445%;top:35.0000%;width:1.6879%;height:1.5962%" decoding="async" draggable="false">
+</article>
+<article id="selected-work" class="page" aria-label="2 of 10. Selected work" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
+<p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">PORTFOLIO</p>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:8.88889cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Selected work</h2>
+<img class="art layer" src="assets/p2_i3.jpg" alt="Ramsey using a laptop on a train" style="left:6.1111%;top:17.2917%;width:42.6389%;height:37.3942%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:52.7778%;top:17.9167%;width:39.3056%;height:26.0417%;--text-size:3.61111cqw;--typeface:var(--body-font);--line-height:1.4040;color:rgb(32 30 27);font-weight:400;text-align:left">I built Tidle around how I jot down to-dos. Odesa started with the handbag photos I save and the bags I want to make.</p>
+<nav class="project-groups" aria-label="Project index">
+  <h3>Project index</h3>
+  <a href="#tidle"><span>03–05</span><strong>Tidle</strong><span>To-do app</span></a>
+  <a href="#splitwise"><span>06</span><strong>Splitwise</strong><span>Redesign concept</span></a>
+  <a href="#odesa"><span>07</span><strong>Odesa</strong><span>Sewing plan app</span></a>
+  <h3>Bonus (Hobbies)</h3>
+  <a href="#barrotes"><span>08</span><strong>Barrotes</strong><span>Sewn beanie</span></a>
+  <a href="#leather-bags-belt"><span>09</span><strong>Leather bags + belt</strong><span>Leatherwork</span></a>
+</nav>
+<span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:6.1111%;top:94.3750%;width:41.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">RAMSEY / FALL 2026</p>
+<p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">02</p>
+</article>
+<article id="tidle" class="page" aria-label="3 of 10. Tidle" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
+<p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">DIGITAL PRODUCT / APP REDESIGN</p>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Tidle</h2>
+<img class="art layer" src="assets/p3_i3.jpg" data-still="assets/p3_i3.jpg" data-loop="assets/tidle.gif" alt="Tidle’s notes screen turns a note into two tasks" style="left:6.1111%;top:17.2917%;width:38.4722%;height:44.0828%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:6.1111%;top:62.6042%;width:38.4722%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">NOTES PROTOTYPE</p>
+<p class="ink layer" style="left:55.9722%;top:19.0625%;width:41.8066%;height:3.9600%;--text-size:3.75000cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">App Store</p>
+<p class="ink layer" style="left:52.0833%;top:23.5417%;width:41.8056%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">25 NOV 2025 – 16 DEC 2026</p>
+<span class="rule layer" aria-hidden="true" style="left:52.0833%;top:27.8125%;width:41.8056%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:51.8056%;top:28.4375%;width:41.8056%;height:5.7292%;--text-size:5.97222cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">987</p>
+<p class="ink layer" style="left:52.0833%;top:34.0625%;width:41.8056%;height:2.9167%;--text-size:2.63889cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">Product-page views</p>
+<span class="rule layer" aria-hidden="true" style="left:52.0833%;top:37.5000%;width:41.8056%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:51.8056%;top:38.1250%;width:41.8056%;height:5.7292%;--text-size:5.97222cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">84</p>
+<p class="ink layer" style="left:52.0833%;top:43.7500%;width:41.8056%;height:2.9167%;--text-size:2.63889cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">First-time downloads</p>
+<span class="rule layer" aria-hidden="true" style="left:52.0833%;top:47.1875%;width:41.8056%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:51.8056%;top:47.8125%;width:41.8056%;height:5.7292%;--text-size:5.97222cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">2.41%</p>
+<p class="ink layer" style="left:52.0833%;top:53.4375%;width:41.8056%;height:2.9167%;--text-size:2.63889cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">Median weekly conversion</p>
+<p class="ink layer" style="left:52.0833%;top:56.5000%;width:41.8056%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">FULL WEEKS THROUGH 13 DEC</p>
+<p class="ink layer" style="left:52.0833%;top:59.7500%;width:41.8056%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">5% TARGET FOR V2</p>
+<p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">A to-do app that starts with a note</p>
+<p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I launched Tidle as a to-do app. I’m testing a simpler way to add tasks in the redesign. Write a note and Tidle pulls out the to-dos in the background.</p>
+<span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:6.1111%;top:94.3750%;width:41.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">RAMSEY / FALL 2026</p>
+<p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">03</p>
+<img class="art layer" src="assets/TidlePortfolio_AppStoreIcon.png" alt="" style="left:52.0833%;top:19.8611%;width:3.0556%;height:2.2917%" loading="lazy" decoding="async" draggable="false">
+</article>
+<article id="tidle-web" class="page case" aria-label="4 of 10. Tidle · Web traffic" aria-roledescription="slide" hidden>
+  <p class="kicker">Tidle / Web analytics</p>
+  <h2>Web traffic</h2>
+  <figure>
+    <svg class="plot" viewBox="0 0 632 420" role="img" aria-labelledby="web-title web-description">
+      <title id="web-title">Where Tidle’s 1,881 website sessions came from</title>
+      <desc id="web-description">Google Analytics recorded 1,798 direct sessions, 37 organic search, 22 unassigned, 23 referral and 1 organic social. Of all visits, 498 were engaged and 1,383 were not. Only www.tidle.app is included.</desc>
+      <defs>
+        <linearGradient id="web-direct"><stop stop-color="#a7a0c9"/><stop offset="1" stop-color="#c5bfdc"/></linearGradient>
+        <linearGradient id="web-engaged"><stop stop-color="#95c7ba"/><stop offset="1" stop-color="#6caa9c"/></linearGradient>
+        <linearGradient id="web-other"><stop stop-color="#dbd6cd"/><stop offset="1" stop-color="#c7c1b6"/></linearGradient>
+        <pattern id="web-print" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="3" cy="3" r="1.14" fill="#4c486e" opacity=".44"/>
+        </pattern>
+      </defs>
+      <rect width="632" height="420" fill="#ebe9e3"/>
+      <g>
+        <text class="label" text-anchor="end" font-size="21.5" x="177" y="92.514">Direct</text>
+        <text class="mono soft" text-anchor="end" font-size="21" x="177" y="116.514">1,798</text>
+        <path d="M200 19 C264.32 19 269.68 137 334 137 v151.028 C269.68 288.028 264.32 170.028 200 170.028 Z" fill="url(#web-direct)" />
+        <rect x="193" y="19" width="7" height="151.028" fill="#52466c"/>
+      </g>
+      <g>
+        <text class="label" text-anchor="end" font-size="21.5" x="177" y="200">Organic search</text>
+        <text class="mono soft" text-anchor="end" font-size="21" x="177" y="224">37</text>
+        <path d="M200 200.446 C264.32 200.446 269.68 288.028 334 288.028 v3.108 C269.68 291.136 264.32 203.554 200 203.554 Z" fill="#6891b0" />
+        <rect x="193" y="198" width="7" height="8" fill="#467b9a"/>
+      </g>
+      <g>
+        <text class="label" text-anchor="end" font-size="21.5" x="177" y="256">Unassigned</text>
+        <text class="mono soft" text-anchor="end" font-size="21" x="177" y="280">22</text>
+        <path d="M200 257.076 C264.32 257.076 269.68 291.136 334 291.136 v1.848 C269.68 292.984 264.32 258.924 200 258.924 Z" fill="#8c8691" />
+        <rect x="193" y="254" width="7" height="8" fill="#79747f"/>
+      </g>
+      <g>
+        <text class="label" text-anchor="end" font-size="21.5" x="177" y="312">Referral</text>
+        <text class="mono soft" text-anchor="end" font-size="21" x="177" y="336">23</text>
+        <path d="M200 313.034 C264.32 313.034 269.68 292.984 334 292.984 v1.932 C269.68 294.916 264.32 314.966 200 314.966 Z" fill="#725f9c" stroke="#604f88" stroke-width=".76"/>
+        <rect x="193" y="310" width="7" height="8" fill="#604f88"/>
+      </g>
+      <g>
+        <text class="label" text-anchor="end" font-size="21.5" x="177" y="368">Organic social</text>
+        <text class="mono soft" text-anchor="end" font-size="21" x="177" y="392">1</text>
+        <path d="M200 369.958 C264.32 369.958 269.68 294.916 334 294.916 v0.084 C269.68 295 264.32 370.042 200 370.042 Z" fill="#806488" stroke="#694e7a" stroke-width=".76"/>
+        <rect x="193" y="366" width="7" height="8" fill="#694e7a"/>
+      </g>
+      <path d="M200 19 C264.32 19 269.68 137 334 137 v151.028 C269.68 288.028 264.32 170.028 200 170.028 Z" fill="url(#web-print)" />
+      <text class="big" x="341" y="61" text-anchor="middle" font-size="50">1,881</text>
+      <text class="label" x="341" y="90" text-anchor="middle" font-size="23">sessions</text>
+      <path d="M342 137 C402.96 137 408.04 69 469 69 v41.831 C408.04 110.831 402.96 178.831 342 178.831 Z" fill="url(#web-engaged)" />
+      <path d="M342 178.831 C402.96 178.831 408.04 232 469 232 v116.169 C408.04 348.169 402.96 295 342 295 Z" fill="url(#web-other)" />
+      <rect x="334" y="137" width="8" height="158" fill="#201e1b"/>
+      <rect x="469" y="69" width="7" height="41.831" fill="#286558"/>
+      <rect x="469" y="232" width="7" height="116.169" fill="#7b756c"/>
+      <text class="big signal" x="492" y="78" font-size="38">498</text>
+      <text class="label signal" x="492" y="105" font-size="21">Engaged</text>
+      <text class="mono signal" x="492" y="131" font-size="22">26.5%</text>
+      <text class="big" x="492" y="277" font-size="38">1,383</text>
+      <text class="label" x="492" y="304" font-size="21">Not engaged</text>
+      <text class="mono soft" x="492" y="330" font-size="22">73.5%</text>
+    </svg>
+    <figcaption>GA4 / www.tidle.app / 25 Nov 2025 – 17 Dec 2026</figcaption>
+  </figure>
+  <div class="reading">
+    <h3>96% of visits fell under Direct</h3>
+    <p>An untagged link can look like a typed address in Google Analytics. I’d tag each post separately to see which ones bring in engaged visitors.</p>
+  </div>
+  <footer><span>Ramsey / Fall 2026</span><span>04</span></footer>
+</article>
+<article id="tidle-tasks" class="page case" aria-label="5 of 10. Tidle · Feature 1: Tasks" aria-roledescription="slide" hidden>
+  <p class="kicker">Tidle / iOS + Web</p>
+  <h2>Feature 1: Tasks</h2>
+  <figure>
+    <svg class="plot" viewBox="0 0 632 420" role="img" aria-labelledby="tasks-title tasks-description">
+      <title id="tasks-title">99 Tidle profiles created, including 84 guests and 15 registered users</title>
+      <desc id="tasks-description">Of the 99 profiles, 25 had a saved task, 10 had a completed task and 4 had added tasks on multiple days. Each measure uses all 99 profiles. The snapshot only counts tasks still stored on December 21, 2026.</desc>
+      <defs>
+        <pattern id="task-print" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+          <circle cx="3" cy="3" r="1.42" fill="#403561" opacity=".54"/>
+        </pattern>
+      </defs>
+      <rect width="632" height="420" fill="#ebe9e3"/>
+      <path d="M32 264 H600" stroke="#807b89" stroke-width="1.5" />
+      <g text-anchor="middle">
+      <g transform="translate(100 0)">
+        <rect x="-68" y="98" width="136" height="166" fill="#aaa2c9"/>
+        <rect x="-68" y="98" width="136" height="166" fill="url(#task-print)"/>
+        <path d="M-68 99.5 h136" stroke="#4d456b" stroke-width="3"/>
+        <text class="big" font-size="35" y="85">100%</text>
+        <text class="big" font-size="38" y="313">99</text>
+        <text class="label" font-size="21.5" y="347">Profiles <tspan x="0" dy="25">created</tspan></text>
+      </g>
+      <g transform="translate(244 0)">
+        <rect x="-68" y="222.081" width="136" height="41.919" fill="#9589b8"/>
+        <rect x="-68" y="222.081" width="136" height="41.919" fill="url(#task-print)"/>
+        <path d="M-68 223.581 h136" stroke="#4d456b" stroke-width="3"/>
+        <text class="big" font-size="35" y="209.081">25%</text>
+        <text class="big" font-size="38" y="313">25</text>
+        <text class="label" font-size="21.5" y="347">Added<tspan x="0" dy="25">a task</tspan></text>
+      </g>
+      <g transform="translate(388 0)">
+        <rect x="-68" y="247.232" width="136" height="16.768" fill="#73669c"/>
+        <rect x="-68" y="247.232" width="136" height="16.768" fill="url(#task-print)"/>
+        <path d="M-68 248.732 h136" stroke="#4d456b" stroke-width="3"/>
+        <text class="big" font-size="35" y="234.232">10%</text>
+        <text class="big" font-size="38" y="313">10</text>
+        <text class="label" font-size="21.5" y="347">Completed<tspan x="0" dy="25">a task</tspan></text>
+      </g>
+      <g transform="translate(532 0)">
+        <rect x="-68" y="257.293" width="136" height="6.707" fill="#286558"/>
+        <rect x="-68" y="257.293" width="136" height="6.707" fill="url(#task-print)"/>
+        <path d="M-68 258.793 h136" stroke="#286558" stroke-width="3"/>
+        <text class="big signal" font-size="35" y="244.293">4%</text>
+        <text class="big signal" font-size="38" y="313">4</text>
+        <text class="label signal" font-size="21.5" y="347">Added tasks <tspan x="0" dy="25">on multiple days</tspan></text>
+      </g>
+      </g>
+    </svg>
+    <figcaption>Firebase / Tasks still stored on 21 Dec 2026</figcaption>
+  </figure>
+  <div class="reading">
+    <h3>Testing the notes screen</h3>
+    <p>Only 25 of 99 profiles still had a task. I’d compare the notes screen with the original design by measuring how many people save a task in their first session.</p>
+  </div>
+  <footer><span>Ramsey / Fall 2026</span><span>05</span></footer>
+</article>
+<article id="splitwise" class="page" aria-label="6 of 10. Splitwise" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
+<p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">DIGITAL PRODUCT / INDEPENDENT CONCEPT</p>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Splitwise</h2>
+<img class="art layer" src="assets/p6_i3.jpg" data-still="assets/p6_i3.jpg" data-loop="assets/splitwise.gif" alt="Splitwise’s redesigned cards and landing page" style="left:6.1111%;top:17.2917%;width:87.7778%;height:43.1574%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:6.1111%;top:61.8750%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">DESIGN SYSTEM / CARD ARTWORK</p>
+<p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">Taking turns picking up the bill</p>
+<p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I took cues from jazz to bring a sense of give and take to settling up with friends. I used shifts in color and motion to bring that idea into the app.</p>
+<span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:6.1111%;top:94.3750%;width:41.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">RAMSEY / FALL 2026</p>
+<p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">06</p>
+</article>
+<article id="odesa" class="page" aria-label="7 of 10. Odesa" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
+<p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">DIGITAL PRODUCT / IN DEVELOPMENT</p>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Odesa</h2>
+<img class="art layer" src="assets/p7_i3.jpg" alt="Odesa’s visual identity" style="left:6.1111%;top:17.2917%;width:28.6091%;height:40.3534%" loading="lazy" decoding="async" draggable="false">
+<img class="art layer" src="assets/p7_i4.jpg" data-still="assets/p7_i4.jpg" data-loop="assets/odesa.gif" alt="Odesa turns reference photos into a handbag sewing plan" style="left:34.7202%;top:17.2917%;width:59.1687%;height:43.8889%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:6.1111%;top:62.8125%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">MOBILE AND WEB APP</p>
+<p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">Sewing plans for handbags you save</p>
+<p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I started Odesa to turn the handbag links and photos I save into sewing plans, with draft patterns, materials lists, and a 3D preview.</p>
+<span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:6.1111%;top:94.3750%;width:41.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">RAMSEY / FALL 2026</p>
+<p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">07</p>
+</article>
+<section aria-label="Bonus (Hobbies)" class="bonus" id="bonus">
+<article id="barrotes" class="page" aria-label="8 of 10. Barrotes" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
+<p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">BONUS (HOBBIES) / TEXTILES</p>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Barrotes</h2>
+<img class="art layer" src="assets/p4_i3.jpg" data-still="assets/p4_i3.jpg" data-loop="assets/barrotes.gif" alt="The Barrotes beanie and the process of sewing it" style="left:6.1111%;top:17.2917%;width:87.7778%;height:43.7670%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:6.1111%;top:62.6042%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">FINISHED BEANIE AND CONSTRUCTION DETAILS</p>
+<p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">My first sewn beanie</p>
+<p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I sewed my first beanie, taking cues from the graffiti magazine Analog Delinquents and Prison Affair’s song “Entre Barrotes.”</p>
+<span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:6.1111%;top:94.3750%;width:41.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">RAMSEY / FALL 2026</p>
+<p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">08</p>
+</article>
+<article id="leather-bags-belt" class="page" aria-label="9 of 10. Leather bags + belt" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
+<p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">BONUS (HOBBIES) / LEATHERWORK</p>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:7.50000cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Leather bags + belt</h2>
+<img class="art layer" src="assets/p5_i3.jpg" data-still="assets/p5_i3.jpg" data-loop="assets/zip-bag.gif" alt="Black leather bag with a zipper and leather strap" style="left:6.1111%;top:17.2917%;width:20.9722%;height:28.5247%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:6.1111%;top:47.1705%;width:20.9722%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">ZIP BAG</p>
+<img class="art layer" src="assets/p5_i5.jpg" data-still="assets/p5_i5.jpg" data-loop="assets/chain-bag.gif" alt="Black leather bag with a clasp and a chain strap" style="left:28.4722%;top:17.2917%;width:36.6667%;height:42.4303%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:28.4722%;top:61.0761%;width:36.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">CHAIN BAG</p>
+<img class="art layer" src="assets/p5_i7.jpg" data-still="assets/p5_i7.jpg" data-loop="assets/belt.gif" alt="Leather belt with a thrifted cowboy buckle" style="left:66.5278%;top:17.2917%;width:27.3611%;height:43.1059%" loading="lazy" decoding="async" draggable="false">
+<p class="ink layer" style="left:66.5278%;top:61.7517%;width:27.3611%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">BELT</p>
+<p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">Two bags and a thrifted buckle</p>
+<p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I sewed two leather bags to try different closures. One has a zipper and leather strap. The other has a flap, clasp, and chain. I made the belt with a cowboy buckle I thrifted in New York.</p>
+<span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
+<p class="ink layer" style="left:6.1111%;top:94.3750%;width:41.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">RAMSEY / FALL 2026</p>
+<p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">09</p>
+</article>
+</section>
+<article id="contact" class="page" aria-label="10 of 10. Let’s chat" aria-roledescription="slide" style="--paper:rgb(238 236 230)" hidden>
+<img class="art layer" src="assets/p8_i5.jpg" alt="Ramsey speaking on a yellow corded phone" style="left:0.0000%;top:26.6667%;width:100.0000%;height:73.3333%" loading="lazy" decoding="async" draggable="false">
+<img class="art layer phone-cradle" src="assets/phone-cradle.png" alt="" loading="lazy" decoding="async" draggable="false">
+<h2 class="ink layer" style="left:5.6944%;top:4.6875%;width:88.8889%;height:10.9375%;--text-size:11.94444cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">LET’S CHAT</h2>
+<a class="ink layer underlined" href="mailto:work@ramsey.page" style="left:6.2500%;top:16.8750%;width:86.9444%;height:4.7917%;--text-size:4.72222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(70 120 134);font-weight:700;text-align:left">work@ramsey.page</a>
+<a class="ink layer underlined" href="https://www.instagram.com/ramsey_page/" target="_blank" rel="noopener noreferrer" style="left:6.3889%;top:22.6042%;width:86.9444%;height:3.4375%;--text-size:3.05556cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(70 120 134);font-weight:400;text-align:left">@ramsey_page</a>
+</article>
+      </div>
+    </main>
+    <nav class="transport" aria-label="Slide navigation">
+      <button id="previous" class="quiet step" type="button" disabled>Previous</button>
+      <div class="progress">
+        <span id="counter" aria-hidden="true">01 / 10</span>
+        <span class="sr-only" id="announcement" aria-live="polite"></span>
+        <progress id="progress" aria-label="Presentation progress" value="1" max="10"></progress>
+      </div>
+      <button id="next" class="quiet step" type="button">Next</button>
+    </nav>
+  </div>
+  <dialog id="contents" aria-labelledby="contents-title">
+    <div class="dialog-heading">
+      <h2 id="contents-title">Contents</h2>
+      <form method="dialog"><button class="quiet">Close</button></form>
     </div>
-    <p class="skill-filter__status" role="status"></p>
-  </main>
-  <dialog class="project-focus" aria-labelledby="project-focus-title">
-    <button class="project-focus__close" type="button" aria-label="Close project"
-      data-i18n-aria-label="portfolio.closeProject">
-      <span class="project-focus__close-icon" aria-hidden="true"></span>
-    </button>
-    <div class="project-focus__content"></div>
+    <ol class="contents-list">
+      <li><a href="#cover" aria-current="page">Hi, I’m Ramsey</a></li>
+      <li><a href="#selected-work">Selected work</a></li>
+      <li><a href="#tidle">Tidle</a></li>
+      <li class="detail"><a href="#tidle-web">Web traffic</a></li>
+      <li class="detail"><a href="#tidle-tasks">Feature 1: Tasks</a></li>
+      <li><a href="#splitwise">Splitwise</a></li>
+      <li><a href="#odesa">Odesa</a></li>
+    </ol>
+    <h3 id="bonus-title" class="contents-subhead">Bonus (Hobbies)</h3>
+    <ol class="contents-list" start="8" aria-labelledby="bonus-title">
+      <li><a href="#barrotes">Barrotes</a></li>
+      <li><a href="#leather-bags-belt">Leather bags + belt</a></li>
+    </ol>
+    <ol class="contents-list" start="10">
+      <li><a href="#contact">Let’s chat</a></li>
+    </ol>
   </dialog>
 </body>
 </html>
