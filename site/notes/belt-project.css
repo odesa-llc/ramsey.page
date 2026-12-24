@@ -113,31 +113,6 @@
   line-height: 1.2;
 }
 
-.belt-cutout--planned .belt-cutout-anchor {
+.belt-map [data-stage="rivets"] .belt-cutout-anchor {
   left: 35.5%;
-}
-
-.belt-cutout--planned::before,
-.belt-cutout--planned::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  width: clamp(4px, 6.5%, 7px);
-  aspect-ratio: 1;
-  box-sizing: border-box;
-  border: 1px dashed rgb(255 252 242 / 87%);
-  border-radius: 50%;
-  background: rgb(255 252 242 / 10%);
-  pointer-events: none;
-}
-
-.belt-cutout--planned::before {
-  left: 31%;
-  transform: translate(-50%, -50%) rotate(-18deg);
-}
-
-.belt-cutout--planned::after {
-  left: 40%;
-  transform: translate(-50%, -50%) rotate(16deg);
 }

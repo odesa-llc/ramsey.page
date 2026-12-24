@@ -48,7 +48,7 @@
   --cutout-width: clamp(32px, 9.5vw, 49px);
   --angle: 5deg;
   --anchor-x: 26%;
-  --anchor-y: 8%;
+  --anchor-y: 12%;
 }
 
 .hobo-map .bp-art[data-stage="snap"] img {

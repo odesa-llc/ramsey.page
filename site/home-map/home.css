@@ -759,3 +759,23 @@ html[data-theme="dark"] .skull-cap-map .bp-art img {
     height: 128px;
   }
 }
+
+/* Remove data-compact-notes to show the descriptions again. Keep the
+   live text available to screen readers without reserving a paragraph. */
+[data-compact-notes] .bag-demo .bp-note-stack,
+[data-compact-notes] .bag-demo > .bp-note-detail {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-compact-notes] .bag-demo.bag-annotation {
+  min-height: 0;
+}
+[data-compact-notes] .object-shelf {
+  row-gap: clamp(84px, 9vw, 124px);
+}
