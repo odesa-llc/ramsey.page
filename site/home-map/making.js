@@ -21,6 +21,18 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
  let hovered = null;
  let focused = null;
  detail.id ||= `making-detail-${mapIndex}`;
+ // Size the slot to the longest localized note, without duplicating live announcements.
+ const stack = document.createElement('div');
+ stack.className = 'bp-note-stack';
+ detail.replaceWith(stack);
+ stack.append(detail);
+ for (const {note} of list) {
+   const measure = document.createElement('p');
+   measure.className = 'bp-note-measure';
+   measure.setAttribute('aria-hidden', 'true');
+   measure.textContent = note;
+   stack.append(measure);
+ }
  const svg = (tag, attrs) => {
    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
@@ -32,7 +44,9 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
    demo.dataset.current = index;
    pieces.forEach((piece, i) => { piece.dataset.active = i === index; });
    detail.textContent = list[index].note;
-   draw();
+   graphic.querySelectorAll('.bp-leader').forEach((line, i) => {
+     line.classList.toggle('bp-current-line', i === index);
+   });
  }
  const preview = () => show(hovered ?? focused ?? selected);
  pieces.forEach((piece, index) => {
@@ -66,7 +80,15 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
    function draw(){
     const width=diagram.clientWidth,height=diagram.clientHeight;if(!width||!height)return;
     graphic.setAttribute('viewBox',`0 0 ${width} ${height}`);graphic.replaceChildren();
-    const base=diagram.getBoundingClientRect(),bounds=node=>{const r=node.getBoundingClientRect();return{x:r.x-base.x,y:r.y-base.y,w:r.width,h:r.height,cx:r.x-base.x+r.width/2,cy:r.y-base.y+r.height/2};};
+    const base = diagram.getBoundingClientRect();
+    // Measure the resting artwork even if a resize or late image load catches it mid-lift.
+    function bounds(node) {
+      const rect = node.getBoundingClientRect();
+      const art = node.closest('.bp-art');
+      const lift = art ? parseFloat(getComputedStyle(art).translate.split(' ')[1]) || 0 : 0;
+      const x = rect.x - base.x, y = rect.y - base.y - lift;
+      return {x, y, w:rect.width, h:rect.height, cx:x + rect.width/2, cy:y + rect.height/2};
+    }
     const images=pieces.map(p=>bounds(p.querySelector('.bp-art'))),notes=labels.map(bounds);
     const targets=pieces.map(p=>bounds(p.querySelector('.bp-pattern-papers,.bp-art[data-stage="final"] img')||p.querySelector('.bp-art')));
     const calloutTargets=pieces.map(piece=>piece.querySelector('[data-callout-target]'));
@@ -120,9 +142,7 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
 
  new ResizeObserver(draw).observe(diagram);
  diagram.querySelectorAll('img').forEach(image => image.addEventListener('load', draw, {once: true}));
- diagram.addEventListener('transitionend', event => {
-   if(event.target.classList.contains('bp-art'))draw();
- });
  document.fonts.ready.then(draw);
  show(selected);
+ draw();
 });

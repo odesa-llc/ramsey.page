@@ -1,0 +1,74 @@
+.bag-demo.hobo-map {
+  grid-column: 1 / -1;
+  max-width: 660px;
+  min-height: 0;
+}
+
+.bag-demo.hobo-map .bp-notes-row {
+  display: grid;
+  grid-template-columns: .88fr .92fr repeat(3, 1.1fr);
+  gap: clamp(5px, 1.3vw, 18px);
+}
+
+.bag-demo.hobo-map .bp-callout {
+  font-size: clamp(11px, 3.3vw, 14px);
+  min-height: 2.5em;
+}
+
+.bag-demo.hobo-map .bp-note-piece .bp-art {
+  height: clamp(126px, 26vw, 170px);
+}
+
+.hobo-cutout {
+  display: block;
+  position: relative;
+  width: min(96%, var(--cutout-width));
+  transform: rotate(var(--angle));
+}
+
+.hobo-map .bp-art .hobo-cutout img {
+  height: auto;
+  width: 100%;
+}
+
+.hobo-cutout [data-callout-target] {
+  position: absolute;
+  top: var(--anchor-y, 5%);
+  left: var(--anchor-x);
+  pointer-events: none;
+}
+
+.hobo-map [data-stage="paper"] {
+  --cutout-width: clamp(36px, 8.5vw, 53px);
+  --angle: -7deg;
+  --anchor-x: 17%;
+}
+
+.hobo-map [data-stage="snap"] {
+  --cutout-width: clamp(32px, 9.5vw, 49px);
+  --angle: 5deg;
+  --anchor-x: 26%;
+  --anchor-y: 8%;
+}
+
+.hobo-map .bp-art[data-stage="snap"] img {
+  filter: none;
+}
+
+.hobo-map [data-stage="lining"] {
+  --cutout-width: 98px;
+  --angle: -3deg;
+  --anchor-x: 82%;
+}
+
+.hobo-map [data-stage="panels"] {
+  --cutout-width: 111px;
+  --angle: -3deg;
+  --anchor-x: 24%;
+}
+
+.hobo-map [data-stage="shell"] {
+  --cutout-width: 105px;
+  --angle: 3deg;
+  --anchor-x: 68%;
+}

@@ -248,7 +248,7 @@
 /* Handwritten process diagrams; the cutouts retain their accepted proportions. */
 .bag-demo.bag-annotation{min-height:356px;padding:0 4px}
 .bag-demo .bp-note-diagram{position:relative;isolation:isolate;padding-top:1px}
-.bag-demo .bp-pencil-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.bag-demo .bp-pencil-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
 .bag-demo .bp-pencil{stroke:#788773;stroke-width:var(--bp-pencil-weight,1.05);stroke-linecap:round;stroke-linejoin:round}
 .bag-demo .bp-guide{stroke:#909b86;opacity:.46;stroke-dasharray:5 7}
 .bag-demo .bp-leader{stroke:#788773;stroke-width:calc(var(--bp-pencil-weight,1.05) * var(--bp-leader-scale,1));opacity:.65}.bag-demo .bp-current-line{stroke:var(--bp-ink);opacity:1}
@@ -267,11 +267,14 @@
 .bag-demo .bp-note-piece:nth-child(3) .bp-callout{transform:rotate(-.6deg)}
 .bag-demo .bp-note-piece:nth-child(4) .bp-callout{transform:rotate(1.9deg)}
 .bag-demo .bp-note-piece .bp-stage-caption{font-size:14px;line-height:1.3;min-height:36px;margin-top:13px}
-.bag-demo .bp-note-detail{font-size:15px;line-height:1.4;min-height:43px;margin:17px auto 0;text-align:center;max-width:340px;color:#59624f}
+.bag-demo :is(.bp-note-detail,.bp-note-measure){font-size:15px;line-height:1.4;min-height:43px;margin:17px auto 0;text-align:center;max-width:340px;color:#59624f}
+.bag-demo .bp-note-stack{display:grid;grid-template-columns:minmax(0,1fr)}
+.bag-demo .bp-note-stack > p{grid-area:1/1;width:100%}
+.bag-demo .bp-note-stack [aria-hidden]{visibility:hidden}
 .bag-demo .bp-note-hint{font-size:14px;display:inline-flex;align-items:center;min-height:44px;color:#626b58}
 .bag-demo[data-kind="map"] .bp-note-heading{text-align:center;margin-bottom:12px}
 .bag-demo[data-kind="map"] .bp-note-piece .bp-art{margin-top:19px}
-@media(max-width:350px){.bag-demo .bp-notes-row{gap:8px}.bag-demo .bp-callout{font-size:13px}.bag-demo .bp-note-detail{font-size:14px}.bag-demo .bp-note-piece .bp-stage-caption{font-size:13px}}
+@media(max-width:350px){.bag-demo .bp-notes-row{gap:8px}.bag-demo .bp-callout{font-size:13px}.bag-demo :is(.bp-note-detail,.bp-note-measure){font-size:14px}.bag-demo .bp-note-piece .bp-stage-caption{font-size:13px}}
 /* The selected making-of sequence, shared by the page and its interaction studies. */
 :is(.has-bag-story,.bag-preview-page) .human-hero{height:740px}
 :is(.has-bag-story,.bag-preview-page) .human-hero-copy{top:23%}
