@@ -1,22 +1,62 @@
 .bag-demo.hobo-map {
   grid-column: 1 / -1;
-  max-width: 660px;
+  max-width: 980px;
+  --piece-gap: clamp(5px, 1.25vw, 18px);
+  --art-height: clamp(126px, 31vw, 170px);
+  --label-height: 2.5em;
   min-height: 0;
 }
 
 .bag-demo.hobo-map .bp-notes-row {
   display: grid;
-  grid-template-columns: .88fr .92fr repeat(3, 1.1fr);
-  gap: clamp(5px, 1.3vw, 18px);
+  grid-template-columns: 2.85fr 2.15fr 2.15fr .76fr;
+  column-gap: var(--piece-gap);
+  row-gap: 36px;
+  align-items: stretch;
+}
+
+.hobo-day {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--piece-gap);
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+
+.hobo-day:first-child {
+  grid-template-columns: 1fr .85fr 1.15fr;
+}
+
+.hobo-day:last-child {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hobo-map .hobo-day .bp-stage-caption {
+  grid-area: 2 / 1 / 3 / -1;
+  color: #657460;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.hobo-map .hobo-pending {
+  align-self: end;
+  display: grid;
+  place-items: center;
+  height: var(--art-height);
+  color: #657460;
+  font-size: 14px;
+  transform: rotate(3deg);
 }
 
 .bag-demo.hobo-map .bp-callout {
   font-size: clamp(11px, 3.3vw, 14px);
-  min-height: 2.5em;
+  min-height: var(--label-height);
+  text-wrap: balance;
 }
 
 .bag-demo.hobo-map .bp-note-piece .bp-art {
-  height: clamp(126px, 26vw, 170px);
+  height: var(--art-height);
 }
 
 .hobo-cutout {
@@ -42,6 +82,21 @@
   --cutout-width: clamp(36px, 8.5vw, 53px);
   --angle: -7deg;
   --anchor-x: 17%;
+}
+
+.hobo-map .hobo-threads {
+  --cutout-width: clamp(41px, 7vw, 64px);
+  --angle: -4deg;
+  --anchor-x: 17%;
+  --anchor-y: 4%;
+  display: grid;
+  grid-template-columns: 36fr 57fr;
+  column-gap: 5%;
+  align-items: center;
+}
+
+.hobo-map .hobo-threads img + img {
+  translate: 0 9%;
 }
 
 .hobo-map [data-stage="snap"] {
@@ -71,4 +126,36 @@
   --cutout-width: 105px;
   --angle: 3deg;
   --anchor-x: 68%;
+}
+
+.hobo-map [data-stage="joined"] {
+  --cutout-width: 97px;
+  --angle: -2deg;
+  --anchor-x: 44%;
+  --anchor-y: 10%;
+}
+
+/* Wrap complete days together, with the larger bags on the second row. */
+@media (max-width: 680px) {
+  .bag-demo.hobo-map .bp-notes-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .hobo-day:first-child {
+    grid-column: span 3;
+  }
+  .hobo-day:nth-child(2) {
+    grid-column: span 2;
+  }
+  .hobo-day:nth-child(3) {
+    grid-column: span 4;
+  }
+  .hobo-map [data-stage="shell"] {
+    --cutout-width: clamp(78px, 20vw, 105px);
+  }
+  .hobo-map [data-stage="joined"] {
+    --cutout-width: clamp(72px, 18.5vw, 97px);
+  }
+  .hobo-map .hobo-pending {
+    font-size: clamp(11px, 3.3vw, 14px);
+  }
 }

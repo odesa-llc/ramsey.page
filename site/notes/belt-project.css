@@ -91,7 +91,7 @@
   pointer-events: none;
 }
 
-.bag-demo.belt-map .belt-project-week {
+.bag-demo.belt-map .belt-project-day {
   margin: 14px 0 0;
   color: #657460;
   font-size: 14px;
@@ -99,11 +99,11 @@
   line-height: 1.3;
 }
 
-.belt-project-week--first {
+.belt-project-day--first {
   grid-column: 1 / 5;
 }
 
-.belt-project-week--second {
+.belt-project-day--second {
   grid-column: 5;
 }
 

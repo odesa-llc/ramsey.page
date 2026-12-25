@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="/home-map/tilted-frieze.css?v=cutting-mat-2">
   <link rel="stylesheet" href="/home-map/collage-lighting.css?v=shared-inspo-1">
   <script src="/home-map/collage-lighting.js?v=shared-inspo-1" defer></script>
-  <script src="/home-map/making.js?v=steady-lines-1" defer></script>
+  <script src="/home-map/making.js?v=day-rows-1" defer></script>
   <script src="/home-map/portrait-soft-sweep.js?v=2" defer></script>
   <script src="/cutout-interaction.js?v=8" defer></script>
   <link rel="stylesheet" href="/home-map/closet-navigation.css?v=2">
-  <link rel="stylesheet" href="/notes/belt-project.css?v=silver-1">
-  <link rel="stylesheet" href="/notes/hobo-bag.css?v=silver-1">
+  <link rel="stylesheet" href="/notes/belt-project.css?v=days-1">
+  <link rel="stylesheet" href="/notes/hobo-bag.css?v=days-1">
 </head>
 <body class="human-variation v-almost-blank bag-preview-page">
   <div id="page">
@@ -289,8 +289,8 @@
                       </span>
                     </span>
                   </button>
-                  <h3 class="bp-stage-caption belt-project-week belt-project-week--first"><!--i18n:beltOne.weekOne-->week 1<!--/i18n--></h3>
-                  <h3 class="bp-stage-caption belt-project-week belt-project-week--second" id="belt-project-week-2"><!--i18n:beltOne.weekTwo-->week 2<!--/i18n--></h3>
+                  <h3 class="bp-stage-caption belt-project-day belt-project-day--first"><!--i18n:notes.day1-->day 1<!--/i18n--></h3>
+                  <h3 class="bp-stage-caption belt-project-day belt-project-day--second" id="belt-project-day-2"><!--i18n:notes.day2-->day 2<!--/i18n--></h3>
                 </div>
               </div>
               <p class="bp-note-detail" aria-live="polite" aria-atomic="true"><!--i18n:beltOne.webbingNote-->The webbing was too wide for the buckle. I trimmed a little off each side and restitched both edges.<!--/i18n--></p>
@@ -303,52 +303,84 @@
                 <time class="project-date" datetime="2026-12"><!--i18n:notes.hoboBagDate-->december 2026<!--/i18n--></time>
                 <!--i18n:hoboBag.title-->hobo bag<!--/i18n--> <!--i18n:home.sewingProjectWip-->(wip)<!--/i18n-->
               </h2>
-              <div class="bp-notes-row" data-count="5">
-                <button type="button" class="bp-note-piece" data-stage="paper" aria-pressed="true" aria-label="Read about the cut pattern" data-i18n-aria-label="hoboBag.paperRead" data-note="That long bit becomes the strap. It’s cut in one piece with the body of the bag." data-i18n-data-note="hoboBag.paperNote">
-                  <span class="bp-callout"><!--i18n:hoboBag.paperLabel-->cut pattern<!--/i18n--></span>
-                  <span class="bp-art" data-stage="paper">
-                    <span class="hobo-cutout">
-                      <img src="/assets/hobo-bag/pattern.webp" width="201" height="560" alt="Paper pattern with a curved opening and a notch at the base" data-i18n-alt="hoboBag.paperAlt" loading="lazy" decoding="async" draggable="false">
-                      <span data-callout-target aria-hidden="true"></span>
+              <div class="bp-notes-row" data-count="7">
+                <div class="hobo-day" role="group" aria-labelledby="hobo-day-1">
+                  <h3 id="hobo-day-1" class="bp-stage-caption"><!--i18n:notes.day1-->day 1<!--/i18n--></h3>
+                  <button type="button" class="bp-note-piece" data-stage="paper" aria-pressed="true" aria-label="Read about the cut pattern" data-i18n-aria-label="hoboBag.paperRead" data-note="That long bit becomes the strap. It’s cut in one piece with the body of the bag." data-i18n-data-note="hoboBag.paperNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.paperLabel-->cut pattern<!--/i18n--></span>
+                    <span class="bp-art" data-stage="paper">
+                      <span class="hobo-cutout">
+                        <img src="/assets/hobo-bag/pattern.webp" width="201" height="560" alt="Paper pattern with a curved opening and a notch at the base" data-i18n-alt="hoboBag.paperAlt" loading="lazy" decoding="async" draggable="false">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
                     </span>
-                  </span>
-                </button>
-                <button type="button" class="bp-note-piece" data-stage="snap" aria-pressed="false" aria-label="Read about the magnetic snap" data-i18n-aria-label="hoboBag.snapRead" data-note="The prongs go through the lining and fold flat against those little metal plates." data-i18n-data-note="hoboBag.snapNote">
-                  <span class="bp-callout"><!--i18n:hoboBag.snapLabel-->magnetic snap<!--/i18n--></span>
-                  <span class="bp-art" data-stage="snap">
-                    <span class="hobo-cutout">
-                      <img src="/assets/hobo-bag/magnetic-snap.webp?v=silver-1" width="292" height="292" alt="Two brass snap halves and two slotted silver backing plates" data-i18n-alt="hoboBag.snapAlt" loading="lazy" decoding="async" draggable="false">
-                      <span data-callout-target aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="bp-note-piece" data-stage="threads" aria-pressed="false" aria-label="Read about the two threads" data-i18n-aria-label="hoboBag.threadsRead" data-note="Dark brown for the shell, copper brown for the lining." data-i18n-data-note="hoboBag.threadsNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.threadsLabel-->threads<!--/i18n--></span>
+                    <span class="bp-art" data-stage="threads">
+                      <span class="hobo-cutout hobo-threads">
+                        <img src="/assets/hobo-bag/thread-dark.webp" width="123" height="340" alt="Spool of dark brown thread" data-i18n-alt="hoboBag.darkAlt" decoding="async" draggable="false" loading="lazy">
+                        <img src="/assets/hobo-bag/thread-copper.webp" width="196" height="340" alt="Spool of copper-brown thread" data-i18n-alt="hoboBag.copperAlt" decoding="async" draggable="false" loading="lazy">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
                     </span>
-                  </span>
-                </button>
-                <button type="button" class="bp-note-piece" data-stage="lining" aria-pressed="false" aria-label="Read about clipping the lining" data-i18n-aria-label="hoboBag.liningRead" data-note="Those missing squares at the bottom? Sewing the cut edges together gives the bag its depth." data-i18n-data-note="hoboBag.liningNote">
-                  <span class="bp-callout"><!--i18n:hoboBag.liningLabel-->lining<!--/i18n--></span>
-                  <span class="bp-art" data-stage="lining">
-                    <span class="hobo-cutout">
-                      <img src="/assets/hobo-bag/lining.webp" width="399" height="560" alt="Brown lining held together with red sewing clips" data-i18n-alt="hoboBag.liningAlt" loading="lazy" decoding="async" draggable="false">
-                      <span data-callout-target aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="bp-note-piece" data-stage="snap" aria-pressed="false" aria-label="Read about the magnetic snap" data-i18n-aria-label="hoboBag.snapRead" data-note="The prongs go through the lining and fold flat against those little metal plates." data-i18n-data-note="hoboBag.snapNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.snapLabel-->magnetic snap<!--/i18n--></span>
+                    <span class="bp-art" data-stage="snap">
+                      <span class="hobo-cutout">
+                        <img src="/assets/hobo-bag/magnetic-snap.webp?v=silver-1" width="292" height="292" alt="Two brass snap halves and two slotted silver backing plates" data-i18n-alt="hoboBag.snapAlt" loading="lazy" decoding="async" draggable="false">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
                     </span>
-                  </span>
-                </button>
-                <button type="button" class="bp-note-piece" data-stage="panels" aria-pressed="false" aria-label="Read about the outer panels" data-i18n-aria-label="hoboBag.panelsRead" data-note="The grey is the backing. I sew the black sides face to face so the seams end up inside." data-i18n-data-note="hoboBag.panelsNote">
-                  <span class="bp-callout"><!--i18n:hoboBag.panelsLabel-->outer panels<!--/i18n--></span>
-                  <span class="bp-art" data-stage="panels">
-                    <span class="hobo-cutout">
-                      <img src="/assets/hobo-bag/panels.webp" width="450" height="558" alt="Clipped outer panels with the grey backing facing out" data-i18n-alt="hoboBag.panelsAlt" loading="lazy" decoding="async" draggable="false">
-                      <span data-callout-target aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="hobo-day" role="group" aria-labelledby="hobo-day-2">
+                  <h3 id="hobo-day-2" class="bp-stage-caption"><!--i18n:notes.day2-->day 2<!--/i18n--></h3>
+                  <button type="button" class="bp-note-piece" data-stage="lining" aria-pressed="false" aria-label="Read about clipping the lining" data-i18n-aria-label="hoboBag.liningRead" data-note="Those missing squares at the bottom? Sewing the cut edges together gives the bag its depth." data-i18n-data-note="hoboBag.liningNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.liningLabel-->lining<!--/i18n--></span>
+                    <span class="bp-art" data-stage="lining">
+                      <span class="hobo-cutout">
+                        <img src="/assets/hobo-bag/lining.webp" width="399" height="560" alt="Brown lining held together with red sewing clips" data-i18n-alt="hoboBag.liningAlt" loading="lazy" decoding="async" draggable="false">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
                     </span>
-                  </span>
-                </button>
-                <button type="button" class="bp-note-piece" data-stage="shell" aria-pressed="false" aria-label="Read about turning the bag right side out" data-i18n-aria-label="hoboBag.shellRead" data-note="One seam left to close the strap, right where it sits on the shoulder." data-i18n-data-note="hoboBag.shellNote">
-                  <span class="bp-callout"><!--i18n:hoboBag.shellLabel-->bag shell<!--/i18n--></span>
-                  <span class="bp-art" data-stage="shell">
-                    <span class="hobo-cutout">
-                      <img src="/assets/hobo-bag/shell.webp" width="379" height="560" alt="Black bag with a rounded base and two unjoined strap ends" data-i18n-alt="hoboBag.shellAlt" loading="lazy" decoding="async" draggable="false">
-                      <span data-callout-target aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="bp-note-piece" data-stage="panels" aria-pressed="false" aria-label="Read about the outer panels" data-i18n-aria-label="hoboBag.panelsRead" data-note="The grey is the backing. I sew the black sides face to face so the seams end up inside." data-i18n-data-note="hoboBag.panelsNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.panelsLabel-->outer panels<!--/i18n--></span>
+                    <span class="bp-art" data-stage="panels">
+                      <span class="hobo-cutout">
+                        <img src="/assets/hobo-bag/panels.webp" width="450" height="558" alt="Clipped outer panels with the grey backing facing out" data-i18n-alt="hoboBag.panelsAlt" loading="lazy" decoding="async" draggable="false">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
                     </span>
-                  </span>
-                </button>
+                  </button>
+                </div>
+                <div class="hobo-day" role="group" aria-labelledby="hobo-day-3">
+                  <h3 id="hobo-day-3" class="bp-stage-caption"><!--i18n:notes.day3-->day 3<!--/i18n--></h3>
+                  <button type="button" class="bp-note-piece" data-stage="shell" aria-pressed="false" aria-label="Read about turning the bag right side out" data-i18n-aria-label="hoboBag.shellRead" data-note="One seam left to close the strap, right where it sits on the shoulder." data-i18n-data-note="hoboBag.shellNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.shellLabel-->bag shell<!--/i18n--></span>
+                    <span class="bp-art" data-stage="shell">
+                      <span class="hobo-cutout">
+                        <img src="/assets/hobo-bag/shell.webp" width="379" height="560" alt="Black bag with a rounded base and two unjoined strap ends" data-i18n-alt="hoboBag.shellAlt" loading="lazy" decoding="async" draggable="false">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
+                    </span>
+                  </button>
+                  <button type="button" class="bp-note-piece" data-stage="joined" aria-pressed="false" aria-label="Read about sewing in the lining" data-i18n-aria-label="hoboBag.joinedRead" data-note="The lining meets the shell along the curve of the opening." data-i18n-data-note="hoboBag.joinedNote">
+                    <span class="bp-callout"><!--i18n:hoboBag.joinedLabel-->shell + lining<!--/i18n--></span>
+                    <span class="bp-art" data-stage="joined">
+                      <span class="hobo-cutout">
+                        <img src="/assets/hobo-bag/lining-sewn-in.webp" width="351" height="560" alt="Brown lining sewn to the dark bag shell, with a brass snap at the curve of the opening" data-i18n-alt="hoboBag.joinedAlt" loading="lazy" decoding="async" draggable="false">
+                        <span data-callout-target aria-hidden="true"></span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+                <div class="hobo-day" role="group" aria-labelledby="hobo-day-4">
+                  <h3 id="hobo-day-4" class="bp-stage-caption"><!--i18n:notes.day4-->day 4<!--/i18n--></h3>
+                  <span class="hobo-pending"><!--i18n:hoboBag.tbd-->tbd<!--/i18n--></span>
+                </div>
               </div>
             </div>
             <p class="bp-note-detail" aria-live="polite" aria-atomic="true"><!--i18n:hoboBag.paperNote-->That long bit becomes the strap. It’s cut in one piece with the body of the bag.<!--/i18n--></p>

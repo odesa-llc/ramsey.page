@@ -117,9 +117,14 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
     function path(d,cls='bp-pencil',extra={}){const p=svg('path',{d,'class':cls,fill:'none','vector-effect':'non-scaling-stroke',...extra});graphic.append(p);return p;}
     function wave(x1,y,x2,cls='bp-pencil',dy=2){const d=x2-x1;return path(`M ${x1} ${y} C ${x1+d*.25} ${y-dy}, ${x1+d*.35} ${y+dy}, ${x1+d*.53} ${y+.6} S ${x1+d*.84} ${y-dy*.8}, ${x2} ${y+.2}`,cls);}
     function arrow(x,y,cls='bp-pencil'){path(`M ${x-5} ${y-3} Q ${x-2} ${y-1} ${x} ${y} L ${x-5} ${y+3}`,cls);}
-    const first=images[0];
-
-     [first.y+26,first.y+first.h-20].forEach(y=>{wave(10,y,width-10,'bp-pencil bp-guide',.8);arrow(width-10,y,'bp-pencil bp-guide');});
+    // Each wrapped row gets its own pair of guides, based on the resting artwork.
+    images.forEach((first, i) => {
+      if (i && first.y < images[i - 1].y + images[i - 1].h) return;
+      [first.y + 26, first.y + first.h - 20].forEach(y => {
+        wave(10,y,width-10,'bp-pencil bp-guide',.8);
+        arrow(width-10,y,'bp-pencil bp-guide');
+      });
+    });
      notes.forEach((note,i)=>{
       const [tx,ty]=target(i),cx=note.cx,sy=note.y+note.h+5,dy=ty-sy;
       const style=leaderStyles[i%leaderStyles.length];
