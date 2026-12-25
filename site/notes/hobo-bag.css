@@ -135,7 +135,7 @@
   --anchor-y: 10%;
 }
 
-/* Wrap complete days together, with the larger bags on the second row. */
+/* Keep each day together and scale the second row with the first. */
 @media (max-width: 680px) {
   .bag-demo.hobo-map .bp-notes-row {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -149,11 +149,20 @@
   .hobo-day:nth-child(3) {
     grid-column: span 4;
   }
+  .hobo-map [data-stage="paper"] {
+    --cutout-width: clamp(27px, 8.2vw, 48px);
+  }
+  .hobo-map .hobo-threads {
+    --cutout-width: clamp(30px, 8.8vw, 52px);
+  }
+  .hobo-map [data-stage="snap"] {
+    --cutout-width: clamp(27px, 8vw, 43px);
+  }
   .hobo-map [data-stage="shell"] {
-    --cutout-width: clamp(78px, 20vw, 105px);
+    --cutout-width: clamp(54px, 16.5vw, 89px);
   }
   .hobo-map [data-stage="joined"] {
-    --cutout-width: clamp(72px, 18.5vw, 97px);
+    --cutout-width: clamp(50px, 15.25vw, 82px);
   }
   .hobo-map .hobo-pending {
     font-size: clamp(11px, 3.3vw, 14px);

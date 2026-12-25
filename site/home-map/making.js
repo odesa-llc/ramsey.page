@@ -90,13 +90,16 @@ document.querySelectorAll('.bag-demo[data-kind="map"]').forEach((demo, mapIndex)
       return {x, y, w:rect.width, h:rect.height, cx:x + rect.width/2, cy:y + rect.height/2};
     }
     const images=pieces.map(p=>bounds(p.querySelector('.bp-art'))),notes=labels.map(bounds);
-    const targets=pieces.map(p=>bounds(p.querySelector('.bp-pattern-papers,.bp-art[data-stage="final"] img')||p.querySelector('.bp-art')));
+    // On Notes the leather bags scale within their slots. Aim the pencil
+    // at each cutout itself, including the first image in paired views.
+    const targetSelector=demo.closest('.bag-preview-host') ? '.bp-art img' : '.bp-pattern-papers,.bp-art[data-stage="final"] img';
+    const targets=pieces.map(p=>bounds(p.querySelector(targetSelector)||p.querySelector('.bp-art')));
     const calloutTargets=pieces.map(piece=>piece.querySelector('[data-callout-target]'));
     const cutoutAnchors=demo.classList.contains('bag-two-map')
-      ? {pattern:[.66,.05],wip:[.36,.06],fitting:[.55,.24],final:[.55,.045]}
+      ? {pattern:[.66,.05],wip:[.36,.06],fitting:[.55,.24],'zipper-fit':[.46,.11],final:[.55,.045]}
       : demo.classList.contains('skull-cap-map')
         ? {fit:[.66,0],finished:[.55,0]}
-        : {hardware:[.66,.12],finished:[.54,.16]};
+        : {wip:[.5,.07],hardware:[.66,.12],finished:[.54,.16]};
     function target(i){
       if (calloutTargets[i]) {
         const anchor = bounds(calloutTargets[i]);

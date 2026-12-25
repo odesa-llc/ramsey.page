@@ -1,0 +1,67 @@
+/* Match the label space when the two timelines sit side by side. */
+@media (min-width: 761px) {
+  #handbag-making .bp-callout,
+  #handbag-2-making .bp-callout {
+    font-size: clamp(11px, 1.43vw, 14px);
+    min-height: 3.6em;
+  }
+}
+
+/* Size the cutouts inside their original stage buttons. */
+#handbag-making .bp-pattern-assembly {
+  width: 84%;
+}
+
+#handbag-making .bp-pattern-hardware {
+  top: 50%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  transform: translateY(-50%);
+}
+
+#handbag-making .bp-art .bp-wip {
+  width: 64%;
+  height: auto;
+}
+
+#handbag-making .bp-art[data-stage="hardware"] img {
+  width: 79%;
+  height: auto;
+}
+
+#handbag-making .bp-finished-handbag {
+  width: 71%;
+  height: auto;
+}
+
+/* Match the shell widths across both views, allowing room for the clips. */
+#handbag-2-making .handbag-two-pattern > img:first-child {
+  width: 78%;
+  height: auto;
+}
+
+#handbag-2-making .handbag-two-pattern-zipper {
+  bottom: 34%;
+  right: 3%;
+  height: 24%;
+}
+
+#handbag-2-making .handbag-two-linings {
+  width: 81%;
+  height: auto;
+  aspect-ratio: .77;
+}
+
+#handbag-2-making .bp-art[data-stage="fitting"] img {
+  width: 90%;
+  height: auto;
+}
+
+#handbag-2-making .bp-art[data-stage="zipper-fit"] img {
+  width: 77%;
+  height: auto;
+}
+
+#handbag-2-making .handbag-two-pair {
+  width: 90%;
+}

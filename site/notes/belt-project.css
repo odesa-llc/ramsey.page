@@ -5,6 +5,10 @@
   justify-self: center;
 }
 
+.belt-project .sewing-inspo-board {
+  --sewing-inspo-art-width: 66%;
+}
+
 #belt-project-title {
   scroll-margin-top: 32px;
 }
@@ -33,7 +37,7 @@
 .belt-cutout {
   position: relative;
   display: block;
-  width: min(82%, var(--belt-art-width));
+  width: min(69%, var(--belt-art-width));
   transform: rotate(var(--belt-art-angle));
 }
 
@@ -42,15 +46,15 @@
   grid-template-columns: minmax(0, .28fr) minmax(0, 1.35fr);
   align-items: center;
   justify-items: center;
-  gap: clamp(5px, 1.1vw, 12px);
-  width: 88%;
-  max-width: 155px;
+  gap: clamp(4px, .9vw, 9px);
+  width: 72%;
+  max-width: 122px;
 }
 .belt-source-pair .belt-cutout {
   width: min(100%, var(--belt-art-width));
 }
 .belt-source-buckle {
-  --belt-art-width: 24px;
+  --belt-art-width: 19px;
   --belt-art-angle: -9deg;
 }
 
@@ -61,23 +65,23 @@
 }
 
 .belt-map :is([data-stage="belt"], [data-stage="rivets"]) {
-  --belt-art-width: 108px;
+  --belt-art-width: 91px;
   --belt-art-angle: 5deg;
   --belt-anchor-y: 27%;
 }
 
 .belt-map [data-stage="eyelets"] {
-  --belt-art-width: 89px;
+  --belt-art-width: 58px;
   --belt-art-angle: -5deg;
 }
 
 .belt-map [data-stage="glue"] {
-  --belt-art-width: clamp(20px, 4.8vw, 30px);
+  --belt-art-width: clamp(12px, 34%, 21px);
   --belt-art-angle: 5deg;
 }
 
 .belt-map [data-stage="webbing"] {
-  --belt-art-width: 113px;
+  --belt-art-width: 94px;
   --belt-art-angle: 7deg;
   --belt-anchor-y: 32%;
 }
