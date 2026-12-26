@@ -296,7 +296,7 @@ dialog::backdrop { background: #161410bd; }
 .case#tidle-screens h2{font-size:9.12cqw;letter-spacing:-.043em}
 #tidle-screens .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.04cqw}
 #tidle-screens button{appearance:none;padding:0;background:none;color:inherit;border:0;cursor:pointer}
-#tidle-screens button:focus-visible{outline:2px solid #286558;outline-offset:3px}
+#tidle-screens button:focus-visible{outline:2px solid var(--case-ink);outline-offset:3px}
 #tidle-screens .sheet{width:100%;display:block;position:relative;overflow:hidden;background:#19163f;cursor:zoom-in}
 #tidle-screens .sheet img {display:block;width:100%;height:auto;aspect-ratio:1284/2778}
 #tidle-screens .sheet .zoom{position:absolute;right:4%;bottom:2%;background:#17152ee6;color:white;font:400 3cqw/1 var(--body-font);height:5cqw;width:5cqw;display:grid;place-items:center;opacity:0;transition:opacity 160ms;border:1px solid #ffffff50;border-radius:50%}
@@ -305,8 +305,7 @@ dialog::backdrop { background: #161410bd; }
 #tidle-screens figcaption button{text-transform:uppercase;min-height:5.7cqw;letter-spacing:.01em;position:relative;font:inherit;}
 #tidle-screens figcaption button::before{content:'';position:absolute;inset:-1.25cqw -.75cqw}
 #tidle-screens .switch{display:flex;align-items:center;gap:2.3cqw}
-#tidle-screens .switch button{color:#6c665e}
-#tidle-screens .switch [aria-pressed=true],#tidle-screens #open-all{color:#205847;font-weight:bold}
+#tidle-screens .switch [aria-pressed=true],#tidle-screens #open-all{color:var(--case-ink);font-weight:bold}
 #tidle-screens .switch [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:.22cqw;text-underline-offset:.62cqw;}
 #tidle-screens figcaption button:hover{text-decoration:underline;text-underline-offset:.62cqw}
 #tidle-screens #open-all svg{width:1em;height:1em;vertical-align:-.12em;margin-left:.4em}

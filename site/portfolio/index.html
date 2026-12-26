@@ -7,8 +7,8 @@
   <meta name="description" content="Selected work by Ramsey. Apps, design, sewing, and leatherwork.">
   <title>Hi, I’m Ramsey — Design Portfolio</title>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=2612af29">
-  <script src="deck.js?v=73d600a1" defer></script>
+  <link rel="stylesheet" href="style.css?v=330358ce">
+  <script src="deck.js?v=27c5d467" defer></script>
 </head>
 <body>
   <div class="viewer">
@@ -93,17 +93,28 @@
 <p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">03</p>
 <img class="art layer" src="assets/TidlePortfolio_AppStoreIcon.png" alt="" style="left:52.0833%;top:19.8611%;width:3.0556%;height:2.2917%" loading="lazy" decoding="async" draggable="false">
 </article>
-<article id="tidle-screens" class="page case" aria-label="4 of 10. Tidle · App Store screens" hidden aria-roledescription="slide">
-  <p class="kicker">Tidle / iOS redesign</p>
-  <h2>App Store screens</h2>
+<article id="tidle-screens" class="page case" aria-label="4 of 10. Tidle · How Tidle works" hidden aria-roledescription="slide">
+  <p class="kicker">iOS / Features &amp; integrations</p>
+  <h2>How Tidle works</h2>
   <figure>
   <div class="strip" aria-live="polite"></div>
   <figcaption>
-  <div class="switch" role="group" aria-label="Compare screenshots two through four"><button data-order="draft" aria-pressed="false">First draft</button><button data-order="revised" aria-pressed="true">Revised</button></div>
-  <button id="open-all" aria-haspopup="dialog">View all 8 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.85"/></svg></button>
+  <div class="switch" role="group" aria-label="Explore Tidle features">
+    <button data-feature="capture" aria-pressed="true" aria-controls="capture">Add tasks</button>
+    <button data-feature="plan" aria-pressed="false" aria-controls="plan">Plan your day</button>
+  </div>
+  <button id="open-all" aria-haspopup="dialog">All 8 screens <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.85"/></svg></button>
   </figcaption></figure>
-  <div class="reading"><h3>Why the board comes third</h3>
-  <p>My first draft showed four ways to add a task. You had to swipe to the seventh screen to see where it went. I moved the board up, between email and chat.</p></div>
+  <div class="reading" aria-live="polite">
+    <section id="capture">
+      <h3>Turning screenshots into tasks</h3>
+      <p>I built an iOS share extension that lets you share a screenshot from apps like Outlook and Messages. Tidle picks out the tasks and due dates, and you decide what goes on your board.</p>
+    </section>
+    <section id="plan" hidden>
+      <h3>What needs to happen first?</h3>
+      <p>Type “ASAP” and Tidle marks the task as high priority. You can set a reminder for later and check your weekly activity to see which days were busiest.</p>
+    </section>
+  </div>
   <footer><span>Ramsey / Fall 2026</span><span>04</span></footer>
 </article>
 <article id="tidle-tasks" class="page case" aria-label="5 of 10. Tidle · Feature 1: Tasks" aria-roledescription="slide" hidden>
@@ -242,7 +253,7 @@
       <li><a href="#cover" aria-current="page">Hi, I’m Ramsey</a></li>
       <li><a href="#selected-work">Selected work</a></li>
       <li><a href="#tidle">Tidle</a></li>
-      <li class="detail"><a href="#tidle-screens">App Store screens</a></li>
+      <li class="detail"><a href="#tidle-screens">How Tidle works</a></li>
       <li class="detail"><a href="#tidle-tasks">Feature 1: Tasks</a></li>
       <li><a href="#splitwise">Splitwise</a></li>
       <li><a href="#odesa">Odesa</a></li>
@@ -257,7 +268,7 @@
     </ol>
   </dialog>
 <dialog id="gallery" aria-labelledby="gallery-title">
-<div class="dialog-heading"><h2 id="gallery-title">App Store screens</h2><form method="dialog"><button class="quiet" id="close-gallery">Close</button></form></div>
+<div class="dialog-heading"><h2 id="gallery-title">How Tidle works</h2><form method="dialog"><button class="quiet" id="close-gallery">Close</button></form></div>
 <div id="light-stage"><img id="big" aria-live="polite" draggable="false" alt=""></div>
 <nav class="transport" aria-label="Screenshot viewer"><button class="quiet step" id="back">Previous</button>
 <div class="progress"><span id="frame-count" aria-live="polite"></span><progress id="frame-prog" max="8" value="1" aria-label="Screenshot position"></progress></div>

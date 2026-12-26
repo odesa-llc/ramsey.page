@@ -199,7 +199,7 @@
     });
   }
 
-  // Thumbnail positions change between drafts. The viewer always uses the final order.
+  // Both feature groups link into the same eight-screen gallery.
   const screens = [
     ["01-Tidle-Notes.png", "Turn notes into tasks"],
     ["02-Tidle-Email.png", "Turn emails into tasks"],
@@ -211,7 +211,8 @@
     ["08-Tidle-Metrics.png", "Spot your busiest days"]
   ].map(([file, title]) => ({ src: "assets/tidle/" + file, title }));
   const strip = document.querySelector("#tidle-screens .strip");
-  const options = document.querySelectorAll("#tidle-screens [data-order]");
+  const options = document.querySelectorAll("#tidle-screens [data-feature]");
+  const descriptions = document.querySelectorAll("#tidle-screens .reading section");
   const fullImage = gallery.querySelector("#big");
   const back = gallery.querySelector("#back");
   const forward = gallery.querySelector("#forward");
@@ -234,8 +235,11 @@
     gallery.showModal();
   }
 
-  function showOrder(order) {
-    const indices = order === "draft" ? [4, 1, 3] : [1, 2, 3];
+  function showFeature(feature) {
+    const indices = feature === "capture" ? [1, 2, 3] : [5, 6, 7];
+    for (const description of descriptions) {
+      description.hidden = description.id !== feature;
+    }
     strip.replaceChildren(...indices.map(index => {
       const {src, title} = screens[index];
       const button = document.createElement("button");
@@ -256,12 +260,12 @@
       return button;
     }));
     for (const option of options) {
-      option.setAttribute("aria-pressed", String(option.dataset.order === order));
+      option.setAttribute("aria-pressed", String(option.dataset.feature === feature));
     }
   }
 
   for (const option of options) {
-    option.addEventListener("click", () => showOrder(option.dataset.order));
+    option.addEventListener("click", () => showFeature(option.dataset.feature));
   }
   document.querySelector("#notes-preview").addEventListener("click", () => openGallery(0));
   document.querySelector("#open-all").addEventListener("click", () => openGallery(0));
@@ -291,6 +295,6 @@
   }, { passive: true });
   stage.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
 
-  showOrder("revised");
+  showFeature("capture");
   restore();
 })();
