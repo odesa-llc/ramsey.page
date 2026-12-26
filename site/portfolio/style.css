@@ -121,6 +121,15 @@ button:focus-visible, a:focus-visible {
   pointer-events: none;
 }
 .zip-photo .zip-print[src$=".gif"] + .zip-cutout { width: 128.13%; }
+/* Center the chain's peak over the clasp and crop the extra width at the edges. */
+.chain-photo { overflow: hidden; }
+.chain-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 63%;
+  transform: skewX(-1.6deg) scaleX(1.06);
+}
 /* The portrait starts partway down the cradle. Align the original photo
    with the 1080 × 1440 slide, blending only where the two photos overlap. */
 .phone-cradle {
