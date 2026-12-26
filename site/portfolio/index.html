@@ -7,8 +7,8 @@
   <meta name="description" content="Selected work by Ramsey. Apps, design, sewing, and leatherwork.">
   <title>Hi, I’m Ramsey — Design Portfolio</title>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=b62e5e3f">
-  <script src="deck.js?v=57fef3d7" defer></script>
+  <link rel="stylesheet" href="style.css?v=eae0dff5">
+  <script src="deck.js?v=eea777d0" defer></script>
 </head>
 <body>
   <div class="viewer">
@@ -130,39 +130,58 @@
         <pattern id="task-print" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
           <circle cx="3" cy="3" r="1.42" fill="#403561" opacity=".54"/>
         </pattern>
+        <clipPath id="task-baseline">
+          <rect x="-68" y="0" width="136" height="264"/>
+        </clipPath>
       </defs>
       <rect width="632" height="420" fill="#ebe9e3"/>
       <path d="M32 264 H600" stroke="#807b89" stroke-width="1.5" />
       <g text-anchor="middle">
-      <g transform="translate(100 0)">
-        <rect x="-68" y="98" width="136" height="166" fill="#aaa2c9"/>
-        <rect x="-68" y="98" width="136" height="166" fill="url(#task-print)"/>
-        <path d="M-68 99.5 h136" stroke="#4d456b" stroke-width="3"/>
-        <text class="big" font-size="35" y="85">100%</text>
+      <g class="task-column" transform="translate(100 0)">
+        <g clip-path="url(#task-baseline)">
+          <g class="task-bar">
+            <rect x="-68" y="98" width="136" height="166" fill="#aaa2c9"/>
+            <rect x="-68" y="98" width="136" height="166" fill="url(#task-print)"/>
+            <path d="M-68 99.5 h136" stroke="#4d456b" stroke-width="3"/>
+          </g>
+        </g>
+        <text class="task-percent big" font-size="35" y="85">100%</text>
         <text class="big" font-size="38" y="313">100</text>
         <text class="label" font-size="21.5" y="347">Profiles <tspan x="0" dy="25">created</tspan></text>
       </g>
-      <g transform="translate(244 0)">
-        <rect x="-68" y="222.5" width="136" height="41.5" fill="#9589b8"/>
-        <rect x="-68" y="222.5" width="136" height="41.5" fill="url(#task-print)"/>
-        <path d="M-68 224 h136" stroke="#4d456b" stroke-width="3"/>
-        <text class="big" font-size="35" y="209.5">25%</text>
+      <g class="task-column" transform="translate(244 0)">
+        <g clip-path="url(#task-baseline)">
+          <g class="task-bar">
+            <rect x="-68" y="222.5" width="136" height="41.5" fill="#9589b8"/>
+            <rect x="-68" y="222.5" width="136" height="41.5" fill="url(#task-print)"/>
+            <path d="M-68 224 h136" stroke="#4d456b" stroke-width="3"/>
+          </g>
+        </g>
+        <text class="task-percent big" font-size="35" y="209.5">25%</text>
         <text class="big" font-size="38" y="313">25</text>
         <text class="label" font-size="21.5" y="347">Added<tspan x="0" dy="25">a task</tspan></text>
       </g>
-      <g transform="translate(388 0)">
-        <rect x="-68" y="247.4" width="136" height="16.6" fill="#73669c"/>
-        <rect x="-68" y="247.4" width="136" height="16.6" fill="url(#task-print)"/>
-        <path d="M-68 248.9 h136" stroke="#4d456b" stroke-width="3"/>
-        <text class="big" font-size="35" y="234.4">10%</text>
+      <g class="task-column" transform="translate(388 0)">
+        <g clip-path="url(#task-baseline)">
+          <g class="task-bar">
+            <rect x="-68" y="247.4" width="136" height="16.6" fill="#73669c"/>
+            <rect x="-68" y="247.4" width="136" height="16.6" fill="url(#task-print)"/>
+            <path d="M-68 248.9 h136" stroke="#4d456b" stroke-width="3"/>
+          </g>
+        </g>
+        <text class="task-percent big" font-size="35" y="234.4">10%</text>
         <text class="big" font-size="38" y="313">10</text>
         <text class="label" font-size="21.5" y="347">Completed<tspan x="0" dy="25">a task</tspan></text>
       </g>
-      <g transform="translate(532 0)">
-        <rect x="-68" y="257.36" width="136" height="6.64" fill="#286558"/>
-        <rect x="-68" y="257.36" width="136" height="6.64" fill="url(#task-print)"/>
-        <path d="M-68 258.86 h136" stroke="#286558" stroke-width="3"/>
-        <text class="big signal" font-size="35" y="244.36">4%</text>
+      <g class="task-column" transform="translate(532 0)">
+        <g clip-path="url(#task-baseline)">
+          <g class="task-bar">
+            <rect x="-68" y="257.36" width="136" height="6.64" fill="#286558"/>
+            <rect x="-68" y="257.36" width="136" height="6.64" fill="url(#task-print)"/>
+            <path d="M-68 258.86 h136" stroke="#286558" stroke-width="3"/>
+          </g>
+        </g>
+        <text class="task-percent big signal" font-size="35" y="244.36">4%</text>
         <text class="big signal" font-size="38" y="313">4</text>
         <text class="label signal" font-size="21.5" y="347">Added tasks <tspan x="0" dy="25">on multiple days</tspan></text>
       </g>

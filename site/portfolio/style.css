@@ -293,6 +293,22 @@ dialog::backdrop { background: #161410bd; }
 .case .plot .mono { font-family: var(--mono); }
 .case .plot .soft { fill: #514f59; }
 .case .plot .signal { fill: var(--case-accent); }
+/* Slide 5. Move the printed bars through the baseline without stretching the dots. */
+.task-column:nth-child(1) { --rise-delay: 80ms; }
+.task-column:nth-child(2) { --rise-delay: 155ms; }
+.task-column:nth-child(3) { --rise-delay: 230ms; }
+.task-column:nth-child(4) { --rise-delay: 305ms; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  #canvas[data-motion] .task-bar {
+    transform-box: fill-box;
+    animation: task-rise 560ms cubic-bezier(.22, .67, .28, 1) var(--rise-delay) backwards;
+  }
+  #canvas[data-motion] .task-percent {
+    animation: task-label 310ms ease-out calc(var(--rise-delay) + 165ms) backwards;
+  }
+}
+@keyframes task-rise { from { transform: translateY(100%); } }
+@keyframes task-label { from { opacity: 0; transform: translateY(5px); } }
 .case figcaption { margin-top: 1.65cqw; }
 .case .reading { position: absolute; inset: 68.5417% var(--case-edge) auto; }
 .case h3 { font: 700 4.30556cqw/1.3572 var(--body-font); }

@@ -33,6 +33,7 @@
     const page = pages[current];
     const canPlay = Boolean(page.querySelector("[data-loop]"));
     const wantsMotion = motionChoice ?? !reduced.matches;
+    canvas.toggleAttribute("data-motion", wantsMotion);
     motion.hidden = !canPlay;
     const action = wantsMotion ? "Pause motion" : "Play motion";
     motion.dataset.paused = String(!wantsMotion);
