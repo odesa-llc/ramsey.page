@@ -3,6 +3,7 @@
   const pages = Array.from(canvas.querySelectorAll(".page"));
   const bonus = document.querySelector("#bonus");
   const contents = document.querySelector("#contents");
+  const gallery = document.querySelector("#gallery");
   const menuOpen = document.querySelector("#contents-open");
   const previous = document.querySelector("#previous");
   const next = document.querySelector("#next");
@@ -41,12 +42,14 @@
   }
 
   function indexForHash(hash = location.hash) {
+    if (hash === "#tidle-web") hash = "#tidle-screens";
     const slug = hash === "#bonus" ? bonus.querySelector(".page").id : hash.slice(1);
     return pages.findIndex(page => page.id === slug);
   }
 
   function go(index, { historyMode = "push", animate = true } = {}) {
     if (index < 0 || index >= pages.length || index === current) return;
+    if (gallery.open) gallery.close();
     const outgoing = pages[current];
     const incoming = pages[index];
     if (outgoing) {
@@ -118,7 +121,7 @@
   window.addEventListener("hashchange", restore);
 
   document.addEventListener("keydown", event => {
-    if (contents.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (contents.open || gallery.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("input, textarea, select, [contenteditable='true']")) return;
     if (event.code === "Space" && event.target.closest("a, button")) return;
     let index;
@@ -138,7 +141,7 @@
   });
 
   document.querySelector(".stage").addEventListener("wheel", event => {
-    if (contents.open || event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 3) return;
+    if (contents.open || gallery.open || event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 3) return;
     const primary = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
     if (!primary) return;
     event.preventDefault();
@@ -159,7 +162,7 @@
   }, { passive: false });
 
   canvas.addEventListener("touchstart", event => {
-    if (event.touches.length !== 1 || event.target.closest("a, button")) {
+    if (event.touches.length !== 1 || event.target.closest("a, button:not(.sheet):not(#notes-preview)")) {
       touchStart = null;
       return;
     }
@@ -196,5 +199,98 @@
     });
   }
 
+  // Thumbnail positions change between drafts. The viewer always uses the final order.
+  const screens = [
+    ["01-Tidle-Notes.png", "Turn notes into tasks"],
+    ["02-Tidle-Email.png", "Turn emails into tasks"],
+    ["03-Tidle-Board.png", "Organize tasks by day"],
+    ["04-Tidle-Chats.png", "Turn chats into tasks"],
+    ["05-Tidle-Dictation.png", "Dictate your notes"],
+    ["06-Tidle-Priorities.png", "Prioritize your tasks"],
+    ["07-Tidle-Reminders.png", "Set reminders for any task"],
+    ["08-Tidle-Metrics.png", "Spot your busiest days"]
+  ].map(([file, title]) => ({ src: "assets/tidle/" + file, title }));
+  const strip = document.querySelector("#tidle-screens .strip");
+  const options = document.querySelectorAll("#tidle-screens [data-order]");
+  const fullImage = gallery.querySelector("#big");
+  const back = gallery.querySelector("#back");
+  const forward = gallery.querySelector("#forward");
+  let frame = 0;
+
+  function showFrame(index) {
+    if (index < 0 || index >= screens.length) return;
+    frame = index;
+    fullImage.src = screens[index].src;
+    fullImage.alt = screens[index].title;
+    gallery.querySelector("#frame-count").textContent =
+      String(frame + 1).padStart(2, "0") + " / " + String(screens.length).padStart(2, "0");
+    gallery.querySelector("#frame-prog").value = frame + 1;
+    back.disabled = frame === 0;
+    forward.disabled = frame === screens.length - 1;
+  }
+
+  function openGallery(index) {
+    showFrame(index);
+    gallery.showModal();
+  }
+
+  function showOrder(order) {
+    const indices = order === "draft" ? [4, 1, 3] : [1, 2, 3];
+    strip.replaceChildren(...indices.map(index => {
+      const {src, title} = screens[index];
+      const button = document.createElement("button");
+      button.className = "sheet";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", "Open " + title);
+      const image = new Image(1284, 2778);
+      image.loading = "lazy";
+      image.draggable = false;
+      image.src = src;
+      image.alt = title;
+      const zoom = document.createElement("span");
+      zoom.className = "zoom";
+      zoom.setAttribute("aria-hidden", "true");
+      zoom.textContent = "+";
+      button.append(image, zoom);
+      button.addEventListener("click", () => openGallery(index));
+      return button;
+    }));
+    for (const option of options) {
+      option.setAttribute("aria-pressed", String(option.dataset.order === order));
+    }
+  }
+
+  for (const option of options) {
+    option.addEventListener("click", () => showOrder(option.dataset.order));
+  }
+  document.querySelector("#notes-preview").addEventListener("click", () => openGallery(0));
+  document.querySelector("#open-all").addEventListener("click", () => openGallery(0));
+  back.addEventListener("click", () => showFrame(frame - 1));
+  forward.addEventListener("click", () => showFrame(frame + 1));
+  // At either end a disabled navigation button can lose focus to the document.
+  document.addEventListener("keydown", event => {
+    if (!gallery.open || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const keys = { ArrowRight: frame + 1, PageDown: frame + 1, ArrowLeft: frame - 1,
+      PageUp: frame - 1, Home: 0, End: screens.length - 1 };
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    showFrame(keys[event.key]);
+  });
+
+  const stage = gallery.querySelector("#light-stage");
+  let swipeStart = null;
+  stage.addEventListener("touchstart", event => {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener("touchend", event => {
+    if (!swipeStart) return;
+    const x = event.changedTouches[0].clientX - swipeStart.clientX;
+    const y = event.changedTouches[0].clientY - swipeStart.clientY;
+    swipeStart = null;
+    if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) showFrame(frame - Math.sign(x));
+  }, { passive: true });
+  stage.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
+
+  showOrder("revised");
   restore();
 })();

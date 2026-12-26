@@ -283,3 +283,47 @@ dialog::backdrop { background: #161410bd; }
   .contents-list a { padding-block: 8px; }
   .contents-subhead { margin-top: 15px; }
 }
+
+/* Tidle opening, comparison and full-size screenshot viewer. */
+#tidle h2{display:flex;align-items:flex-start;gap:.20em;padding-left:.4167cqw}
+#tidle .tidle-logo{display:block;width:.86em;height:.86em;margin-top:.125em}
+#notes-preview{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;left:6.1111%;top:17.2917%;width:38.4722%;height:48.2%;cursor:zoom-in;background:none;border:0;padding:0;color:#205847}
+#notes-preview img{display:block;width:100%;height:91.46%;min-height:0;object-fit:cover;object-position:center 87%;background:#19163f}
+#notes-preview span{display:flex;align-items:center;gap:.56em;text-transform:uppercase;font:400 2.08333cqw/1.36 var(--mono)}
+#notes-preview svg{width:1em;height:1em}
+#notes-preview:focus-visible{outline-color:#286558}
+#notes-preview:hover span{text-decoration:underline;text-underline-offset:.62cqw}
+.case#tidle-screens h2{font-size:9.12cqw;letter-spacing:-.043em}
+#tidle-screens .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.04cqw}
+#tidle-screens button{appearance:none;padding:0;background:none;color:inherit;border:0;cursor:pointer}
+#tidle-screens button:focus-visible{outline:2px solid #286558;outline-offset:3px}
+#tidle-screens .sheet{width:100%;display:block;position:relative;overflow:hidden;background:#19163f;cursor:zoom-in}
+#tidle-screens .sheet img {display:block;width:100%;height:auto;aspect-ratio:1284/2778}
+#tidle-screens .sheet .zoom{position:absolute;right:4%;bottom:2%;background:#17152ee6;color:white;font:400 3cqw/1 var(--body-font);height:5cqw;width:5cqw;display:grid;place-items:center;opacity:0;transition:opacity 160ms;border:1px solid #ffffff50;border-radius:50%}
+@media (hover:hover){#tidle-screens .sheet:hover .zoom,#tidle-screens .sheet:focus-visible .zoom{opacity:1}}
+#tidle-screens figcaption {display:flex;justify-content:space-between;align-items:center;margin-top:.7cqw;font-size:2.16cqw;line-height:1.15;}
+#tidle-screens figcaption button{text-transform:uppercase;min-height:5.7cqw;letter-spacing:.01em;position:relative;font:inherit;}
+#tidle-screens figcaption button::before{content:'';position:absolute;inset:-1.25cqw -.75cqw}
+#tidle-screens .switch{display:flex;align-items:center;gap:2.3cqw}
+#tidle-screens .switch button{color:#6c665e}
+#tidle-screens .switch [aria-pressed=true],#tidle-screens #open-all{color:#205847;font-weight:bold}
+#tidle-screens .switch [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:.22cqw;text-underline-offset:.62cqw;}
+#tidle-screens figcaption button:hover{text-decoration:underline;text-underline-offset:.62cqw}
+#tidle-screens #open-all svg{width:1em;height:1em;vertical-align:-.12em;margin-left:.4em}
+#tidle-screens .reading{top:70.15%}
+#tidle-screens .reading h3{line-height:1.17}
+#tidle-screens .reading p{font-size:3.37cqw;line-height:1.31;margin-top:1.2cqw;letter-spacing:-.009em}
+#tidle-screens footer{padding-top:2.18cqw}
+#gallery{padding:0;overflow:hidden;position:fixed;inset:0;border:none;height:100dvh;width:100vw;max-width:none;max-height:none;background:#191817;color:var(--chrome-ink);border-radius:0}
+#gallery[open]{display:flex;align-items:center;flex-direction:column;justify-content:space-between;}
+#gallery .dialog-heading{width:min(96vw,810px);min-height:52px;padding-top:env(safe-area-inset-top);}
+#gallery h2{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;margin-left:12px}
+#light-stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative;touch-action:pan-y pinch-zoom}
+#big{display:block;position:absolute;max-width:96vw;height:100%;width:100%;object-fit:contain;user-select:none;max-height:100%}
+#gallery .transport{padding:8px 0 max(12px,env(safe-area-inset-bottom));width:min(93vw,620px);min-height:66px}
+#gallery .step{border:0}
+#gallery .progress span{color:white}
+@media(max-width:500px){
+  #tidle-screens figcaption{font-size:2.54cqw}
+  #tidle-screens .reading p{font-size:3.45cqw}
+}
