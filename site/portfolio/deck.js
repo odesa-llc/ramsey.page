@@ -85,8 +85,9 @@
   }
 
   function restore() {
-    if (location.hash === "#leather-bags-belt") {
-      history.replaceState(history.state, "", "#handbags");
+    const oldSlides = { "#leather-bags-belt": "#handbags", "#barrotes": "#beanies" };
+    if (oldSlides[location.hash]) {
+      history.replaceState(history.state, "", oldSlides[location.hash]);
     }
     go(Math.max(0, indexForHash()), { historyMode: "none", animate: false });
   }
