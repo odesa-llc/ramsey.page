@@ -85,6 +85,9 @@
   }
 
   function restore() {
+    if (location.hash === "#leather-bags-belt") {
+      history.replaceState(history.state, "", "#handbags");
+    }
     go(Math.max(0, indexForHash()), { historyMode: "none", animate: false });
   }
 
