@@ -13,6 +13,9 @@
   const counter = document.querySelector("#counter");
   const announcement = document.querySelector("#announcement");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const notesImage = document.querySelector("#notes-preview img");
+  const typing = document.querySelector("#notes-typing");
+  let typingAnimation;
 
   let current = -1;
   let motionChoice = null;
@@ -29,6 +32,36 @@
     }
   }
 
+  function updateTyping(play) {
+    if (!play) {
+      typingAnimation?.cancel();
+      typingAnimation = null;
+      return;
+    }
+    if (typingAnimation || !notesImage.naturalWidth || !typing.animate) return;
+
+    // Each row starts with its vertical center, then the gaps between glyphs
+    // in the original 1284 × 2778 Notes screenshot, including spaces.
+    const lines = [
+      [1199, 195, 234, 264, 293, 302, 330, 348, 365, 394, 412, 421, 452, 482, 508, 536, 545, 561, 590, 608, 618, 640, 677, 688, 733, 744, 774, 802, 820, 848, 875],
+      [1283, 195, 230, 258, 286, 295, 324, 367, 378, 421, 450, 479, 496, 508, 536, 568, 580, 608, 638, 654, 683, 710],
+      [1368, 195, 229, 239, 269, 297, 308, 336, 368, 378, 409, 426, 454, 482, 512, 530, 539, 568, 595],
+      [1452, 195, 230, 246, 274, 306, 317, 360, 390, 418, 428, 456, 465, 481, 510, 529, 537, 554, 584, 628, 660, 677, 693, 721, 764]
+    ];
+    const frames = [];
+    let time = 0;
+    for (const [y, ...stops] of lines) {
+      for (const x of stops) {
+        frames.push({ transform: `translate(${x}px, ${y}px)`, visibility: "visible", offset: time, easing: "steps(1, end)" });
+        time += 34;
+      }
+      time += 110; // Brief pause at each return.
+    }
+    const duration = frames.at(-1).offset;
+    for (const frame of frames) frame.offset /= duration;
+    typingAnimation = typing.animate(frames, { duration, delay: 280, fill: "backwards" });
+  }
+
   function updateMotion() {
     const page = pages[current];
     const canPlay = Boolean(page.querySelector("[data-loop]"));
@@ -40,6 +73,7 @@
     motion.setAttribute("aria-label", action);
     motion.title = action;
     stillOrLoop(page, canPlay && wantsMotion && !document.hidden);
+    updateTyping(page.id === "tidle" && wantsMotion && !reduced.matches);
   }
 
   function indexForHash(hash = location.hash) {
@@ -109,6 +143,7 @@
     updateMotion();
   });
   reduced.addEventListener("change", updateMotion);
+  notesImage.addEventListener("load", updateMotion);
   document.addEventListener("visibilitychange", updateMotion);
 
   document.addEventListener("click", event => {

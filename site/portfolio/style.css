@@ -293,20 +293,46 @@ dialog::backdrop { background: #161410bd; }
 .case .plot .mono { font-family: var(--mono); }
 .case .plot .soft { fill: #514f59; }
 .case .plot .signal { fill: var(--case-accent); }
+@font-face {
+  font-family: "Notebook Hand";
+  src: url("fonts/NotebookHand-Contextual-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+.task-note { color: #23395a; }
+.case .plot .task-note text { font-family: "Notebook Hand", "Segoe Print", cursive; }
 /* Slide 5. Move the printed bars through the baseline without stretching the dots. */
+#tidle-tasks .plot {
+  --rise-duration: 560ms;
+  --last-rise-delay: 305ms;
+  --note-start: calc(var(--last-rise-delay) + var(--rise-duration) + 135ms);
+}
 .task-column:nth-child(1) { --rise-delay: 80ms; }
 .task-column:nth-child(2) { --rise-delay: 155ms; }
 .task-column:nth-child(3) { --rise-delay: 230ms; }
-.task-column:nth-child(4) { --rise-delay: 305ms; }
+.task-column:nth-child(4) { --rise-delay: var(--last-rise-delay); }
 @media screen and (prefers-reduced-motion: no-preference) {
   #canvas[data-motion] .task-bar {
     transform-box: fill-box;
-    animation: task-rise 560ms cubic-bezier(.22, .67, .28, 1) var(--rise-delay) backwards;
+    animation: task-rise var(--rise-duration) cubic-bezier(.22, .67, .28, 1) var(--rise-delay) backwards;
   }
   #canvas[data-motion] .task-percent {
     animation: task-label 310ms ease-out calc(var(--rise-delay) + 165ms) backwards;
   }
+  #canvas[data-motion] .task-note text {
+    animation: task-write 440ms linear var(--note-start) backwards;
+  }
+  #canvas[data-motion] .task-note text + text { animation-delay: calc(var(--note-start) + 440ms); }
+  #canvas[data-motion] .task-note path {
+    stroke-dasharray: 1 1.1;
+    animation: task-mark 370ms ease-in-out calc(var(--note-start) + 880ms) backwards;
+  }
+  #canvas[data-motion] .task-note .note-circle { animation-delay: calc(var(--note-start) + 1250ms); }
 }
+@keyframes task-write {
+  from { clip-path: inset(-15% 104% -15% -5%) fill-box; }
+  to { clip-path: inset(-15% -5%) fill-box; }
+}
+@keyframes task-mark { from { stroke-dashoffset: 1.05; } }
 @keyframes task-rise { from { transform: translateY(100%); } }
 @keyframes task-label { from { opacity: 0; transform: translateY(5px); } }
 .case figcaption { margin-top: 1.65cqw; }
@@ -343,11 +369,17 @@ dialog::backdrop { background: #161410bd; }
 #tidle h2{display:flex;align-items:flex-start;gap:.20em;padding-left:.4167cqw}
 #tidle .tidle-logo{display:block;width:.86em;height:.86em;margin-top:.125em}
 #notes-preview{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;left:6.1111%;top:17.2917%;width:38.4722%;height:48.2%;cursor:zoom-in;background:none;border:0;padding:0;color:#205847}
-#notes-preview img{display:block;width:100%;height:91.46%;min-height:0;object-fit:cover;object-position:center 87%;background:#19163f}
-#notes-preview span{display:flex;align-items:center;gap:.56em;text-transform:uppercase;font:400 2.08333cqw/1.36 var(--mono)}
-#notes-preview svg{width:1em;height:1em}
+#notes-preview .notes-shot { position:relative; display:block; overflow:hidden; width:100%; height:91.46%; background:#19163f; }
+/* Keep the screenshot and the typing cursor together through the same crop. */
+.notes-shot img, .notes-shot svg {
+  position:absolute; left:0; top:87%; transform:translateY(-87%);
+  display:block; width:100%; height:auto; pointer-events:none;
+}
+#notes-typing { visibility:hidden; }
+#notes-preview .notes-caption{display:flex;align-items:center;gap:.56em;text-transform:uppercase;font:400 2.08333cqw/1.36 var(--mono)}
+#notes-preview .notes-caption svg{width:1em;height:1em}
 #notes-preview:focus-visible{outline-color:#286558}
-#notes-preview:hover span{text-decoration:underline;text-underline-offset:.62cqw}
+#notes-preview:hover .notes-caption{text-decoration:underline;text-underline-offset:.62cqw}
 .case#tidle-screens h2{font-size:9.12cqw;letter-spacing:-.043em}
 #tidle-screens .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.04cqw}
 #tidle-screens button{appearance:none;padding:0;background:none;color:inherit;border:0;cursor:pointer}

@@ -7,8 +7,8 @@
   <meta name="description" content="Selected work by Ramsey. Apps, design, sewing, and leatherwork.">
   <title>Hi, I’m Ramsey — Design Portfolio</title>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=eae0dff5">
-  <script src="deck.js?v=eea777d0" defer></script>
+  <link rel="stylesheet" href="style.css?v=ac44c89f">
+  <script src="deck.js?v=241600bf" defer></script>
 </head>
 <body>
   <div class="viewer">
@@ -75,7 +75,22 @@
 <article id="tidle" class="page" aria-label="3 of 10. Tidle" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
 <p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">DIGITAL PRODUCT / APP REDESIGN</p>
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left"><img class="tidle-logo" src="assets/tidle/tidle-midnight.png" alt="" width="1024" height="1024" loading="lazy" draggable="false"><span>Tidle</span></h2>
-<button class="layer" id="notes-preview" aria-label="View the full Turn notes into tasks screenshot" aria-haspopup="dialog"><img src="assets/tidle/01-Tidle-Notes.png" loading="lazy" width="1284" height="2778" alt="Tidle’s redesigned Notes editor with four to-dos" draggable="false"><span>Turn notes into tasks <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.85"/></svg></span></button>
+<button class="layer" id="notes-preview" aria-label="View the full Turn notes into tasks screenshot" aria-haspopup="dialog">
+  <span class="notes-shot">
+    <img src="assets/tidle/01-Tidle-Notes.png" loading="lazy" width="1284" height="2778" alt="Tidle’s redesigned Notes editor with four to-dos" draggable="false">
+    <svg viewBox="0 0 1284 2778" aria-hidden="true">
+      <clipPath id="notes-lines"><rect x="166" y="1155" width="750" height="348"/></clipPath>
+      <g clip-path="url(#notes-lines)">
+        <g id="notes-typing">
+          <!-- Hide the rest of the current line and all the lines below it. -->
+          <path fill="#15141e" d="M0 -43H750V360H-750V42H0Z"/>
+          <rect y="-36" width="6" height="72" rx="3" fill="#54a8ff"/>
+        </g>
+      </g>
+    </svg>
+  </span>
+  <span class="notes-caption">Turn notes into tasks <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.85"/></svg></span>
+</button>
 <p class="ink layer" style="left:55.9722%;top:19.0625%;width:41.8066%;height:3.9600%;--text-size:3.75000cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">App Store</p>
 <p class="ink layer" style="left:52.0833%;top:23.5417%;width:41.8056%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">25 NOV 2025 – 20 DEC 2026</p>
 <span class="rule layer" aria-hidden="true" style="left:52.0833%;top:27.8125%;width:41.8056%;height:0.1042%;background:rgb(199 192 180)"></span>
@@ -125,7 +140,7 @@
   <figure>
     <svg class="plot" viewBox="0 0 632 420" role="img" aria-labelledby="tasks-title tasks-description">
       <title id="tasks-title">Task activity across 100 Tidle profiles</title>
-      <desc id="tasks-description">Of 100 profiles, 25 had a saved task, 10 had completed a task and 4 had added tasks on multiple days. The counts include only tasks still stored on December 25, 2026.</desc>
+      <desc id="tasks-description">Of 100 profiles, 25 had a saved task, 10 had completed a task and 4 had added tasks on multiple days. I’m watching that last number closely. The counts include only tasks still stored on December 25, 2026.</desc>
       <defs>
         <pattern id="task-print" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
           <circle cx="3" cy="3" r="1.42" fill="#403561" opacity=".54"/>
@@ -183,8 +198,18 @@
         </g>
         <text class="task-percent big signal" font-size="35" y="244.36">4%</text>
         <text class="big signal" font-size="38" y="313">4</text>
-        <text class="label signal" font-size="21.5" y="347">Added tasks <tspan x="0" dy="25">on multiple days</tspan></text>
+        <text class="label signal" font-size="20" y="347">Added tasks on <tspan x="0" dy="24">multiple days</tspan></text>
       </g>
+      </g>
+      <g class="task-note" aria-hidden="true">
+        <g transform="rotate(-5 384 85)" text-anchor="middle" font-size="33">
+          <text x="384" y="77">This is what I’m</text>
+          <text x="392" y="109">watching closely</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <path class="note-arrow" pathLength="1" d="M526 91 C582 102 623 170 618 229 Q617 258 606 286 Q607 274 606 265 Q607 274 606 286 L622 274"/>
+          <path class="note-circle" pathLength="1" d="M573 279 C518 267 461 284 451 327 C442 372 470 397 535 394 C591 391 626 374 623 331 C620 291 564 266 510 281"/>
+        </g>
       </g>
     </svg>
     <figcaption>Firebase / Tasks still stored on 25 Dec 2026</figcaption>
