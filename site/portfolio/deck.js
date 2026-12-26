@@ -203,7 +203,7 @@
   const screens = [
     ["01-Tidle-Notes.png", "Turn notes into tasks"],
     ["02-Tidle-Email.png", "Turn emails into tasks"],
-    ["03-Tidle-Board.png", "Organize tasks by day"],
+    ["03-Tidle-Board.png?v=0f58bed3", "Organize tasks by day"],
     ["04-Tidle-Chats.png", "Turn chats into tasks"],
     ["05-Tidle-Dictation.png", "Dictate your notes"],
     ["06-Tidle-Priorities.png", "Prioritize your tasks"],

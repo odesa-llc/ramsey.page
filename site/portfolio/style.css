@@ -327,3 +327,27 @@ dialog::backdrop { background: #161410bd; }
   #tidle-screens figcaption{font-size:2.54cqw}
   #tidle-screens .reading p{font-size:3.45cqw}
 }
+
+/* Cover and introduction styles. */
+.cover-label { right: 6.1111%; top: 6.03%; margin:0; color:#5b554e; font:400 2.08333cqw/1.35 var(--mono); letter-spacing:.02em; }
+#selected-work .profile { left:52.7778%; top:17.2917%; width:41.1111%; height:37.3942%; color:#201e1b; font:400 3.48cqw/1.30 var(--body-font); letter-spacing:-.012em; }
+.profile p { margin:0; }
+.profile { display:flex; flex-direction:column; align-items:flex-start; }
+.pwc-chip, .profile .schools { display:inline-flex; height:1.26em; border-radius:.4em; background:#e2e1de; align-items:center; flex-shrink:0; }
+.pwc-chip { width:2.33em; vertical-align:-.275em; justify-content:center; overflow:hidden; }
+.pwc-chip img { display:block; width:1.61em; transform:translate(.04em,-.14em); }
+.school-link { white-space:nowrap; }
+.profile .schools { gap:.27em; padding:0 .4em; color:#726e69; vertical-align:-.11em; text-decoration:none; white-space:nowrap; flex-wrap:nowrap; position:relative; line-height:0; }
+.schools::after { content:""; position:absolute; inset:-.26em -.12em; }
+.profile :is(.schools,.pwc-chip):hover { background:#d8d7d4; }
+.profile .pwc-chip:focus-visible { outline:2px solid #252525; outline-offset:2px; }
+.profile .schools:focus-visible { outline:2px solid #820816; outline-offset:2px; }
+.schools :is(.emb-mark, .m-word, .polimi) { font-size:90%; }
+.schools .emb-mark { width:.72em; height:.87em; }
+.schools .m-word { width:3.16em; height:.58em; margin-left:-.08em; }
+.schools .emb-mark path, .schools .m-word path { fill:#820816; }
+.schools > span:first-of-type { font:400 .72em/1 var(--body-font); }
+.schools .polimi { width:1.94em; height:.74em; position:relative; overflow:hidden; display:block; }
+.schools .polimi img { position:absolute; width:205%; height:auto; left:-19.45%; top:-159%; }
+.profile .work { font-size:1.12em; font-weight:700; line-height:1.13; letter-spacing:-.019em; text-wrap:balance; }
+.profile .work { margin-top:1.02em; }
