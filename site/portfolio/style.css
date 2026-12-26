@@ -149,7 +149,7 @@ button:focus-visible, a:focus-visible {
 .rule { display: block; min-height: 1px; }
 /* Scale the whole cover collage together, keeping the laptop flush right.
    Round off the sleeve where the source photo ends at the left edge. */
-.cover-art { bottom: 0; left: 10.6%; width: 85%; height: 85%; }
+.cover-art { bottom: 0; left: 5.3%; width: 92.5%; height: 92.5%; }
 .cover-portrait {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 89%,
     5.8% 89%, 3% 86%, 1.4% 84%, .5% 82%, .1% 80%, 0 78%,
