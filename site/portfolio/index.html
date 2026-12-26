@@ -7,8 +7,8 @@
   <meta name="description" content="Selected work by Ramsey. Apps, design, sewing, and leatherwork.">
   <title>Hi, I’m Ramsey — Design Portfolio</title>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=ac44c89f">
-  <script src="deck.js?v=241600bf" defer></script>
+  <link rel="stylesheet" href="style.css?v=dd8f9b3c">
+  <script src="deck.js?v=bc71bfd0" defer></script>
 </head>
 <body>
   <div class="viewer">
@@ -77,8 +77,19 @@
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left"><img class="tidle-logo" src="assets/tidle/tidle-midnight.png" alt="" width="1024" height="1024" loading="lazy" draggable="false"><span>Tidle</span></h2>
 <button class="layer" id="notes-preview" aria-label="View the full Turn notes into tasks screenshot" aria-haspopup="dialog">
   <span class="notes-shot">
-    <img src="assets/tidle/01-Tidle-Notes.png" loading="lazy" width="1284" height="2778" alt="Tidle’s redesigned Notes editor with four to-dos" draggable="false">
+    <img src="assets/tidle/01-Tidle-Notes.png" loading="lazy" width="1284" height="2778" alt="Tidle’s Notes editor with three to-dos: Declutter desk for 10 minutes, Review meeting notes, and Pick up groceries" draggable="false">
     <svg viewBox="0 0 1284 2778" aria-hidden="true">
+      <!-- Keep the last typed frame, reduced-motion view, and gallery in sync. -->
+      <g id="notes-finished">
+        <rect x="166" y="1410" width="750" height="93" fill="#15141e"/>
+        <rect x="595" y="1332" width="6" height="72" rx="3" fill="#54a8ff"/>
+        <rect x="158" y="2394" width="966" height="76" fill="#252530"/>
+        <g text-anchor="middle" fill="#f6f5ff" font-size="40" font-family="system-ui, sans-serif">
+          <text x="278" y="2443">“groceries”</text>
+          <text x="642" y="2443">for</text>
+          <text x="1006" y="2443">and</text>
+        </g>
+      </g>
       <clipPath id="notes-lines"><rect x="166" y="1155" width="750" height="348"/></clipPath>
       <g clip-path="url(#notes-lines)">
         <g id="notes-typing">
@@ -321,7 +332,10 @@
   </dialog>
 <dialog id="gallery" aria-labelledby="gallery-title">
 <div class="dialog-heading"><h2 id="gallery-title">How Tidle works</h2><form method="dialog"><button class="quiet" id="close-gallery">Close</button></form></div>
-<div id="light-stage"><img id="big" aria-live="polite" draggable="false" alt=""></div>
+<div id="light-stage">
+  <img id="big" aria-live="polite" draggable="false" alt="">
+  <svg id="notes-full" viewBox="0 0 1284 2778" aria-hidden="true"><use href="#notes-finished"/></svg>
+</div>
 <nav class="transport" aria-label="Screenshot viewer"><button class="quiet step" id="back">Previous</button>
 <div class="progress"><span id="frame-count" aria-live="polite"></span><progress id="frame-prog" max="8" value="1" aria-label="Screenshot position"></progress></div>
 <button class="quiet step" id="forward">Next</button></nav></dialog>
