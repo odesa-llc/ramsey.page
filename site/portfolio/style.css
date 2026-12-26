@@ -304,7 +304,7 @@ dialog::backdrop { background: #161410bd; }
 #tidle-tasks .plot {
   --rise-duration: 560ms;
   --last-rise-delay: 305ms;
-  --note-start: calc(var(--last-rise-delay) + var(--rise-duration) + 135ms);
+  --note-start: calc(var(--last-rise-delay) + var(--rise-duration) + 75ms);
 }
 .task-column:nth-child(1) { --rise-delay: 80ms; }
 .task-column:nth-child(2) { --rise-delay: 155ms; }
@@ -319,14 +319,17 @@ dialog::backdrop { background: #161410bd; }
     animation: task-label 310ms ease-out calc(var(--rise-delay) + 165ms) backwards;
   }
   #canvas[data-motion] .task-note text {
-    animation: task-write 440ms linear var(--note-start) backwards;
+    animation: task-write 290ms linear var(--note-start) backwards;
   }
-  #canvas[data-motion] .task-note text + text { animation-delay: calc(var(--note-start) + 440ms); }
+  #canvas[data-motion] .task-note text + text {
+    animation-duration: 390ms;
+    animation-delay: calc(var(--note-start) + 290ms);
+  }
   #canvas[data-motion] .task-note path {
     stroke-dasharray: 1 1.1;
-    animation: task-mark 370ms ease-in-out calc(var(--note-start) + 880ms) backwards;
+    animation: task-mark 320ms ease-in-out calc(var(--note-start) + 680ms) backwards;
   }
-  #canvas[data-motion] .task-note .note-circle { animation-delay: calc(var(--note-start) + 1250ms); }
+  #canvas[data-motion] .task-note .note-circle { animation-delay: calc(var(--note-start) + 1000ms); }
 }
 @keyframes task-write {
   from { clip-path: inset(-15% 104% -15% -5%) fill-box; }
