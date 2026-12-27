@@ -32,6 +32,29 @@
     }
   }
 
+  function prepareCoverTitle() {
+    const title = document.querySelector(".cover-title");
+    const lines = Array.from(title.children);
+    // Keep a single readable heading and reserve each letter's final position.
+    title.setAttribute("aria-label", lines.map(line => line.textContent).join(" "));
+    let at = 90;
+    for (const line of lines) {
+      const text = line.textContent;
+      line.setAttribute("aria-hidden", "true");
+      line.replaceChildren(...Array.from(text, (letter, index) => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        // Pause after “Hi,” and keep the same pace across the line break.
+        const last = line === title.lastElementChild && index === text.length - 1;
+        const hold = last ? 210 : letter === "," ? 360 : 42;
+        span.style.setProperty("--at", at + "ms");
+        span.style.setProperty("--hold", hold + "ms");
+        at += hold;
+        return span;
+      }));
+    }
+  }
+
   function updateTyping(play) {
     if (!play) {
       typingAnimation?.cancel();
@@ -334,6 +357,7 @@
   }, { passive: true });
   stage.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
 
+  prepareCoverTitle();
   showFeature("capture");
   restore();
 })();

@@ -149,13 +149,38 @@ button:focus-visible, a:focus-visible {
 .rule { display: block; min-height: 1px; }
 /* Scale the whole cover collage together, keeping the laptop flush right.
    Round off the sleeve where the source photo ends at the left edge. */
-.cover-art { bottom: 0; left: 5.3%; width: 92.5%; height: 92.5%; }
+.cover-art { bottom: 0; left: 1.5%; width: 101.75%; height: 101.75%; }
 .cover-portrait {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 89%,
     5.8% 89%, 3% 86%, 1.4% 84%, .5% 82%, .1% 80%, 0 78%,
     .4% 75%, 1.4% 72%, 2.8% 69.5%, 4.7% 67%, 0 67%);
 }
-.cover-title { display: contents; }
+.cover-title { margin: 0; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Avoid flashing the complete heading while the deferred script loads.
+     If it fails, the original text still appears. */
+  @media (scripting: enabled) {
+    .cover-title .ink:not(:has(span)) { animation: cover-letter 1ms 1.5s backwards; }
+  }
+  #canvas[data-motion] .cover-title .ink span {
+    position: relative;
+    animation: cover-letter 1ms step-end var(--at) backwards;
+  }
+  #canvas[data-motion] .cover-title .ink span::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + .045em);
+    top: 50%;
+    width: .05em;
+    height: .8em;
+    transform: translateY(-50%);
+    background: currentColor;
+    opacity: 0;
+    animation: cover-caret var(--hold) var(--at);
+  }
+}
+@keyframes cover-letter { from { opacity: 0; } }
+@keyframes cover-caret { from, to { opacity: 1; } }
 .ink {
   display: block;
   margin: 0;
