@@ -263,14 +263,14 @@
 
   // Both feature groups link into the same eight-screen gallery.
   const screens = [
-    ["01-Tidle-Notes.png", "Turn notes into tasks"],
-    ["02-Tidle-Email.png", "Turn emails into tasks"],
-    ["03-Tidle-Board.png?v=0f58bed3", "Organize tasks by day"],
-    ["04-Tidle-Chats.png", "Turn chats into tasks"],
-    ["05-Tidle-Dictation.png", "Dictate your notes"],
-    ["06-Tidle-Priorities.png", "Prioritize your tasks"],
+    ["01-Tidle-Notes.png?v=95de2abe", "Turn notes into tasks"],
+    ["02-Tidle-Email.png?v=037439af", "Turn emails into tasks"],
+    ["03-Tidle-Board.png?v=ff71f0f0", "Organize tasks by day"],
+    ["04-Tidle-Chats.png?v=d492e8d1", "Turn chats into tasks"],
+    ["05-Tidle-Dictation.png?v=fd115815", "Dictate your notes"],
+    ["06-Tidle-Priorities.png?v=e4a0dc45", "Prioritize your tasks"],
     ["07-Tidle-Reminders.png", "Set reminders for any task"],
-    ["08-Tidle-Metrics.png", "Spot your busiest days"]
+    ["08-Tidle-Metrics.png?v=b7d9a148", "Spot your busiest days in Trends"]
   ].map(([file, title]) => ({ src: "assets/tidle/" + file, title }));
   const strip = document.querySelector("#tidle-screens .strip");
   const options = document.querySelectorAll("#tidle-screens [data-feature]");
