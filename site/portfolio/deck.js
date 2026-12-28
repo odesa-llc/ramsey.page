@@ -3,6 +3,7 @@
   const pages = Array.from(canvas.querySelectorAll(".page"));
   const bonus = document.querySelector("#bonus");
   const contents = document.querySelector("#contents");
+  const plans = document.querySelector("#plans");
   const gallery = document.querySelector("#gallery");
   const menuOpen = document.querySelector("#contents-open");
   const previous = document.querySelector("#previous");
@@ -107,6 +108,7 @@
   function go(index, { historyMode = "push", animate = true } = {}) {
     if (index < 0 || index >= pages.length || index === current) return;
     if (gallery.open) gallery.close();
+    if (plans.open) plans.close();
     const outgoing = pages[current];
     const incoming = pages[index];
     if (outgoing) {
@@ -183,7 +185,7 @@
   window.addEventListener("hashchange", restore);
 
   document.addEventListener("keydown", event => {
-    if (contents.open || gallery.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (contents.open || plans.open || gallery.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("input, textarea, select, [contenteditable='true']")) return;
     if (event.code === "Space" && event.target.closest("a, button")) return;
     let index;
@@ -203,7 +205,7 @@
   });
 
   document.querySelector(".stage").addEventListener("wheel", event => {
-    if (contents.open || gallery.open || event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 3) return;
+    if (contents.open || plans.open || gallery.open || event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 3) return;
     const primary = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
     if (!primary) return;
     event.preventDefault();
@@ -224,7 +226,7 @@
   }, { passive: false });
 
   canvas.addEventListener("touchstart", event => {
-    if (event.touches.length !== 1 || event.target.closest("a, button:not(.sheet):not(#notes-preview)")) {
+    if (event.touches.length !== 1 || event.target.closest("a, button:not(.sheet):not(#notes-preview):not(#plans-demo)")) {
       touchStart = null;
       return;
     }
@@ -262,6 +264,54 @@
   }
 
   // Both feature groups link into the same eight-screen gallery.
+  // Local Tidle+ prototype. No purchase or account connection.
+  const planForm = plans.querySelector("form");
+  const heading = plans.querySelector("h2");
+  const description = plans.querySelector("#plan-description");
+  const originalHeading = heading.textContent;
+  const limitMessage = description.textContent;
+  const choices = plans.querySelector("fieldset");
+  const summary = plans.querySelector(".summary");
+  const primary = plans.querySelector(".primary");
+  const secondary = plans.querySelector(".secondary");
+
+  function showPlan(preview) {
+    const selected = choices.querySelector("input:checked");
+    const option = selected.closest("label");
+    heading.textContent = preview ? selected.value + " plan preview" : originalHeading;
+    description.textContent = preview
+      ? "Tidle+ includes 300 AI captures each month across all your workspaces."
+      : limitMessage;
+    choices.hidden = preview;
+    summary.hidden = !preview;
+    summary.querySelector("strong").textContent = option.querySelector(".price").textContent;
+    summary.querySelector("p").textContent = option.querySelector(".detail").textContent
+      + (option.querySelector("small") ? " · Save $12 a year" : "");
+    primary.textContent = preview ? "Done" : "Preview " + selected.value.toLowerCase() + " plan";
+    secondary.textContent = preview ? "Compare plans" : "Not now";
+  }
+
+  document.querySelector("#plans-demo").addEventListener("click", () => {
+    planForm.reset();
+    showPlan(false);
+    plans.showModal();
+    plans.scrollTop = 0;
+  });
+  choices.addEventListener("change", () => showPlan(false));
+  primary.addEventListener("click", () => {
+    if (choices.hidden) return plans.close();
+    showPlan(true);
+    heading.focus();
+  });
+  secondary.addEventListener("click", () => {
+    if (!choices.hidden) return plans.close();
+    showPlan(false);
+    choices.querySelector("input:checked").focus();
+  });
+  plans.addEventListener("click", event => {
+    if (event.target === plans) plans.close();
+  });
+
   const screens = [
     ["01-Tidle-Notes.png?v=95de2abe", "Turn notes into tasks"],
     ["02-Tidle-Email.png?v=037439af", "Turn emails into tasks"],
