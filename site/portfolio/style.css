@@ -451,7 +451,7 @@ dialog::backdrop { background: #161410bd; }
 .profile { display:flex; flex-direction:column; align-items:flex-start; }
 .pwc-chip, .profile .schools { display:inline-flex; height:1.26em; border-radius:.4em; background:#e2e1de; align-items:center; flex-shrink:0; }
 .pwc-chip { width:2.33em; vertical-align:-.275em; justify-content:center; overflow:hidden; }
-.pwc-chip img { display:block; width:1.61em; transform:translate(.04em,-.14em); }
+.pwc-chip img { display:block; width:1.771em; transform:translate(.044em,-.154em); }
 .school-link { white-space:nowrap; }
 .profile .schools { gap:.27em; padding:0 .4em; color:#726e69; vertical-align:-.11em; text-decoration:none; white-space:nowrap; flex-wrap:nowrap; position:relative; line-height:0; }
 .schools::after { content:""; position:absolute; inset:-.26em -.12em; }
