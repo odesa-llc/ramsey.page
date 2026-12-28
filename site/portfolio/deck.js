@@ -263,7 +263,6 @@
     });
   }
 
-  // Both feature groups link into the same eight-screen gallery.
   // Local Tidle+ prototype. No purchase or account connection.
   const planForm = plans.querySelector("form");
   const heading = plans.querySelector("h2");
@@ -271,9 +270,9 @@
   const originalHeading = heading.textContent;
   const limitMessage = description.textContent;
   const choices = plans.querySelector("fieldset");
-  const summary = plans.querySelector(".summary");
-  const primary = plans.querySelector(".primary");
-  const secondary = plans.querySelector(".secondary");
+  const summary = plans.querySelector(".plus-summary");
+  const primary = plans.querySelector(".plus-primary");
+  const secondary = plans.querySelector(".plus-secondary");
 
   function showPlan(preview) {
     const selected = choices.querySelector("input:checked");
@@ -284,8 +283,8 @@
       : limitMessage;
     choices.hidden = preview;
     summary.hidden = !preview;
-    summary.querySelector("strong").textContent = option.querySelector(".price").textContent;
-    summary.querySelector("p").textContent = option.querySelector(".detail").textContent
+    summary.querySelector("strong").textContent = option.querySelector(".plus-price").textContent;
+    summary.querySelector("p").textContent = option.querySelector(".plus-detail").textContent
       + (option.querySelector("small") ? " · Save $12 a year" : "");
     primary.textContent = preview ? "Done" : "Preview " + selected.value.toLowerCase() + " plan";
     secondary.textContent = preview ? "Compare plans" : "Not now";
@@ -312,6 +311,7 @@
     if (event.target === plans) plans.close();
   });
 
+  // Both feature groups link into the same eight-screen gallery.
   const screens = [
     ["01-Tidle-Notes.png?v=95de2abe", "Turn notes into tasks"],
     ["02-Tidle-Email.png?v=037439af", "Turn emails into tasks"],
