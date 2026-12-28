@@ -543,7 +543,6 @@ dialog::backdrop { background: #161410bd; }
   background: radial-gradient(ellipse at 92% -20%, #9489ff38, transparent 48%);
 }
 #plans header { display: flex; align-items: center; gap: 9px; font-size: 23px; font-weight: 650; letter-spacing: -.04em; }
-#plans .plus-sign { color: var(--tidle-accent); }
 #plans button {
   display: grid;
   place-items: center;
