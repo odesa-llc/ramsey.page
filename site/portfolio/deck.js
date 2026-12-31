@@ -3,6 +3,7 @@
   const pages = Array.from(canvas.querySelectorAll(".page"));
   const bonus = document.querySelector("#bonus");
   const contents = document.querySelector("#contents");
+  const siteDialog = document.querySelector("#site-dialog");
   const plans = document.querySelector("#plans");
   const gallery = document.querySelector("#gallery");
   const menuOpen = document.querySelector("#contents-open");
@@ -96,6 +97,7 @@
     motion.setAttribute("aria-label", action);
     motion.title = action;
     stillOrLoop(page, canPlay && wantsMotion && !document.hidden);
+    signup.setActive(page.id === "tidle-waitlist", wantsMotion);
     updateTyping(page.id === "tidle" && wantsMotion && !reduced.matches);
   }
 
@@ -109,6 +111,7 @@
     if (index < 0 || index >= pages.length || index === current) return;
     if (gallery.open) gallery.close();
     if (plans.open) plans.close();
+    if (siteDialog.open) siteDialog.close();
     const outgoing = pages[current];
     const incoming = pages[index];
     if (outgoing) {
@@ -153,7 +156,11 @@
 
   previous.addEventListener("click", () => go(current - 1));
   next.addEventListener("click", () => go(current + 1));
-  menuOpen.addEventListener("click", () => contents.showModal());
+  menuOpen.addEventListener("click", () => {
+    contents.showModal();
+    signup.sync();
+  });
+  contents.addEventListener("close", () => signup.sync());
   contents.addEventListener("click", event => {
     if (event.target === contents) {
       const rect = contents.getBoundingClientRect();
@@ -185,7 +192,7 @@
   window.addEventListener("hashchange", restore);
 
   document.addEventListener("keydown", event => {
-    if (contents.open || plans.open || gallery.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (contents.open || plans.open || siteDialog.open || gallery.open || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target.closest("input, textarea, select, [contenteditable='true']")) return;
     if (event.code === "Space" && event.target.closest("a, button")) return;
     let index;
@@ -205,7 +212,7 @@
   });
 
   document.querySelector(".stage").addEventListener("wheel", event => {
-    if (contents.open || plans.open || gallery.open || event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 3) return;
+    if (contents.open || plans.open || siteDialog.open || gallery.open || event.ctrlKey || document.documentElement.scrollHeight > innerHeight + 3) return;
     const primary = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
     if (!primary) return;
     event.preventDefault();
@@ -310,6 +317,253 @@
   plans.addEventListener("click", event => {
     if (event.target === plans) plans.close();
   });
+
+  // This is a local demonstration. Reactions stay in the deck.
+  const pile = document.querySelector(".resolutions");
+  const papers = Array.from(pile.querySelectorAll(".resolution"));
+  const cheer = document.querySelector("#cheer");
+  const stack = [...papers];
+  function bringForward(paper) {
+    if (stack.at(-1) === paper) return;
+    stack.at(-1).classList.remove("front");
+    stack.splice(stack.indexOf(paper), 1);
+    stack.push(paper);
+    paper.classList.add("front");
+    stack.forEach((note, index) => note.style.setProperty("--stack", index + 1));
+  }
+  for (const paper of papers) {
+    paper.setAttribute("aria-label", "Rooting for you, " + paper.textContent);
+    paper.append(cheer.content.cloneNode(true));
+    let drag;
+    let moved = false;
+    paper.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      moved = false;
+      paper.setPointerCapture(event.pointerId);
+      drag = {
+        x: event.clientX, y: event.clientY,
+        left: paper.offsetLeft, top: paper.offsetTop
+      };
+      bringForward(paper);
+    });
+    paper.addEventListener("pointermove", event => {
+      if (!drag || !paper.hasPointerCapture(event.pointerId)) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      moved = true;
+      paper.classList.add("dragging");
+      const x = (drag.left + dx) / pile.clientWidth * 100;
+      const y = (drag.top + dy) / pile.clientHeight * 100;
+      paper.style.left = Math.max(14, Math.min(86, x)) + "%";
+      paper.style.top = Math.max(20, Math.min(80, y)) + "%";
+    });
+    paper.addEventListener("lostpointercapture", () => {
+      drag = null;
+      paper.classList.remove("dragging");
+    });
+    paper.addEventListener("click", event => {
+      if (moved && event.detail) return;
+      if (!event.detail) bringForward(paper);
+      paper.setAttribute("aria-pressed", paper.getAttribute("aria-pressed") !== "true");
+    });
+  }
+  document.querySelector("#shuffle-notes").addEventListener("click", () => {
+    // Rotate the stack so every shuffle reveals a different resolution.
+    const shift = 1 + Math.floor(Math.random() * (papers.length - 1));
+    for (const paper of papers) {
+      paper.style.removeProperty("left");
+      paper.style.removeProperty("top");
+      paper.style.removeProperty("--stack");
+      paper.dataset.spot = (Number(paper.dataset.spot) + shift) % papers.length;
+      paper.classList.toggle("front", paper.dataset.spot === "0");
+    }
+    stack.sort((a, b) => b.dataset.spot - a.dataset.spot);
+  });
+
+  // Only the separate “Visit the waitlist” link leaves the portfolio.
+  const art = document.querySelector(".site-art");
+  const siteWindow = art.querySelector(".site-window");
+  const expand = document.querySelector("#expand-site");
+  expand.addEventListener("click", () => {
+    siteWindow.removeAttribute("data-entering");
+    siteDialog.append(siteWindow);
+    siteDialog.showModal();
+  });
+  siteDialog.addEventListener("close", () => art.append(siteWindow));
+  siteDialog.addEventListener("click", event => {
+    if (event.target === siteDialog) siteDialog.close();
+  });
+
+  // One clock keeps the pointer, typing and paper in sync through pause and zoom.
+  const signup = (() => {
+    const scene = siteWindow.querySelector(".signup-scene");
+    const sheet = scene.querySelector(".signup-sheet");
+    const paper = scene.querySelector(".draft-note");
+    const words = scene.querySelector(".draft-words");
+    const count = scene.querySelector(".draft-count");
+    const email = scene.querySelector(".sample-email span");
+    const post = scene.querySelector(".sample-post");
+    const pointer = scene.querySelector(".demo-pointer");
+    const ring = scene.querySelector(".demo-click");
+    const toast = scene.querySelector(".signup-toast");
+    const add = siteWindow.querySelector(".site-add");
+    const controls = document.querySelectorAll(".playback");
+    const board = [pile, add, siteWindow.querySelector("#shuffle-notes")];
+    const goal = pile.querySelector(".lemon").firstChild.textContent;
+    const duration = 9650;
+    let active = false;
+    let autoPlayEnabled;
+    let running = false;
+    let elapsed = 0;
+    let previousTime;
+    let request;
+
+    // Coordinates are percentages of the page below the browser toolbar.
+    const path = [
+      [630, 85, 67], [1630, 53, 92], [1930, 53, 92], [2610, 35, 24],
+      [3920, 35, 24], [4570, 38, 65], [5700, 38, 65], [6230, 57, 78],
+      [6630, 57, 78], [7600, 82, 71]
+    ];
+    function coverBoard(covered) {
+      if (pile.inert === covered) return;
+      for (const element of board) element.inert = covered;
+    }
+
+    function draw(ms) {
+      function ease(from, to) {
+        const t = Math.max(0, Math.min(1, (ms - from) / (to - from)));
+        return t * t * (3 - 2 * t);
+      }
+      const press = at => ease(at - 85, at) - ease(at, at + 140);
+      let [start, x, y] = path[0];
+      for (const [end, nextX, nextY] of path.slice(1)) {
+        const progress = ease(start, end);
+        x += (nextX - x) * progress;
+        y += (nextY - y) * progress - Math.sin(progress * Math.PI) * 2.4;
+        if (ms < end) break;
+        start = end;
+      }
+      pointer.style.left = ring.style.left = x + "%";
+      pointer.style.top = ring.style.top = y + "%";
+      const clicked = ms < 4000 ? 1760 : ms < 5500 ? 4660 : 6380;
+      const pulse = ease(clicked, clicked + 350);
+      pointer.style.opacity = ease(620, 920) - ease(2600, 2830) + ease(3850, 4100)
+        - ease(4760, 5000) + ease(5650, 5860) - ease(7110, 7670);
+      pointer.style.scale = 1 - .21 * press(clicked);
+      ring.style.opacity = ms >= clicked ? .95 * (1 - pulse) : 0;
+      ring.style.scale = .2 + pulse;
+      add.style.scale = 1 - .07 * press(1760);
+      post.style.scale = 1 - .05 * press(6380);
+
+      const open = ease(1860, 2150);
+      const drop = ease(6770, 7510);
+      siteWindow.toggleAttribute("data-before", ms < 6570);
+      siteWindow.toggleAttribute("data-landing", ms >= 6570 && ms < 7500);
+      coverBoard(ms >= 1860 && ms < 7510);
+      sheet.style.opacity = open - ease(6730, 7150);
+      const length = [2770,2860,2960,3090,3220,3320,3420,3560,3680,3790].filter(at => at <= ms).length;
+      if (words.textContent.length !== length || !count.textContent) {
+        words.textContent = goal.slice(0, length);
+        count.textContent = length + " / 100";
+      }
+      words.classList.toggle("typing", ms >= 2490 && ms < 4580);
+      const address = "alex@example.com".slice(0, Math.max(0, Math.floor((ms - 4740) / 54)));
+      if (email.textContent !== address) email.textContent = address;
+      email.classList.toggle("typing", ms >= 4620 && ms < 6320);
+
+      // The writing sheet shrinks into the top slot of the six-note pile.
+      paper.style.opacity = open - ease(7430, 7590);
+      paper.style.top = 26.5 + 32.3 * drop + 4 * (1 - open) + "%";
+      paper.style.left = 50 - .28 * drop + 3.8 * Math.sin(Math.PI * drop) + "%";
+      paper.style.width = 42 - 23.76 * drop + "%";
+      paper.style.height = 40.5 - 11.7 * drop + "%";
+      paper.style.rotate = -7 * drop - 4.5 * Math.sin(Math.PI * drop) + "deg";
+      paper.firstElementChild.style.opacity = 1 - ease(6750, 7010);
+      count.style.opacity = .61 * (1 - ease(6750, 7010));
+      words.style.left = 9 + 41 * drop + "%";
+      words.style.translate = (-50 * drop) + "% -50%";
+      words.style.fontSize = 4.95 - 2.04 * drop + "cqw";
+      const saved = ease(7550, 7830) - ease(9160, 9480);
+      toast.style.opacity = saved;
+      toast.style.transform = "translateY(" + (1 - saved) * 24 + "%)";
+      add.style.opacity = 1 - saved;
+    }
+
+    function tick(now) {
+      elapsed += now - (previousTime ?? now);
+      previousTime = now;
+      if (elapsed >= duration) return finish();
+      draw(elapsed);
+      request = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(request);
+      previousTime = null;
+      const action = running ? "Pause" : elapsed === duration ? "Replay" : elapsed ? "Resume" : "Play";
+      for (const control of controls) {
+        control.dataset.action = action.toLowerCase();
+        control.setAttribute("aria-label", action + " signup demo");
+        control.querySelector("span").textContent = action + " demo";
+      }
+      if (running && active && !contents.open && !document.hidden) request = requestAnimationFrame(tick);
+    }
+
+    function finish() {
+      running = false;
+      elapsed = duration;
+      scene.hidden = true;
+      coverBoard(false);
+      siteWindow.removeAttribute("data-before");
+      siteWindow.removeAttribute("data-landing");
+      add.style.removeProperty("scale");
+      add.style.removeProperty("opacity");
+      sync();
+    }
+
+    function start(at = 0) {
+      elapsed = at;
+      running = true;
+      scene.hidden = false;
+      siteWindow.setAttribute("data-starting", "");
+      papers.forEach((note, i) => {
+        note.removeAttribute("style");
+        note.dataset.spot = papers.length - i - 1;
+        note.classList.toggle("front", i === papers.length - 1);
+      });
+      stack.splice(0, stack.length, ...papers);
+      draw(at);
+      void pile.offsetWidth;
+      siteWindow.removeAttribute("data-starting");
+      sync();
+    }
+
+    function setActive(visible, autoplay) {
+      if (active === visible && autoPlayEnabled === autoplay) return sync();
+      autoPlayEnabled = autoplay;
+      active = visible;
+      siteWindow.toggleAttribute("data-entering", active && autoplay);
+      finish();
+      elapsed = 0;
+      if (active && autoplay) start();
+      else sync();
+    }
+    for (const control of controls) {
+      control.addEventListener("click", () => {
+        if (scene.hidden) return start();
+        running = !running;
+        sync();
+      });
+    }
+    add.addEventListener("click", () => start(1760));
+    function interact(event) {
+      if (!scene.hidden && event.target.closest(".resolution, #shuffle-notes")) finish();
+    }
+    siteWindow.addEventListener("pointerdown", interact, true);
+    siteWindow.addEventListener("focusin", interact);
+    return { setActive, sync };
+  })();
 
   // Both feature groups link into the same eight-screen gallery.
   const screens = [
