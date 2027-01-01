@@ -99,6 +99,16 @@ button:focus-visible, a:focus-visible {
 
 .layer { position: absolute; }
 .art { object-fit: fill; border: 0; user-select: none; }
+/* The still stays in place until the first frame plays, including when
+   reduced motion or browser settings prevent playback. */
+.loop > img:first-child, .loop > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.loop > video { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.loop > video[data-playing] { opacity: 1; }
 /* The Notes cutout continues the cropped bag past the left and lower edges.
    Its origin and rotation match the print artwork in both motion states. */
 .zip-photo {
@@ -107,7 +117,6 @@ button:focus-visible, a:focus-visible {
   width: 20.9722%;
   height: 28.5247%;
 }
-.zip-photo .zip-print { display: block; width: 100%; height: 100%; }
 .zip-photo .zip-cutout {
   left: -5.8%;
   top: 3.81%;
@@ -120,13 +129,10 @@ button:focus-visible, a:focus-visible {
               linear-gradient(to top, black 6%, transparent 20%);
   pointer-events: none;
 }
-.zip-photo .zip-print[src$=".gif"] + .zip-cutout { width: 128.13%; }
+.zip-photo video[data-playing] + .zip-cutout { width: 128.13%; }
 /* Center the chain's peak over the clasp and crop the extra width at the edges. */
 .chain-photo { overflow: hidden; }
-.chain-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.chain-photo :is(img, video) {
   transform-origin: 50% 63%;
   transform: skewX(-1.6deg) scaleX(1.06);
 }
@@ -147,9 +153,16 @@ button:focus-visible, a:focus-visible {
   mask-image: linear-gradient(black 54%, transparent 85%);
 }
 .rule { display: block; min-height: 1px; }
-/* Scale the whole cover collage together, keeping the laptop flush right.
-   Round off the sleeve where the source photo ends at the left edge. */
-.cover-art { bottom: 0; left: 1.5%; width: 101.75%; height: 101.75%; }
+/* Keep the laptop on the bottom edge as the portrait and all seven figures scale. */
+.cover-art {
+  bottom: 0; left: 1.5%; width: 101.75%; height: 101.75%;
+  transform: scale(.9);
+  transform-origin: center bottom;
+}
+.cover-composite, .cover-portrait {
+  left: -.1704%; top: 22.8382%; width: 105.57%; height: 77.3891%;
+}
+/* Round off the original sleeve in the layered fallback. */
 .cover-portrait {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 89%,
     5.8% 89%, 3% 86%, 1.4% 84%, .5% 82%, .1% 80%, 0 78%,

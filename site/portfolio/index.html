@@ -8,8 +8,8 @@
   <title>Hi, I’m Ramsey — Design Portfolio</title>
   <link rel="preload" href="fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=c60de773">
-  <script src="deck.js?v=b22b7667" defer></script>
+  <link rel="stylesheet" href="style.css?v=2cde7aec">
+  <script src="deck.js?v=454c870b" defer></script>
 </head>
 <body>
   <div class="viewer">
@@ -32,6 +32,14 @@
       <div class="canvas" id="canvas">
         <article id="cover" class="page" aria-label="1 of 12. Hi, I’m Ramsey" aria-roledescription="slide" style="--paper:rgb(238 236 230)">
 <div class="layer cover-art">
+<img class="art layer cover-composite" src="assets/cover.webp?v=b03d2b7d" width="974" height="952" alt="Ramsey working on a laptop" loading="lazy" fetchpriority="high" draggable="false">
+<script>
+  // Choose before the first layout, even if the deferred navigation script is slow.
+  if (location.hash && location.hash !== "#cover") document.getElementById("cover").hidden = true;
+  else document.querySelector(".cover-composite").loading = "eager";
+</script>
+<!-- Keep the original layers available if the composite fails to load. -->
+<template id="cover-layers">
 <img class="art layer" src="assets/CoverPortfolio_figure4.png" alt="" style="left:32.9482%;top:41.0944%;width:5.8064%;height:11.2453%" decoding="async" draggable="false">
 <img class="art layer" src="assets/CoverV2_figure1.png" alt="" style="left:6.0297%;top:58.8556%;width:15.0667%;height:15.5261%" decoding="async" draggable="false">
 <img class="art layer" src="assets/CoverV2_figure2.png" alt="" style="left:13.1852%;top:49.7834%;width:11.4159%;height:12.4232%" decoding="async" draggable="false">
@@ -44,8 +52,9 @@
 <img class="art layer" src="assets/CoverV2_num5.png" alt="" style="left:83.4239%;top:48.1282%;width:1.4374%;height:2.1092%" decoding="async" draggable="false">
 <img class="art layer" src="assets/CoverV2_figure6.png" alt="" style="left:83.1481%;top:53.3014%;width:7.0024%;height:13.4546%" decoding="async" draggable="false">
 <img class="art layer" src="assets/CoverV2_num6.png" alt="" style="left:84.7894%;top:52.4523%;width:1.4499%;height:1.3238%" decoding="async" draggable="false">
-<img class="art layer cover-portrait" src="assets/CoverV2_portrait.png?v=14ecf2f7" alt="Ramsey working on a laptop" style="left:-0.1704%;top:22.8382%;width:105.5700%;height:77.3891%" decoding="async" draggable="false">
+<img class="art layer cover-portrait" src="assets/CoverV2_portrait.png?v=14ecf2f7" alt="Ramsey working on a laptop" decoding="async" draggable="false">
 <img class="art layer" src="assets/CoverPortfolio_num4left.png" alt="" style="left:33.2889%;top:40.2000%;width:1.5529%;height:1.4685%" decoding="async" draggable="false">
+</template>
 </div>
 <h1 class="cover-title"><span class="ink layer" style="left:5.2778%;top:4.8958%;width:37.7778%;height:7.8117%;--text-size:8.61111cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left;word-spacing:-0.12em">Hi, I’m</span><span class="ink layer" style="left:5.2778%;top:11.0417%;width:37.5022%;height:7.8117%;--text-size:8.61111cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Ramsey</span></h1>
 <p class="cover-label layer">DESIGN PORTFOLIO</p>
@@ -55,9 +64,9 @@
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:8.88889cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Selected works</h2>
 <img class="art layer" src="assets/p2_i3.jpg" alt="Ramsey using a laptop on a train" style="left:6.1111%;top:17.2917%;width:42.6389%;height:37.3942%" loading="lazy" decoding="async" draggable="false">
 <div class="profile layer">
-  <p class="intro">With a background in consulting at <a class="pwc-chip" href="https://www.pwc.com/us/en/services/consulting.html" target="_blank" rel="noopener noreferrer" aria-label="PwC US Consulting Advisory Services (opens in a new tab)" title="PwC US Consulting Advisory Services"><img src="assets/pwc.svg" alt="PwC"></a>, I’m now pursuing a double degree in product management and design <span class="school-link">at <a class="schools" href="https://www.skema.edu/en/programmes/msc-product-management-ux-design" target="_blank" rel="noopener noreferrer" aria-label="SKEMA × POLIMI, MSc Product Management and UX Design (opens in a new tab)" title="View the SKEMA × POLIMI programme"><svg class="emb-mark" viewBox="0 0 124.4317 150.3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <p class="intro">With a background in consulting at <a class="pwc-chip" href="https://www.pwc.com/us/en/services/consulting.html" target="_blank" rel="noopener noreferrer" aria-label="PwC US Consulting Advisory Services (opens in a new tab)" title="PwC US Consulting Advisory Services"><img src="assets/pwc.svg" loading="lazy" alt="PwC"></a>, I’m now pursuing a double degree in product management and design <span class="school-link">at <a class="schools" href="https://www.skema.edu/en/programmes/msc-product-management-ux-design" target="_blank" rel="noopener noreferrer" aria-label="SKEMA × POLIMI, MSc Product Management and UX Design (opens in a new tab)" title="View the SKEMA × POLIMI programme"><svg class="emb-mark" viewBox="0 0 124.4317 150.3" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M15.0572 31.0317V14.4775H123.2923V0.0H0.0V45.5094H109.3433C108.5382 90.2974,73.9306 123.254,62.2203 132.9066C52.0069 124.4907,24.4738 98.3168,16.9693 62.0555H1.6096C11.2974 117.2006,62.2203 150.3,62.2203 150.3C62.2203 150.3,124.4317 109.9504,124.4317 43.9168V31.0317H15.0572Z"/>
-    </svg><svg class="m-word" aria-label="SKEMA" role="img" viewBox="0 0 156.092 28.6169" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.6528 0C15.855 0 22.3494 1.26215 24.6831 7.65479H18.928C17.9084 6.11923 15.7328 4.50256 11.6478 4.4333C8.06779 4.49895 6.18275 5.76354 6.18266 7.73229C6.18266 9.599 7.77727 10.688 10.6936 11.0383C12.4044 11.1938 13.6879 11.3494 15.5547 11.5438C21.0378 12.0492 25.315 14.2666 25.315 20.0219C25.315 25.0002 21.3876 28.6169 13.5713 28.6169C4.58857 28.6169 1.04994 24.0276 0 20.0997H5.56063C6.29966 21.85 8.51604 24.1836 13.5713 24.1836C17.7711 24.1836 19.9875 22.589 19.9875 20.372C19.9875 17.7274 18.0434 16.872 15.2046 16.5217L10.3051 16.0166C4.82209 15.5112 0.894006 12.8273 0.893955 7.88799C0.893955 1.5523 7.68778 2.01064e-05 11.6528 0Z"/><path d="M36.2897 0.49846V12.905L50.5218 0.49846H57.5213L42.0835 13.9164L58.1824 28.1114H50.9107L36.2897 15.4716V28.1114H31.0785V0.49846H36.2897Z"/><path d="M84.7704 0.49846V5.00996H66.9015V11.3103H83.2731V15.8605H66.9015V23.4833H85.6059V28.1114H61.6906V0.49846H84.7704Z"/><path d="M99.1409 0.49846L107.384 20.6056L115.667 0.49846H123.173V28.1114H118.117V5.47636L108.862 28.1114H105.324L96.1463 5.67117V28.1114H91.3246V0.49846H99.1409Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M156.092 25.3764V28.1114H151.764L149.236 22.4331H135.315L132.787 28.1114H127.537L139.942 0.49846H144.881L156.092 25.3764ZM137.298 17.9216H147.253L142.275 6.76038L137.298 17.9216Z"/></svg><span aria-hidden="true">×</span><span class="polimi"><img src="assets/polimi.png" alt=""></span></a>.</span></p>
+    </svg><svg class="m-word" aria-label="SKEMA" role="img" viewBox="0 0 156.092 28.6169" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.6528 0C15.855 0 22.3494 1.26215 24.6831 7.65479H18.928C17.9084 6.11923 15.7328 4.50256 11.6478 4.4333C8.06779 4.49895 6.18275 5.76354 6.18266 7.73229C6.18266 9.599 7.77727 10.688 10.6936 11.0383C12.4044 11.1938 13.6879 11.3494 15.5547 11.5438C21.0378 12.0492 25.315 14.2666 25.315 20.0219C25.315 25.0002 21.3876 28.6169 13.5713 28.6169C4.58857 28.6169 1.04994 24.0276 0 20.0997H5.56063C6.29966 21.85 8.51604 24.1836 13.5713 24.1836C17.7711 24.1836 19.9875 22.589 19.9875 20.372C19.9875 17.7274 18.0434 16.872 15.2046 16.5217L10.3051 16.0166C4.82209 15.5112 0.894006 12.8273 0.893955 7.88799C0.893955 1.5523 7.68778 2.01064e-05 11.6528 0Z"/><path d="M36.2897 0.49846V12.905L50.5218 0.49846H57.5213L42.0835 13.9164L58.1824 28.1114H50.9107L36.2897 15.4716V28.1114H31.0785V0.49846H36.2897Z"/><path d="M84.7704 0.49846V5.00996H66.9015V11.3103H83.2731V15.8605H66.9015V23.4833H85.6059V28.1114H61.6906V0.49846H84.7704Z"/><path d="M99.1409 0.49846L107.384 20.6056L115.667 0.49846H123.173V28.1114H118.117V5.47636L108.862 28.1114H105.324L96.1463 5.67117V28.1114H91.3246V0.49846H99.1409Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M156.092 25.3764V28.1114H151.764L149.236 22.4331H135.315L132.787 28.1114H127.537L139.942 0.49846H144.881L156.092 25.3764ZM137.298 17.9216H147.253L142.275 6.76038L137.298 17.9216Z"/></svg><span aria-hidden="true">×</span><span class="polimi"><img src="assets/polimi.png" loading="lazy" alt=""></span></a>.</span></p>
   <p class="work">I research and design apps, build them with AI, and track usage after launch.</p>
 </div>
 <nav class="project-groups" aria-label="Projects and hobbies">
@@ -66,18 +75,18 @@
   <a href="#splitwise"><span>08</span><strong>Splitwise</strong><span>Redesign concept</span></a>
   <a href="#odesa"><span>09</span><strong>Odesa</strong><span>Sewing plan app</span></a>
   <h3>Hobbies</h3>
-  <a href="#handbags"><span>10</span><strong>Handbags</strong><span>Leatherwork</span></a>
-  <a href="#beanies"><span>11</span><strong>Beanies</strong><span>Textiles</span></a>
+  <a href="#handbags"><span>10</span><strong>Handbags</strong></a>
+  <a href="#beanies"><span>11</span><strong>Beanies</strong></a>
 </nav>
 <span class="rule layer" aria-hidden="true" style="left:6.1111%;top:92.6042%;width:87.7778%;height:0.1042%;background:rgb(199 192 180)"></span>
 <p class="ink layer" style="left:84.7222%;top:94.3750%;width:9.1667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:right">02</p>
 </article>
 <article id="tidle" class="page" aria-label="3 of 12. Tidle" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
 <p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">MOBILE AND WEB APP</p>
-<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left"><img class="tidle-logo" src="assets/tidle/tidle-midnight.png" alt="" width="1024" height="1024" loading="lazy" draggable="false"><span>Tidle</span></h2>
+<h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left"><img class="tidle-logo" src="assets/tidle/tidle-midnight.webp?v=771cfccd" data-fallback="assets/tidle/tidle-midnight.png" alt="" width="1024" height="1024" loading="lazy" draggable="false"><span>Tidle</span></h2>
 <button class="layer" id="notes-preview" aria-label="View the full Turn notes into tasks screenshot" aria-haspopup="dialog">
   <span class="notes-shot">
-    <img src="assets/tidle/01-Tidle-Notes.png?v=95de2abe" loading="lazy" width="1284" height="2778" alt="Tidle’s Notes editor with four tasks and controls for dictation, camera, priority, date, reminders, repeat, and checklists" draggable="false">
+    <img src="assets/tidle/01-Tidle-Notes.webp?v=f8149aa5" data-fallback="assets/tidle/01-Tidle-Notes.png" loading="lazy" width="1284" height="2778" alt="Tidle’s Notes editor with four tasks and controls for dictation, camera, priority, date, reminders, repeat, and checklists" draggable="false">
     <svg viewBox="0 0 1284 2778" aria-hidden="true">
       <!-- Keep the last typed frame, reduced-motion view, and gallery in sync. -->
       <g id="notes-finished">
@@ -242,9 +251,9 @@
         <svg viewBox="0 0 632 440" aria-hidden="true">
           <path fill="none" stroke="#9489ff" stroke-width="31" d="M-45 60C102 -35 173 119 330 5S517 152 695 38M-54 111C95 12 183 166 340 51S524 200 695 91M-66 169C90 61 182 218 350 98S537 243 695 147"/>
         </svg>
-        <img class="limit-shot" width="816" height="706" src="assets/tidle/plus-notice.png?v=5f07b7c7" loading="lazy"
+        <img class="limit-shot" width="816" height="706" src="assets/tidle/plus-notice.webp?v=1b660c5f" data-fallback="assets/tidle/plus-notice.png?v=5f07b7c7" loading="lazy"
           alt="Notes stays editable when the monthly AI allowance runs out. An Upgrade link appears beside the reset date.">
-        <img class="plans-shot" width="816" height="1042" src="assets/tidle/plus-plans.png?v=48798323" loading="lazy"
+        <img class="plans-shot" width="816" height="1042" src="assets/tidle/plus-plans.webp?v=c25f3f0b" data-fallback="assets/tidle/plus-plans.png?v=48798323" loading="lazy"
           alt="Tidle+ offers 300 AI captures per month for $59.88 a year or $5.99 a month.">
       </span>
       <span class="demo-link">Try the pricing prototype <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.85"/></svg></span>
@@ -279,7 +288,7 @@
         </div>
         <div class="site-page">
           <div class="site-bar">
-            <img class="site-logo" alt="Tidle" src="assets/tidle/waitlist/wordmark.svg" draggable="false">
+            <img class="site-logo" alt="Tidle" src="assets/tidle/waitlist/wordmark.svg" loading="lazy" draggable="false">
             <button type="button" id="shuffle-notes">
               <svg viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M1 4h2c6 0 6 10 12 10h3m-3-3 3 3-3 3M1 14h2c2 0 3-1 4.5-3M11 7c1.5-2 2-3 4-3h3m-3-3 3 3-3 3"/>
@@ -358,7 +367,10 @@
 <article id="splitwise" class="page" aria-label="8 of 12. Splitwise" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
 <p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">APP REDESIGN CONCEPT</p>
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Splitwise</h2>
-<img class="art layer" src="assets/p6_i3.jpg" data-still="assets/p6_i3.jpg" data-loop="assets/splitwise.gif" alt="Splitwise’s redesigned cards and landing page" style="left:6.1111%;top:17.2917%;width:87.7778%;height:43.1574%" loading="lazy" decoding="async" draggable="false">
+<div class="layer loop" style="left:6.1111%;top:17.2917%;width:87.7778%;height:43.1574%">
+  <img class="art" src="assets/p6_i3.jpg" alt="Splitwise’s redesigned cards and landing page" loading="lazy" decoding="async" draggable="false">
+  <video src="assets/splitwise.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+</div>
 <p class="ink layer" style="left:6.1111%;top:61.8750%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">DESIGN SYSTEM / CARD ARTWORK</p>
 <p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">Taking turns picking up the bill</p>
 <p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I took cues from jazz to bring a sense of give and take to settling up with friends. I used shifts in color and motion to bring that idea into the app.</p>
@@ -369,7 +381,10 @@
 <p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">MOBILE AND WEB APP</p>
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Odesa</h2>
 <img class="art layer" src="assets/p7_i3.jpg" alt="Odesa’s visual identity" style="left:6.1111%;top:17.2917%;width:28.6091%;height:40.3534%" loading="lazy" decoding="async" draggable="false">
-<img class="art layer" src="assets/p7_i4.jpg" data-still="assets/p7_i4.jpg" data-loop="assets/odesa.gif" alt="Odesa turns reference photos into a handbag sewing plan" style="left:34.7202%;top:17.2917%;width:59.1687%;height:43.8889%" loading="lazy" decoding="async" draggable="false">
+<div class="layer loop" style="left:34.7202%;top:17.2917%;width:59.1687%;height:43.8889%">
+  <img class="art" src="assets/p7_i4.jpg" alt="Odesa turns reference photos into a handbag sewing plan" loading="lazy" decoding="async" draggable="false">
+  <video src="assets/odesa.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+</div>
 <p class="ink layer" style="left:6.1111%;top:62.8125%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">IN DEVELOPMENT</p>
 <p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">Sewing plans for handbags you save</p>
 <p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I started Odesa to turn the handbag links and photos I save into sewing plans, with draft patterns, materials lists, and a 3D preview.</p>
@@ -380,13 +395,15 @@
 <article id="handbags" class="page" aria-label="10 of 12. Handbags" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
 <p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">LEATHERWORK</p>
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Handbags</h2>
-<div class="layer zip-photo">
-  <img class="art zip-print" src="assets/p5_i3.jpg" data-still="assets/p5_i3.jpg" data-loop="assets/zip-bag.gif" alt="" loading="lazy" decoding="async" draggable="false">
+<div class="layer loop zip-photo">
+  <img class="art" src="assets/p5_i3.jpg" alt="" loading="lazy" decoding="async" draggable="false">
+  <video src="assets/zip-bag.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
   <img class="art layer zip-cutout" src="assets/zip-bag-cutout.webp" width="768" height="1024" alt="Black leather bag with a silver zipper and a short leather strap" loading="lazy" decoding="async" draggable="false">
 </div>
 <p class="ink layer" style="left:6.1111%;top:47.1705%;width:20.9722%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">ZIP BAG</p>
-<div class="layer chain-photo" style="left:28.4722%;top:17.2917%;width:36.6667%;height:42.4303%">
-  <img class="art" src="assets/p5_i5.jpg" data-still="assets/p5_i5.jpg" data-loop="assets/chain-bag.gif" alt="Black leather bag with a clasp and a chain strap" loading="lazy" decoding="async" draggable="false">
+<div class="layer loop chain-photo" style="left:28.4722%;top:17.2917%;width:36.6667%;height:42.4303%">
+  <img class="art" src="assets/p5_i5.jpg" alt="Black leather bag with a clasp and a chain strap" loading="lazy" decoding="async" draggable="false">
+  <video src="assets/chain-bag.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
 </div>
 <p class="ink layer" style="left:28.4722%;top:61.0761%;width:36.6667%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">CHAIN BAG</p>
 <img class="art layer" src="assets/hobo-bag.webp" alt="Dark leather hobo bag with a brown-lined shoulder strap lying flat on a gray floor" style="left:66.5278%;top:17.2917%;width:27.3611%;height:43.1059%" loading="lazy" decoding="async" draggable="false">
@@ -399,7 +416,10 @@
 <article id="beanies" class="page" aria-label="11 of 12. Beanies" aria-roledescription="slide" style="--paper:rgb(246 244 239)" hidden>
 <p class="ink layer" style="left:6.1111%;top:4.2708%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">TEXTILES</p>
 <h2 class="ink layer" style="left:5.6944%;top:6.6667%;width:88.1944%;height:9.1667%;--text-size:9.30556cqw;--typeface:var(--display);--line-height:1.1700;color:rgb(32 30 27);font-weight:400;text-align:left">Beanies</h2>
-<img class="art layer" src="assets/p4_i3.jpg" data-still="assets/p4_i3.jpg" data-loop="assets/barrotes.gif" alt="The finished beanie and the process of sewing it" style="left:6.1111%;top:17.2917%;width:87.7778%;height:43.7670%" loading="lazy" decoding="async" draggable="false">
+<div class="layer loop" style="left:6.1111%;top:17.2917%;width:87.7778%;height:43.7670%">
+  <img class="art" src="assets/p4_i3.jpg" alt="The finished beanie and the process of sewing it" loading="lazy" decoding="async" draggable="false">
+  <video src="assets/barrotes.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+</div>
 <p class="ink layer" style="left:6.1111%;top:62.6042%;width:87.7778%;height:2.3958%;--text-size:2.08333cqw;--typeface:var(--mono);--line-height:1.3572;color:rgb(91 85 78);font-weight:400;text-align:left">FINISHED BEANIE AND CONSTRUCTION DETAILS</p>
 <p class="ink layer" style="left:6.1111%;top:68.5417%;width:87.7778%;height:4.6875%;--text-size:4.30556cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:700;text-align:left">My first sewn beanie</p>
 <p class="ink layer" style="left:6.1111%;top:73.9583%;width:86.6667%;height:12.0833%;--text-size:3.47222cqw;--typeface:var(--body-font);--line-height:1.3572;color:rgb(32 30 27);font-weight:400;text-align:left">I sewed my first beanie, taking cues from the graffiti magazine Analog Delinquents and Prison Affair’s song “Entre Barrotes.”</p>
@@ -468,7 +488,7 @@
 <dialog id="plans" aria-labelledby="plan-heading" aria-describedby="plan-description">
   <form method="dialog" class="plus-content">
     <header>
-      <span aria-hidden="true"><img src="assets/tidle/tidle-plus.svg?v=b7178401" alt="" width="36" height="36"></span>
+      <span aria-hidden="true"><img src="assets/tidle/tidle-plus.svg?v=b7178401" loading="lazy" alt="" width="36" height="36"></span>
       <span>Tidle+</span>
       <button class="plus-close" aria-label="Close Tidle+">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">

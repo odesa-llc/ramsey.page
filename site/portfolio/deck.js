@@ -26,11 +26,51 @@
   let wheelTimeout;
   let touchStart = null;
 
+  const cover = canvas.querySelector(".cover-composite");
+  function useOriginal(image) {
+    if (image === cover) {
+      cover.replaceWith(document.querySelector("#cover-layers").content.cloneNode(true));
+    } else if (image.dataset.fallback) {
+      const source = image.dataset.fallback;
+      delete image.dataset.fallback;
+      image.src = source;
+    }
+  }
+  document.addEventListener("error", ({ target }) => {
+    if (target instanceof HTMLImageElement) useOriginal(target);
+    if (target instanceof HTMLVideoElement) target.removeAttribute("data-playing");
+  }, true);
+  if (cover.complete && !cover.naturalWidth) useOriginal(cover);
+
+  async function prepareImages(index) {
+    // Let the visible slide finish first. Warm only the next slide's stills,
+    // using the actual elements so the browser can reuse the decoded images.
+    const images = pages[index].querySelectorAll("img");
+    await Promise.allSettled(Array.from(images, image => {
+      image.fetchPriority = "high";
+      image.loading = "eager";
+      return image.decode();
+    }));
+    const nextPage = pages[index + 1];
+    if (!nextPage || current !== index || document.hidden || navigator.connection?.saveData) return;
+    for (const image of nextPage.querySelectorAll('img[loading="lazy"]')) {
+      image.fetchPriority = "low";
+      image.loading = "eager";
+    }
+  }
+
   function stillOrLoop(page, play) {
-    for (const image of page.querySelectorAll("[data-loop]")) {
-      const file = play ? image.dataset.loop : image.dataset.still;
-      if (image.getAttribute("src") === file) continue;
-      image.setAttribute("src", file);
+    for (const video of page.querySelectorAll("video")) {
+      if (!play) {
+        video.pause();
+        video.removeAttribute("data-playing");
+        continue;
+      }
+      video.play().then(() => {
+        if (!video.paused) video.setAttribute("data-playing", "");
+      }).catch(() => {
+        // A quick slide change or blocked autoplay leaves the still visible.
+      });
     }
   }
 
@@ -88,7 +128,7 @@
 
   function updateMotion() {
     const page = pages[current];
-    const canPlay = Boolean(page.querySelector("[data-loop]"));
+    const canPlay = Boolean(page.querySelector("video"));
     const wantsMotion = motionChoice ?? !reduced.matches;
     canvas.toggleAttribute("data-motion", wantsMotion);
     motion.hidden = !canPlay;
@@ -130,6 +170,7 @@
     }
 
     current = index;
+    prepareImages(index);
     const hash = "#" + incoming.id;
     if (historyMode === "push" && location.hash !== hash) {
       history.pushState(null, "", hash);
@@ -567,15 +608,19 @@
 
   // Both feature groups link into the same eight-screen gallery.
   const screens = [
-    ["01-Tidle-Notes.png?v=95de2abe", "Turn notes into tasks"],
-    ["02-Tidle-Email.png?v=037439af", "Turn emails into tasks"],
-    ["03-Tidle-Board.png?v=ff71f0f0", "Organize tasks by day"],
-    ["04-Tidle-Chats.png?v=d492e8d1", "Turn chats into tasks"],
-    ["05-Tidle-Dictation.png?v=fd115815", "Dictate your notes"],
-    ["06-Tidle-Priorities.png?v=e4a0dc45", "Prioritize your tasks"],
-    ["07-Tidle-Reminders.png", "Set reminders for any task"],
-    ["08-Tidle-Metrics.png?v=b7d9a148", "Spot your busiest days in Trends"]
-  ].map(([file, title]) => ({ src: "assets/tidle/" + file, title }));
+    ["01-Tidle-Notes.webp?v=f8149aa5", "Turn notes into tasks"],
+    ["02-Tidle-Email.webp?v=00ea0e38", "Turn emails into tasks"],
+    ["03-Tidle-Board.webp?v=be79ee29", "Organize tasks by day"],
+    ["04-Tidle-Chats.webp?v=e0fd006c", "Turn chats into tasks"],
+    ["05-Tidle-Dictation.webp?v=88b8f7a7", "Dictate your notes"],
+    ["06-Tidle-Priorities.webp?v=2e37e1d5", "Prioritize your tasks"],
+    ["07-Tidle-Reminders.webp?v=db7d37e0", "Set reminders for any task"],
+    ["08-Tidle-Metrics.webp?v=aca45963", "Spot your busiest days in Trends"]
+  ].map(([file, title]) => ({
+    src: "assets/tidle/" + file,
+    fallback: "assets/tidle/" + file.split(".")[0] + ".png",
+    title
+  }));
   const strip = document.querySelector("#tidle-screens .strip");
   const options = document.querySelectorAll("#tidle-screens [data-feature]");
   const descriptions = document.querySelectorAll("#tidle-screens .reading section");
@@ -587,6 +632,7 @@
   function showFrame(index) {
     if (index < 0 || index >= screens.length) return;
     frame = index;
+    fullImage.dataset.fallback = screens[index].fallback;
     fullImage.src = screens[index].src;
     fullImage.alt = screens[index].title;
     gallery.querySelector("#frame-count").textContent =
@@ -607,7 +653,7 @@
       description.hidden = description.id !== feature;
     }
     strip.replaceChildren(...indices.map(index => {
-      const {src, title} = screens[index];
+      const {src, fallback, title} = screens[index];
       const button = document.createElement("button");
       button.className = "sheet";
       button.setAttribute("aria-haspopup", "dialog");
@@ -615,6 +661,7 @@
       const image = new Image(1284, 2778);
       image.loading = "lazy";
       image.draggable = false;
+      image.dataset.fallback = fallback;
       image.src = src;
       image.alt = title;
       const zoom = document.createElement("span");
