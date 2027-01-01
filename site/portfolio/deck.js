@@ -274,7 +274,7 @@
   }, { passive: false });
 
   canvas.addEventListener("touchstart", event => {
-    if (event.touches.length !== 1 || event.target.closest("a, button:not(.sheet):not(#notes-preview):not(#plans-demo)")) {
+    if (event.touches.length !== 1 || event.target.closest("a, button:not(.sheet):not(.app-preview):not(#plans-demo)")) {
       touchStart = null;
       return;
     }
@@ -681,6 +681,7 @@
     option.addEventListener("click", () => showFeature(option.dataset.feature));
   }
   document.querySelector("#notes-preview").addEventListener("click", () => openGallery(0));
+  document.querySelector("#board-preview").addEventListener("click", () => openGallery(2));
   document.querySelector("#open-all").addEventListener("click", () => openGallery(0));
   back.addEventListener("click", () => showFrame(frame - 1));
   forward.addEventListener("click", () => showFrame(frame + 1));

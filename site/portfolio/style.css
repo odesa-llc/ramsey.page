@@ -317,7 +317,7 @@ dialog::backdrop { background: #161410bd; }
   font: 400 9.30556cqw/1.17 var(--display);
   white-space: nowrap;
 }
-.case figure { position: absolute; inset: 17.2917% var(--case-edge) auto; }
+.case > figure, .case .results { position: absolute; inset: 17.2917% var(--case-edge) auto; }
 .case .plot {
   display: block;
   width: 100%;
@@ -338,7 +338,19 @@ dialog::backdrop { background: #161410bd; }
 }
 .task-note { color: #23395a; }
 .case .plot .task-note text { font-family: "Notebook Hand", "Segoe Print", cursive; }
-/* Slide 5. Move the printed bars through the baseline without stretching the dots. */
+/* App Store metrics and Firebase task activity have different reporting periods. */
+.app-store { margin-bottom: 2cqw; }
+.app-store header, .app-store h3 { display: flex; align-items: center; }
+.app-store header { justify-content: space-between; padding-bottom: 1cqw; border-bottom: 1px solid #c7c0b4; }
+.app-store h3 { gap: .85cqw; }
+.app-store img { width: 3.1cqw; height: 3.1cqw; }
+.app-store p { font: 400 2.08333cqw/1.35 var(--mono); color: var(--case-note); text-transform: uppercase; }
+.app-store dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.4cqw 0 1.1cqw; gap: 1.5cqw; }
+.app-store dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.app-store dt { font: 400 2.8cqw/1.2 var(--body-font); color: var(--case-note); text-wrap: balance; }
+.app-store dd { margin: 0 0 .45cqw; font: 400 4.85cqw/1.14 var(--display); letter-spacing: -.04em; }
+.app-store > p { text-align: right; }
+/* Move the printed bars through the baseline without stretching the dots. */
 #tidle-tasks .plot {
   --rise-duration: 560ms;
   --last-rise-delay: 305ms;
@@ -353,7 +365,7 @@ dialog::backdrop { background: #161410bd; }
     transform-box: fill-box;
     animation: task-rise var(--rise-duration) cubic-bezier(.22, .67, .28, 1) var(--rise-delay) backwards;
   }
-  #canvas[data-motion] .task-percent {
+  #canvas[data-motion] .task-count {
     animation: task-label 310ms ease-out calc(var(--rise-delay) + 165ms) backwards;
   }
   #canvas[data-motion] .task-note text {
@@ -377,7 +389,7 @@ dialog::backdrop { background: #161410bd; }
 @keyframes task-rise { from { transform: translateY(100%); } }
 @keyframes task-label { from { opacity: 0; transform: translateY(5px); } }
 .case figcaption { margin-top: 1.65cqw; }
-.case .reading { position: absolute; inset: 68.5417% var(--case-edge) auto; }
+.case .reading { position: absolute; inset: 69.8% var(--case-edge) auto; }
 .case h3 { font: 700 4.30556cqw/1.3572 var(--body-font); }
 .case .reading p { margin-top: 1.38cqw; font: 400 3.47222cqw/1.3572 var(--body-font); text-wrap: pretty; }
 .case footer {
@@ -407,21 +419,19 @@ dialog::backdrop { background: #161410bd; }
 }
 
 /* Tidle opening, comparison and full-size screenshot viewer. */
+#tidle h2, #tidle-screens h2 { font-size: 9.12cqw; letter-spacing: -.043em; }
 #tidle h2{display:flex;align-items:flex-start;gap:.20em;padding-left:.4167cqw}
 #tidle .tidle-logo{display:block;width:.86em;height:.86em;margin-top:.125em}
-#notes-preview{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;left:6.1111%;top:17.2917%;width:38.4722%;height:48.2%;cursor:zoom-in;background:none;border:0;padding:0;color:#205847}
-#notes-preview .notes-shot { position:relative; display:block; overflow:hidden; width:100%; height:91.46%; background:#19163f; }
+#tidle figure { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.04cqw; }
+.app-preview { cursor: zoom-in; text-align: left; background: none; border: 0; padding: 0; color: var(--case-ink); }
+.notes-shot { position: relative; display: block; overflow: hidden; aspect-ratio: 312 / 440; background: #19163f; }
 /* Keep the screenshot and the typing cursor together through the same crop. */
 .notes-shot img, .notes-shot svg {
-  position:absolute; left:0; top:87%; transform:translateY(-87%);
+  position:absolute; left:0; top:72%; transform:translateY(-72%);
   display:block; width:100%; height:auto; pointer-events:none;
 }
 #notes-typing { visibility:hidden; }
-#notes-preview .notes-caption{display:flex;align-items:center;gap:.56em;text-transform:uppercase;font:400 2.08333cqw/1.36 var(--mono)}
-#notes-preview .notes-caption svg{width:1em;height:1em}
-#notes-preview:focus-visible{outline-color:#286558}
-#notes-preview:hover .notes-caption{text-decoration:underline;text-underline-offset:.62cqw}
-.case#tidle-screens h2{font-size:9.12cqw;letter-spacing:-.043em}
+.app-preview:focus-visible { outline-color: var(--case-accent); }
 #tidle-screens .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.04cqw}
 #tidle-screens button{appearance:none;padding:0;background:none;color:inherit;border:0;cursor:pointer}
 #tidle-screens button:focus-visible{outline:2px solid var(--case-ink);outline-offset:3px}
@@ -498,8 +508,7 @@ dialog::backdrop { background: #161410bd; }
 .plans-art .plans-shot { width: 50%; right: 3.4%; }
 .demo-link { display: inline-flex; gap: .6cqw; align-items: center; min-height: 5.7cqw; font: bold 2.12cqw/1.2 var(--mono); text-transform: uppercase; }
 .demo-link svg { width: 1em; }
-#plans-demo:hover .demo-link { text-decoration: underline; text-underline-offset: .24em; }
-#tidle-plus .reading, #tidle-waitlist .reading { top: 69.8%; }
+.app-preview:hover .demo-link, #plans-demo:hover .demo-link { text-decoration: underline; text-underline-offset: .24em; }
 #tidle-plus .reading p, #tidle-waitlist .reading p { font-size: 3.37cqw; line-height: 1.31; letter-spacing: -.009em; margin-top: 1.2cqw; }
 
 /* The waitlist uses the same papers and handwriting as the live board. */
