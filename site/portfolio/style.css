@@ -421,6 +421,7 @@ dialog::backdrop { background: #161410bd; }
 /* Tidle opening, comparison and full-size screenshot viewer. */
 #tidle h2, #tidle-screens h2 { font-size: 9.12cqw; letter-spacing: -.043em; }
 #tidle h2{display:flex;align-items:flex-start;gap:.20em;padding-left:.4167cqw}
+#tidle .reading h3 { font-size: 3.9cqw; letter-spacing: -.012em; }
 #tidle .tidle-logo{display:block;width:.86em;height:.86em;margin-top:.125em}
 #tidle figure { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.04cqw; }
 .app-preview { cursor: zoom-in; text-align: left; background: none; border: 0; padding: 0; color: var(--case-ink); }
